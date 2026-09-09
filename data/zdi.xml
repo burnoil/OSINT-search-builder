@@ -10,9 +10,17 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Wed, 09 Sep 2026 13:26:35 -0500</pubDate>
+    <pubDate>Wed, 09 Sep 2026 16:35:46 -0500</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-26-623: Linux Kernel IPv6 Multicast Routing Use-After-Free Local Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-31770</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-623/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8.]]></description>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 -0500</pubDate>
+    </item>
     
     <item>
       <title><![CDATA[ZDI-26-622: Microsoft Windows IKEv2 AES-GCM Decryption Integer Underflow Remote Code Execution Vulnerability]]></title>
@@ -1603,14 +1611,6 @@
       <guid isPermaLink="false">ZDI-CAN-28485</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-424/</link>
       <description><![CDATA[This vulnerability allows network-adjacent attackers to access the Redis instance on affected installations of Synology DiskStation DS925+ devices. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 4.3. The following CVEs are assigned: CVE-2026-13135.]]></description>
-      <pubDate>Wed, 15 Jul 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-423: Synology DiskStation DS925+ MailPlus Redis Weak Cryptography for Passwords Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28554</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-423/</link>
-      <description><![CDATA[This vulnerability allows network-adjacent attackers to execute arbitrary code on affected installations of Synology DiskStation DS925+ devices. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2025-15660.]]></description>
       <pubDate>Wed, 15 Jul 2026 00:00:00 -0500</pubDate>
     </item>
     
