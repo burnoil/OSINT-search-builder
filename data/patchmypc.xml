@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Sun, 06 Sep 2026 05:59:23 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 10 Sep 2026 17:29:08 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -1395,10 +1395,6 @@
 
 
 
-<figure class="wp-block-image size-full"><img decoding="async" width="645" height="277" src="https://patchmypc.com/app/uploads/2026/07/image-93.png" alt="" class="wp-image-189532" srcset="https://patchmypc.com/app/uploads/2026/07/image-93.png 645w, https://patchmypc.com/app/uploads/2026/07/image-93-300x129.png 300w" sizes="(max-width: 645px) 100vw, 645px" /></figure>
-
-
-
 <p class="wp-block-paragraph">The Client-Side Compliance Evaluation implementation is divided into several classes. When the IME service is executed, the Compliance Monitor Launcher control starts up and retries. The Compliance Monitor owns the timer and executes each monitoring cycle. The Compliance Setting Helper reads the Windows signals and detects drift. From there, the <strong>DciHelper</strong> (Device Check-In Helper) decides whether to simulate, defer, or invoke a new MDM check-in. Compliance Monitor Auditing aggregates operational telemetry&#8230;. For those who prefer my paint skill&#8230; The complete <strong>client-driven compliance evaluation </strong>flow looks like this:</p>
 
 
@@ -1423,15 +1419,7 @@
 
 
 
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="53" src="https://patchmypc.com/app/uploads/2026/07/image-94.png" alt="" class="wp-image-189533" srcset="https://patchmypc.com/app/uploads/2026/07/image-94.png 624w, https://patchmypc.com/app/uploads/2026/07/image-94-300x25.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
 <p class="wp-block-paragraph">Once the feature becomes available, it attempts to launch the monitor again. The launch operation is protected against duplicate starts, so another attempt has no effect when the monitor is already running. The device must also pass several local applicability checks. The operating system build must be at least 15063, the device must have an MDM enrollment, and Microsoft Defender must be the active antivirus provider.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="259" src="https://patchmypc.com/app/uploads/2026/07/image-112.png" alt="" class="wp-image-189554" srcset="https://patchmypc.com/app/uploads/2026/07/image-112.png 624w, https://patchmypc.com/app/uploads/2026/07/image-112-300x125.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
 
 
 
@@ -1456,10 +1444,6 @@
 
 
 <p class="wp-block-paragraph">The operational configuration for client-driven compliance evaluation comes from the Intune service through the normal Sidecar gateway response.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="128" src="https://patchmypc.com/app/uploads/2026/07/image-100.png" alt="" class="wp-image-189538" srcset="https://patchmypc.com/app/uploads/2026/07/image-100.png 624w, https://patchmypc.com/app/uploads/2026/07/image-100-300x62.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
 
 
 
@@ -1695,15 +1679,7 @@
 
 
 
-<p class="wp-block-paragraph">A unique correlation ID is generated for the request. The local reason contains the detected setting names, such as Drift: OsBuildVersion.</p>
-
-
-
 <p class="wp-block-paragraph">The trigger calls MdmSessionWrapper.RunCheckInAsync(). That wrapper uses the Windows MDM API to create a session, adds the alert, and calls MdmSession.StartAsync().</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="518" height="196" src="https://patchmypc.com/app/uploads/2026/07/image-109.png" alt="" class="wp-image-189547" srcset="https://patchmypc.com/app/uploads/2026/07/image-109.png 518w, https://patchmypc.com/app/uploads/2026/07/image-109-300x114.png 300w" sizes="(max-width: 518px) 100vw, 518px" /></figure>
 
 
 
