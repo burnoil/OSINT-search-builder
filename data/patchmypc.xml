@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Thu, 10 Sep 2026 17:29:08 +0000</lastBuildDate>
+	<lastBuildDate>Sat, 12 Sep 2026 07:48:08 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,329 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Defender is On. Intune Says Noncompliant</title>
+		<link>https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/?utm_term=rss</link>
+					<comments>https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/#respond</comments>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Sat, 12 Sep 2026 07:37:04 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=194553</guid>
+
+					<description><![CDATA[<p>Defender was running. Windows said it was off. Intune could then mark the device noncompliant, and Conditional Access could block the user. Here is how the startup race happened, what our PowerShell workaround did, and what we found when testing Defender 4.18.26080.4</p>
+<p>The post <a href="https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/">Defender is On. Intune Says Noncompliant</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Seeing Windows claim Defender is off while Defender is actually running is one thing. Having that same bad state flow into Intune compliance is something else entirely.</p>
+
+
+
+<p class="wp-block-paragraph">That is what made this issue so disruptive.It was not just a confusing message in Windows Security. For affected tenants, devices could fail the Antivirus compliance check, become noncompliant, and then get blocked by Conditional Access even though Microsoft Defender Antivirus was still active and protecting the device.</p>
+
+
+
+<p class="wp-block-paragraph">So the real story was not only that Windows showed the wrong status. The real story was that Windows Security Center could hold the wrong antivirus state, Intune could trust it, and access to company resources could be cut off because of it.</p>
+
+
+
+<h2 id="h-defender-turned-off" class="wp-block-heading">Defender Turned Off</h2>
+
+
+
+<p class="wp-block-paragraph">Suddenly, many users started reporting the Windows Security notification was telling them to turn virus protection back on&#8230; </p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="1368" height="852" src="https://patchmypc.com/app/uploads/2026/09/image_01.jpg" alt="" class="wp-image-194569" style="aspect-ratio:1.605645817984412;width:498px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_01.jpg 1368w, https://patchmypc.com/app/uploads/2026/09/image_01-300x187.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_01-1024x638.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_01-768x478.jpg 768w" sizes="(max-width: 1368px) 100vw, 1368px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Others opened Security providers and saw Microsoft Defender Antivirus listed as turned off.</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="808" src="https://patchmypc.com/app/uploads/2026/09/image_02-1024x808.jpg" alt="" class="wp-image-194570" style="width:485px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_02-1024x808.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_02-300x237.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_02-768x606.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_02-1536x1212.jpg 1536w, https://patchmypc.com/app/uploads/2026/09/image_02-2048x1615.jpg 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Which is weird&#8230;. because at the same time, Defender itself still reported that its service was enabled.  Let me explain what happened</p>
+
+
+
+<h2 id="h-why-this-became-an-intune-problem" class="wp-block-heading">Why this became an Intune problem</h2>
+
+
+
+<p class="wp-block-paragraph">When Intune checks the <strong>Antivirus</strong> requirement in a Windows compliance policy, it relies on Windows Security Center (WSC) to report whether a registered antivirus product is enabled and up to date.  If WSC reports that the antivirus is disabled or out of date, Intune can mark the device noncompliant even when Defender itself is still running and protecting it.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="2400" height="1232" src="https://patchmypc.com/app/uploads/2026/09/image_03.jpg" alt="" class="wp-image-194571" style="aspect-ratio:1.9444444444444444;width:665px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_03.jpg 2400w, https://patchmypc.com/app/uploads/2026/09/image_03-300x154.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_03-1024x526.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_03-768x394.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_03-1536x788.jpg 1536w, https://patchmypc.com/app/uploads/2026/09/image_03-2048x1051.jpg 2048w" sizes="(max-width: 2400px) 100vw, 2400px" /></figure>
+
+
+
+<p class="wp-block-paragraph">We saw a similar disconnect between the actual device state and the compliance result in <a href="https://patchmypc.com/blog/why-intune-devices-became-noncompliant-after-the-july-windows-update">Why Intune Devices Became Noncompliant After the July Update</a>. That was a different issue: a Device Health Attestation failure caused BitLocker, Secure Boot, and Code Integrity checks to report errors even when those features were enabled. The connection is not the cause, but the consequence: a problem with the information used to evaluate compliance can make a healthy device appear noncompliant.</p>
+
+
+
+<p class="wp-block-paragraph">That noncompliant state is then reported to Microsoft Entra. When an applicable Conditional Access policy requires the device to be marked as compliant, Entra uses that result to decide whether access is granted or blocked.</p>
+
+
+
+<p class="wp-block-paragraph">This is why the impact went beyond a warning in Windows Security. <strong>Defender could still be protecting the device while the wrong compliance signal prevented the user from accessing company resources.</strong> Calling it only a UI bug misses that consequence.</p>
+
+
+
+<h2 id="h-how-defender-and-wsc-normally-work" class="wp-block-heading">How Defender and WSC normally work</h2>
+
+
+
+<p class="wp-block-paragraph">Defender does the real protection work. It starts the services, loads the engine, and protects the device.</p>
+
+
+
+<p class="wp-block-paragraph">Windows Security Center is the status layer. WSC keeps track of which antivirus provider is registered and what state that provider reports.</p>
+
+
+
+<p class="wp-block-paragraph">Windows Security reads that WSC state. DeviceStatus uses that state. Intune then uses DeviceStatus for the general Antivirus compliance requirement.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="536" src="https://patchmypc.com/app/uploads/2026/09/defenderwsc-1024x536.jpg" alt="" class="wp-image-194600" srcset="https://patchmypc.com/app/uploads/2026/09/defenderwsc-1024x536.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/defenderwsc-300x157.jpg 300w, https://patchmypc.com/app/uploads/2026/09/defenderwsc-768x402.jpg 768w, https://patchmypc.com/app/uploads/2026/09/defenderwsc-1536x803.jpg 1536w, https://patchmypc.com/app/uploads/2026/09/defenderwsc.jpg 1734w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h2 id="h-where-the-defender-race-happened" class="wp-block-heading">Where the Defender race happened</h2>
+
+
+
+<p class="wp-block-paragraph">The problem was timing&#8230; A race Condition</p>
+
+
+
+<p class="wp-block-paragraph">WSC could ask for the antivirus state while Defender was still finishing initialization.</p>
+
+
+
+<p class="wp-block-paragraph">If that happened at the wrong moment, WSC could keep an empty or stale state even though Defender became fully healthy a moment later.</p>
+
+
+
+<p class="wp-block-paragraph">Once WSC had the wrong answer, everything downstream could believe it too: Windows Security, DeviceStatus, Intune compliance, and then Conditional Access.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1381" height="1133" src="https://patchmypc.com/app/uploads/2026/09/race.jpg" alt="The race condition. WSC can read Defender while Defender is still initializing, which can leave WSC with a stale antivirus state." class="wp-image-194588" style="width:965px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/race.jpg 1381w, https://patchmypc.com/app/uploads/2026/09/race-300x246.jpg 300w, https://patchmypc.com/app/uploads/2026/09/race-1024x840.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/race-768x630.jpg 768w" sizes="(max-width: 1381px) 100vw, 1381px" /></figure>
+
+
+
+<h2 id="h-trying-to-repair-the-wsc-state-ourselves" class="wp-block-heading">Trying to repair the WSC state ourselves</h2>
+
+
+
+<p class="wp-block-paragraph">At the time there was no official fix available, so we tried to get Defender and Windows Security Center back in sync ourselves.</p>
+
+
+
+<p class="wp-block-paragraph">Remember what happened during startup: Defender could finish loading, but WSC could still be holding the wrong answer. That was the part we wanted to repair, rather than immediately removing the Antivirus requirement from Intune.</p>
+
+
+
+<p class="wp-block-paragraph">The tool first checks whether Defender is actually running with protection enabled. It then checks what WSC is reporting. We are looking for that specific mismatch: Defender is working, but WSC says something is wrong. A Windows Security warning on its own is not enough.</p>
+
+
+
+<p class="wp-block-paragraph">When we run a repair, the first attempt uses Defender&#8217;s own repair command. The tool then waits a moment and checks both sides again. The goal is to give Defender another chance to update the status that WSC holds.</p>
+
+
+
+<p class="wp-block-paragraph">If that does not help, we can choose to return to the previous Defender platform or, as a last resort, reset it to the copy included with Windows. Those are separate options, not steps the tool runs automatically. The reset also needs extra confirmation.</p>
+
+
+
+<p class="wp-block-paragraph">After each attempt, the tool shows the result before and after. We want to see that Defender is still working and WSC is now reporting it correctly. Running a command without an error is not enough to call the repair successful.</p>
+
+
+
+<p class="wp-block-paragraph">So we were not telling Intune to ignore the failure. We were trying to correct the information it was using.</p>
+
+
+
+<p class="wp-block-paragraph">The catch was that this repaired the wrong status, not the startup race. Another reboot could still bring the problem back.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://call4cloud.nl/FixWSCDefender.ps1">FixWSCDefender.ps1</a></p>
+
+
+
+<p class="wp-block-paragraph">The workaround did give us one more useful clue though. When we forced Defender to register its state again, or moved back to an earlier platform, WSC recovered. That pointed us more and more toward the Defender platform and its startup timing, rather than Intune itself.</p>
+
+
+
+<p class="wp-block-paragraph">So when a new Defender platform build appeared, the next test was obvious: get that build onto one of the affected devices and run the same startup test again. That is where 4.18.26080.4 became interesting.</p>
+
+
+
+<h2 id="h-what-4-18-26080-4-actually-changed" class="wp-block-heading">What 4.18.26080.4 actually changed</h2>
+
+
+
+<p class="wp-block-paragraph">The workaround showed us that refreshing or changing the Defender platform could get WSC healthy again, but it still didn&#8217;t explain why the problem happened in the first place. 4.18.26080.4 finally gave us that missing piece.</p>
+
+
+
+<p class="wp-block-paragraph">The workaround repaired WSC after the state had gone wrong. Version 4.18.26080.4 changed the startup conversation itself.</p>
+
+
+
+<p class="wp-block-paragraph">First, Defender sets up its WSC integration earlier. When the WSC callback arrives, Defender checks whether its own initialization has finished. If Defender is already ready, it simply reads the real antivirus state and publishes that state to WSC.</p>
+
+
+
+<p class="wp-block-paragraph">If Defender is still starting, .4 doesn&#8217;t let that moment disappear. It queues a bounded wait and gives Defender up to 50 seconds to finish. If Defender becomes ready during that window, WSC gets the real state normally.</p>
+
+
+
+<p class="wp-block-paragraph">If Defender is still not ready after that wait, .4 reports a temporary AV ON state to WSC and remembers that the answer was temporary. That temporary state is only there to bridge the startup gap. It does not turn Defender on, and it does not replace the real protection state.</p>
+
+
+
+<p class="wp-block-paragraph">Once Defender finishes initializing, it comes back and reconciles WSC. It reads the actual antivirus state again and replaces the temporary answer with the truth. If Defender is really ON, WSC gets ON. If Defender is really OFF, WSC gets OFF.</p>
+
+
+
+<p class="wp-block-paragraph">It also has a retry path now. If the WSC update fails, or another state change happened while the update was in progress, Defender schedules another attempt. The important difference is that the status no longer depends on one perfectly timed update during startup.</p>
+
+
+
+<p class="wp-block-paragraph">Old behavior: miss the timing and WSC could stay wrong. New behavior: wait if needed, use a temporary state only when necessary, then come back with the real state and retry until WSC has caught up.</p>
+
+
+
+<p class="wp-block-paragraph">In the flow below, MDAV means Microsoft Defender Antivirus. The temporary ON state is a WSC reporting state only. The real Defender state is still read and published as soon as initialization finishes.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1662" height="2400" src="https://patchmypc.com/app/uploads/2026/09/image_06.jpg" alt="The 4.18.26080.4 defender startup flow: early WSC setup, a bounded wait, temporary ON only if needed, and reconciliation with retry." class="wp-image-194574" style="aspect-ratio:0.6923076923076923;width:702px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_06.jpg 1662w, https://patchmypc.com/app/uploads/2026/09/image_06-208x300.jpg 208w, https://patchmypc.com/app/uploads/2026/09/image_06-709x1024.jpg 709w, https://patchmypc.com/app/uploads/2026/09/image_06-768x1109.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_06-1064x1536.jpg 1064w, https://patchmypc.com/app/uploads/2026/09/image_06-1418x2048.jpg 1418w" sizes="(max-width: 1662px) 100vw, 1662px" /></figure>
+
+
+
+<h2 id="h-one-important-publication-note" class="wp-block-heading">One important publication note</h2>
+
+
+
+<p class="wp-block-paragraph">At the time of writing, Microsoft&#8217;s public Windows release health advisory still lists the issue as Confirmed and says a resolution will come in a future Defender update. The 4.18.26080.4 behavior described above is based on our testing and the platform changes we observed, not on a public Microsoft advisory that already names .4 as the resolved build.</p>
+
+
+
+<h2 id="h-getting-the-defender-4-18-26080-4-release-before-broad" class="wp-block-heading">Getting The Defender 4.18.26080.4 Release before Broad</h2>
+
+
+
+<p class="wp-block-paragraph">Once <a href="https://call4cloud.nl/defenderupdate.zip">4.18.26080.4 became available,</a> we moved a test device to the Defender Beta platform update channel so we did not have to wait for the Broad rollout.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft documents the monthly rollout order as Beta first, then Preview, then the staged rollout, with Current Channel (Broad) receiving the update after the gradual rollout completes.</p>
+
+
+
+<p class="wp-block-paragraph">That lets us validate the fixed build on an affected device first.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Set-MpPreference -PlatformUpdatesChannel Beta<br><br>Get-MpPreference | Select-Object PlatformUpdatesChannel, EngineUpdatesChannel, DefinitionUpdatesChannel, DisableGradualRelease</strong></p>
+
+
+
+<p class="wp-block-paragraph">Once we validated the fix, we captured the Download itself and published it here. <a href="https://call4cloud.nl/defenderupdate.zip">Defender update here</a></p>
+
+
+
+<p class="wp-block-paragraph">Microsoft support quoted September 17 for Broad availability of the fix. I could not verify that exact date in Microsoft&#8217;s public documentation, so I would word it as a reported support date rather than a public Microsoft release date.</p>
+
+
+
+<h2 id="h-check-the-defender-platform-version" class="wp-block-heading">Check the Defender platform version</h2>
+
+
+
+<p class="wp-block-paragraph">After installing the update, we checked the platform version. The output below shows AMProductVersion and AMServiceVersion at 4.18.26080.4.</p>
+
+
+
+<p class="wp-block-paragraph">Get-MpComputerStatus | Select-Object AMProductVersion, AMServiceVersion</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1860" height="411" src="https://patchmypc.com/app/uploads/2026/09/image_07.jpg" alt="" class="wp-image-194575" style="aspect-ratio:4.508620689655173;width:523px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_07.jpg 1860w, https://patchmypc.com/app/uploads/2026/09/image_07-300x66.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_07-1024x226.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_07-768x170.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_07-1536x339.jpg 1536w" sizes="(max-width: 1860px) 100vw, 1860px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Figure 6. The installed Defender platform is 4.18.26080.4. This confirms the platform version, not the WSC health or Intune compliance result.</p>
+
+
+
+<h2 id="h-after-the-fix" class="wp-block-heading">After the fix</h2>
+
+
+
+<p class="wp-block-paragraph">Once WSC and Defender agreed again, the false antivirus failure disappeared, and Intune could evaluate the Antivirus requirement correctly again.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="2400" height="1078" src="https://patchmypc.com/app/uploads/2026/09/image_08.jpg" alt="" class="wp-image-194576" style="aspect-ratio:2.2229965156794425;width:638px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_08.jpg 2400w, https://patchmypc.com/app/uploads/2026/09/image_08-300x135.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_08-1024x460.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_08-768x345.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_08-1536x690.jpg 1536w, https://patchmypc.com/app/uploads/2026/09/image_08-2048x920.jpg 2048w" sizes="(max-width: 2400px) 100vw, 2400px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Figure 7. After the fix. The Antivirus-related compliance checks are back to Compliant, shown as Conform in the Dutch portal.</p>
+
+
+
+<h2 id="h-why-separating-compliance-checks-matters" class="wp-block-heading">Why separating compliance checks matters</h2>
+
+
+
+<p class="wp-block-paragraph">This incident is also a good example of why I prefer not to put every security check into one giant compliance policy.</p>
+
+
+
+<p class="wp-block-paragraph">If Antivirus, BitLocker, Secure Boot, password rules, and everything else are bundled together, one broken detector can force you to touch the whole policy while users are being blocked.</p>
+
+
+
+<p class="wp-block-paragraph">Putting the Antivirus requirement in its own compliance policy gives you a much cleaner escape hatch. If this one check starts returning bad data, you can temporarily change or unassign only that policy and keep the rest of your compliance controls in place.</p>
+
+
+
+<p class="wp-block-paragraph">It also means you can give that one policy a different grace period. Microsoft supports actions and grace periods per compliance policy. I would describe this as an operational design recommendation, not as an official Microsoft rule that every single setting must have its own policy.</p>
+
+
+
+<h2 id="h-the-short-version" class="wp-block-heading">The short version</h2>
+
+
+
+<p class="wp-block-paragraph">Defender itself could be healthy while WSC was wrong.</p>
+
+
+
+<p class="wp-block-paragraph">That wrong WSC state could make Intune mark the device noncompliant. With Conditional Access requiring a compliant device, the user could then be blocked from corporate resources.</p>
+
+
+
+<p class="wp-block-paragraph">The PowerShell tool checked both sides, tried to correct the wrong status, and checked the result again. That workaround also helped point us toward the Defender platform and its startup timing. Version 4.18.26080.4 then changed the startup behavior itself, and moving a test device to Beta let us validate the fix before Broad.</p>
+<p>The post <a href="https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/">Defender is On. Intune Says Noncompliant</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Autopilot Device Preparation vs Device Association vs Classic Autopilot: What Is the Difference?</title>
 		<link>https://patchmypc.com/blog/autopilot-device-preparation-vs-device-association-vs-autopilot/?utm_term=rss</link>
 					<comments>https://patchmypc.com/blog/autopilot-device-preparation-vs-device-association-vs-autopilot/#respond</comments>
@@ -65,7 +388,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="1356" height="539" src="https://patchmypc.com/app/uploads/2026/09/1.png" alt="" class="wp-image-194132" style="aspect-ratio:2.515769944341373;width:1356px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1.png 1356w, https://patchmypc.com/app/uploads/2026/09/1-300x119.png 300w, https://patchmypc.com/app/uploads/2026/09/1-1024x407.png 1024w, https://patchmypc.com/app/uploads/2026/09/1-768x305.png 768w" sizes="(max-width: 1356px) 100vw, 1356px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1356" height="539" src="https://patchmypc.com/app/uploads/2026/09/1.png" alt="" class="wp-image-194132" style="aspect-ratio:2.515769944341373;width:1356px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1.png 1356w, https://patchmypc.com/app/uploads/2026/09/1-300x119.png 300w, https://patchmypc.com/app/uploads/2026/09/1-1024x407.png 1024w, https://patchmypc.com/app/uploads/2026/09/1-768x305.png 768w" sizes="(max-width: 1356px) 100vw, 1356px" /></figure>
 
 
 
@@ -2308,105 +2631,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-4-0-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>The Dead Zone: Your IT Team Isn&#8217;t Too Slow. Attackers Just Have Terrible Manners. </title>
-		<link>https://patchmypc.com/blog/the-dead-zone/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/the-dead-zone/#respond</comments>
-		
-		<dc:creator><![CDATA[White Hat]]></dc:creator>
-		<pubDate>Wed, 05 Aug 2026 07:16:47 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=191079</guid>
-
-					<description><![CDATA[<p>Every security update starts a race.  On one side is the attacker. Modern exploit development is moving faster than ever, and AI is compressing the time between a vulnerability becoming public and someone figuring out how to weaponize it.  On the other side is your IT team. Before a patch reaches production, it&#160;has to&#160;be packaged, tested against ... <a href="https://patchmypc.com/blog/the-dead-zone/">Continue Reading  &#187;</a></p>
-<p>The post <a href="https://patchmypc.com/blog/the-dead-zone/">The Dead Zone: Your IT Team Isn&#8217;t Too Slow. Attackers Just Have Terrible Manners. </a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph" id="h-every-security-update-starts-a-race-on-one-side-is-the-attacker-modern-exploit-development-is-moving-faster-than-ever-and-ai-is-compressing-the-time-between-a-vulnerability-becoming-public-and-someone-figuring-out-how-to-weaponize-it">Every security update starts a race.  On one side is the attacker. Modern exploit development is moving faster than ever, and AI is compressing the time between a vulnerability becoming public and someone figuring out how to weaponize it. </p>
-
-
-
-<p class="wp-block-paragraph">On the other side is your IT team. Before a patch reaches production, it&nbsp;has to&nbsp;be packaged, tested against business-critical applications,&nbsp;validated, approved, scheduled, and deployed through whatever operational processes your organization&nbsp;requires. None of those steps are optional, and most of them exist for good reasons.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">The problem is that those timelines are moving in opposite directions. Attackers are accelerating. Enterprise deployment&nbsp;isn&#8217;t.&nbsp; That gap between a patch becoming available and the moment&nbsp;it&#8217;s&nbsp;actually protecting&nbsp;your environment&nbsp;is&nbsp;the dead zone.&nbsp;</p>
-
-
-
-<h2 id="h-organizations-haven-t-become-slower" class="wp-block-heading">Organizations haven&#8217;t become slower. </h2>
-
-
-
-<p class="wp-block-paragraph">According to Verizon&#8217;s 2026 Data Breach Investigations Report, remediation times have actually improved year over year, with a median of 43 days for critical Known Exploited Vulnerabilities. The challenge is that attackers have become faster while enterprise deployment remains constrained by operational reality. </p>
-
-
-
-<p class="wp-block-paragraph">That same report found that software vulnerability exploitation&nbsp;remains&nbsp;the leading&nbsp;initial&nbsp;access vector, responsible for 31% of breaches. But, most problematically, evidence suggests that attackers are increasingly using AI to accelerate vulnerability research and exploit development, further compressing the time organizations&nbsp;have to&nbsp;deploy updates. &nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Enterprise administrators&nbsp;don&#8217;t&nbsp;need to be&nbsp;reminded&nbsp;what happens after Patch Tuesday. Packaging, compatibility testing, change control, phased deployments, maintenance windows, rollback planning, and exception handling are simply part of the job. None of those processes exist by accident. They reduce operational risk and keep business-critical systems running.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">The problem is that those workflows were designed around&nbsp;a very different&nbsp;threat model. As exploit development accelerates, the time&nbsp;required&nbsp;to move an update safely through an enterprise has become a larger part of the organization&#8217;s attack surface.&nbsp; Every approval cycle, every manual packaging task, every validation step, and every deployment dependency extends the period between a security fix becoming available and that fix reaching production.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Oh, and&nbsp;there’s&nbsp;another problem: Every new security update enters a pipeline&nbsp;that&#8217;s&nbsp;already full. Packaging teams&nbsp;aren&#8217;t&nbsp;sitting idle waiting for the next CVE.&nbsp;They&#8217;re&nbsp;validating&nbsp;last week&#8217;s releases, resolving deployment failures, processing application requests, and supporting ongoing maintenance windows. As a result, many organizations experience&nbsp;roughly a&nbsp;12-day delay before meaningful&nbsp;deployment&nbsp;work even begins. &nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Attackers are rarely polite enough to wait until your queue clears.&nbsp; Once an app gets to the front of the queue, then the patching song and dance&nbsp;begins. Preparing a single application for enterprise deployment can easily consume three to four hours of hands-on work, even for experienced administrators.&nbsp;Multiply that&nbsp;across the steady stream of monthly, weekly, and even daily updates (yes, Chrome,&nbsp;we&#8217;re&nbsp;talking about you), urgent security releases and application requests, and those hours quickly become days. &nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">When the average exploit window is now measured at&nbsp;roughly&nbsp;15&nbsp;days, organizations&nbsp;don&#8217;t&nbsp;have the luxury of spending most of that time on repetitive packaging and validation work. Every manual task consumes time that attackers are&nbsp;using to&nbsp;reverse-engineer patches. &nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">As much as we all hate wasted engineering time, the impact of manual patching&nbsp;isn&#8217;t&nbsp;measured only in administrator hours.&nbsp;It&#8217;s&nbsp;measured in&nbsp;how long known vulnerabilities&nbsp;remain&nbsp;exposed after a fix already exists.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Most IT teams aren&#8217;t slow because they&#8217;re not working hard. I’d venture to say most teams <em>are </em>working hard, but late nights and energy drinks do not a security strategy make. Teams are slow because they&#8217;re balancing security against stability across dozens of dependencies, thousands of devices and hundreds of applications. It sounds silly to say out loud, but attackers don&#8217;t have to navigate those same operational constraints. </p>
-
-
-
-<h2 id="h-there-s-no-red-tape-in-the-wild" class="wp-block-heading">There’s no red tape in the wild. </h2>
-
-
-
-<p class="wp-block-paragraph">Thus, time is&nbsp;risk.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">No organization will ever&nbsp;eliminate&nbsp;deployment latency entirely. Enterprise environments will always require testing, staged rollouts, and operational safeguards. The goal&nbsp;isn&#8217;t&nbsp;to remove those controls.&nbsp;It&#8217;s&nbsp;to remove the manual work that surrounds them.&nbsp;That&#8217;s&nbsp;where automation changes the equation. When application packaging, testing, deployment logic, and catalog maintenance are automated, administrators spend less time preparing updates and more time getting them into production. Instead of burning&nbsp;days on repetitive work, teams can focus on validation, exceptions, and the decisions that&nbsp;actually require&nbsp;genuine human judgment.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">That&#8217;s&nbsp;the philosophy behind Patch My PC. We&nbsp;don&#8217;t&nbsp;eliminate&nbsp;the operational discipline&nbsp;required&nbsp;to deploy software safely. We eliminate as much of the repetitive work as possible so organizations can close the gap between a security update being released and that update protecting their environment.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">As the exploit clock continues to shrink, that gap matters more than ever.&nbsp;Every manual step you can remove is time you can put back into deploying updates before attackers have the chance to capitalize on them. The exploit clock&nbsp;doesn&#8217;t&nbsp;care&nbsp;how many CAB meetings you had this week.&nbsp;</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" src="https://patchmypc.com/app/uploads/2026/08/PMPc_DeadZone_Infographic_Web_1800px-1.jpg" alt=""/></figure>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/blog/the-dead-zone/">The Dead Zone: Your IT Team Isn&#8217;t Too Slow. Attackers Just Have Terrible Manners. </a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/blog/the-dead-zone/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
