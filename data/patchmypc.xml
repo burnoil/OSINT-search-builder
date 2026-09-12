@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Sat, 12 Sep 2026 07:48:08 +0000</lastBuildDate>
+	<lastBuildDate>Sat, 12 Sep 2026 16:42:09 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,453 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Using Patch My PC Win32 Apps with Autopilot</title>
+		<link>https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/?utm_term=rss</link>
+					<comments>https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/#respond</comments>
+		
+		<dc:creator><![CDATA[Ben Whitmore]]></dc:creator>
+		<pubDate>Sat, 12 Sep 2026 16:39:09 +0000</pubDate>
+				<category><![CDATA[Knowledge Base]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=194383</guid>
+
+					<description><![CDATA[<p>Windows Autopilot provisions Windows devices and prepares them for a user with minimal hands-on IT effort. For many organizations, that includes installing required applications during provisioning, before first sign-in, or shortly after the user reaches the desktop. Patch My PC creates Intune Win32 apps that can fit into these Autopilot scenarios. Some apps are part ... <a href="https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/">Continue Reading  &#187;</a></p>
+<p>The post <a href="https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/">Using Patch My PC Win32 Apps with Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Windows Autopilot provisions Windows devices and prepares them for a user with minimal hands-on IT effort. For many organizations, that includes installing required applications during provisioning, before first sign-in, or shortly after the user reaches the desktop.</p>
+
+
+
+<p class="wp-block-paragraph">Patch My PC creates Intune Win32 apps that can fit into these Autopilot scenarios. Some apps are part of the device baseline and should be installed during provisioning. Some are required before the user can start work. Others are better handled after provisioning, depending on how broadly they are assigned and whether they are likely to apply to a new device at all.</p>
+
+
+
+<p class="wp-block-paragraph">This article explains how to use apps created by Patch My PC with common Autopilot scenarios, how Enrollment Status Page (ESP) and pre-provisioning settings affect required apps, why the number of required Win32 apps assigned to a device matters, and what you can and cannot do about it in Intune.</p>
+
+
+
+<h2 class="wp-block-heading">Summary</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Decide which apps the device must have at each stage of Autopilot, and keep the blocking app list small.</li>
+
+
+
+<li>Use Patch My PC <strong>base install</strong> apps, not update apps, for anything that must be installed before the user signs in.</li>
+
+
+
+<li>For pre-provisioning, set <strong>Only fail selected blocking apps in technician phase</strong> to <strong>No</strong> so the technician phase stays focused on the blocking apps.</li>
+
+
+
+<li>There is no native Intune setting that defers a required app until after Autopilot.</li>
+</ul>
+
+
+
+<h2 id="h-recommended-approach" class="wp-block-heading">Recommended approach</h2>
+
+
+
+<p class="wp-block-paragraph">Start by deciding what the device must have at each stage of Autopilot.</p>
+
+
+
+<p class="wp-block-paragraph">Use ESP blocking apps (or the device preparation selected apps list) for software that must be present before the user can start work. Use targeting, filters, or device categories when an app only applies to a specific device type or population.</p>
+
+
+
+<p class="wp-block-paragraph">Everything else assigned as required still arrives, just later. Non-blocking required apps are processed after the user reaches the desktop. For most apps that is fine. A user does not need every application installed before they can sign in and read their email, and pushing more apps into the blocking list only makes provisioning longer without making the device more useful.</p>
+
+
+
+<p class="wp-block-paragraph">Also question whether an app needs to be required at all. Many apps that only some users need are better published as Available in the Company Portal, with the onboarding guidance telling users to install what they need from there. That takes the app out of the Autopilot flow completely, avoids the evaluation cost on devices that never wanted it, and lets the user pull it down when they are ready.</p>
+
+
+
+<p class="wp-block-paragraph">Common examples of apps that are often configured as blocking apps include:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><th>App type</th><th>Autopilot guidance</th></tr><tr><td>Security tooling</td><td>Usually include if required before user access</td></tr><tr><td>VPN or network access</td><td>Include if needed for sign-in, access, or management</td></tr><tr><td>Identity or management agents</td><td>Include if required for baseline management</td></tr><tr><td>Core productivity apps</td><td>Include only if the user needs them before starting work</td></tr><tr><td>Large optional apps</td><td>Avoid blocking Autopilot unless required immediately</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The goal is to use Patch My PC apps where they make sense in the Autopilot flow.</p>
+
+
+
+<h3 id="h-base-installs-and-updates-are-different" class="wp-block-heading">Base installs and updates are different </h3>
+
+
+
+<p class="wp-block-paragraph">Patch My PC can create two kinds of Win32 app for the same product:</p>
+
+
+
+<ul class="wp-block-list">
+<li>A <strong>base install</strong> app installs the product. It has a detection rule and no version-based requirement rule, so it installs wherever it is assigned.</li>
+
+
+
+<li>An <strong>update</strong> app updates the product if an older version is already present. It has a requirement rule that checks for an eligible older version, and a detection rule that checks for the target version. It will not install the product on a device where the product is missing.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">For Autopilot this distinction matters. If Chrome must be on the device before the user signs in, the blocking app should be the Chrome <strong>base install</strong>, not the Chrome update.</p>
+
+
+
+<h2 id="h-how-the-ime-processes-required-apps-during-autopilot" class="wp-block-heading">How the IME processes required apps during Autopilot</h2>
+
+
+
+<p class="wp-block-paragraph">Patch My PC update apps are often deployed broadly, for example to All Devices or to large device rings. Those required assignments are still processed during provisioning, pre-provisioning, first sign-in, or shortly after the user reaches the desktop, depending on the scenario.</p>
+
+
+
+<p class="wp-block-paragraph">This article does not recommend trying to avoid update processing during Autopilot. As noted earlier, Intune has no native way to do that. The aim here is to explain what the processing costs so you can decide which apps belong in the Autopilot baseline and which should be assigned more selectively.</p>
+
+
+
+<h3 id="h-what-the-ime-does-with-every-required-app" class="wp-block-heading">What the IME does with every required app</h3>
+
+
+
+<p class="wp-block-paragraph">When a required Win32 app is assigned to a device, IME does not just install it. It first has to decide whether the app applies. For a Patch My PC update app that means running two pieces of logic:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Requirement rule</strong> &#8211; is an older, eligible version installed? If not, the app is not applicable and IME stops here.</li>
+
+
+
+<li><strong>Detection rule</strong> &#8211; is the target version already installed? If so, nothing to do.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">That is by design. An update app should never install a product that is not already present. A Chrome update should update Chrome where Chrome is installed and eligible, and do nothing on a device that was never built with Chrome.</p>
+
+
+
+<p class="wp-block-paragraph">When the IME evaluates these, deciding to do nothing still costs time and processing power. For script-based requirement and detection rules, IME hands execution to AgentExecutor, which starts a PowerShell process to run the script. Even when the script itself is quick, there is process start-up, execution, output capture, log writing, state update, and reporting overhead each time. Each script costs roughly two seconds of overhead, so an update app that runs a requirement script and a detection script can cost around five seconds of IME time per evaluation, before any download or install happens.</p>
+
+
+
+<h3 id="h-example-workload-calculation" class="wp-block-heading">Example workload calculation</h3>
+
+
+
+<p class="wp-block-paragraph">The following table is only an illustration. It is not a guaranteed provisioning delay, and not every app will always run every script in every pass.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><th>Required Win32 apps used as updates</th><th>Example evaluation time per app</th><th>Simple evaluation total</th></tr><tr><td>100 updates</td><td>5 seconds</td><td>Around 8 minutes</td></tr><tr><td>300 updates</td><td>5 seconds</td><td>Around 25 minutes</td></tr><tr><td>600 updates</td><td>5 seconds</td><td>Around 50 minutes</td></tr><tr><td>1,000 updates</td><td>5 seconds</td><td>Around 83 minutes</td></tr><tr><td>1,500 updates</td><td>5 seconds</td><td>Around 125 minutes</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The numbers are simplified, but they show why volume matters. Large required app estates create noticeable IME activity during provisioning and first sign-in, even when most of those updates ultimately do nothing because the product is not installed.</p>
+
+
+
+<h2 id="h-autopilot-scenarios" class="wp-block-heading">Autopilot scenarios</h2>
+
+
+
+<p class="wp-block-paragraph">The impact of required app processing depends on the Autopilot scenario. The same assignment behaves differently during user-driven Autopilot, pre-provisioning, device preparation, or reset and rebuild.</p>
+
+
+
+<h3 class="wp-block-heading">User-driven Autopilot</h3>
+
+
+
+<p class="wp-block-paragraph">For user-driven Autopilot, use the Enrollment Status Page to control which apps must complete before the user reaches the desktop. Under <strong>Block device use until required apps are installed</strong>, choose <strong>Selected</strong> rather than <strong>All</strong>.</p>
+
+
+
+<p class="wp-block-paragraph">Selecting an app in the ESP profile does not assign it. The ESP list only tells Intune which apps to track and wait for. Each selected app must also be assigned as <strong>Required</strong> to the device or user being provisioned, otherwise the app is never delivered to the device and ESP has nothing to track. If an app is selected in ESP but not assigned, ESP does not wait for it and the app is not installed.</p>
+
+
+
+<p class="wp-block-paragraph">Best practice:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Keep the ESP blocking app list small. Fewer than five apps is ideal, fewer than 10 is recommended.</li>
+
+
+
+<li>Block only on apps required before the user starts work, and use base install apps for these.</li>
+
+
+
+<li>Avoid using ESP as a catch-all app installation phase.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Selecting blocking apps stops ESP from waiting on every assigned required app: ESP tracks only the blocking apps. It does not mean the device is idle after ESP. Required Win32 apps that are not selected as blocking are still evaluated after first sign-in, and the user may notice the device is busy for a while after reaching the desktop.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/ap2.png"><img fetchpriority="high" decoding="async" width="780" height="764" src="https://patchmypc.com/app/uploads/2026/09/ap2.png" alt="" class="wp-image-194480" style="aspect-ratio:1.020963288679824;width:564px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap2.png 780w, https://patchmypc.com/app/uploads/2026/09/ap2-300x294.png 300w, https://patchmypc.com/app/uploads/2026/09/ap2-768x752.png 768w" sizes="(max-width: 780px) 100vw, 780px" /></a></figure>
+
+
+
+<p class="wp-block-paragraph">For Patch My PC apps, separate the day-one baseline from the rest of the update apps. Apps required for security, access, management, or immediate productivity belong in the Autopilot baseline. Update apps do not.</p>
+
+
+
+<h3 class="wp-block-heading">Autopilot pre-provisioning</h3>
+
+
+
+<p class="wp-block-paragraph">During the technician phase there is no user, so only <strong>device-targeted</strong> assignments are processed. User-targeted required apps wait until the user signs in.</p>
+
+
+
+<p class="wp-block-paragraph">Pre-provisioning has an additional ESP setting that controls technician phase behaviour:</p>
+
+
+
+<p class="wp-block-paragraph"><code>Only fail selected blocking apps in technician phase</code></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>No</strong> &#8211; the technician flow attempts only the selected blocking apps. Non-blocking apps are attempted later when the user signs in.</li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Yes</strong> &#8211; Intune attempts <em>all</em> device-targeted required apps during the technician flow, but only fails the deployment if one of the selected blocking apps fails. If the device is already targeted with hundreds of Patch My PC update apps, all of them are evaluated during the technician flow, which can significantly extend it.</li>
+</ul>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="772" height="375" src="https://patchmypc.com/app/uploads/2026/09/ap3.png" alt="" class="wp-image-194483" style="aspect-ratio:2.058796566380532;width:654px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap3.png 772w, https://patchmypc.com/app/uploads/2026/09/ap3-300x146.png 300w, https://patchmypc.com/app/uploads/2026/09/ap3-768x373.png 768w" sizes="(max-width: 772px) 100vw, 772px" /></figure>
+
+
+
+<p class="wp-block-paragraph">For environments with a large Patch My PC Win32 estate, this setting matters. Setting it to <strong>No</strong> keeps the technician phase focused on the blocking apps. It does not remove the need to review broader required assignments, because those apps are still evaluated once the user signs in.</p>
+
+
+
+<p class="wp-block-paragraph">Best practice:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Keep the technician phase focused on the required baseline.</li>
+
+
+
+<li>Use selected blocking apps for apps that must be installed before reseal.</li>
+
+
+
+<li>Set <strong>Only fail selected blocking apps in technician phase</strong> to <strong>No</strong>.</li>
+
+
+
+<li>Expect required update apps to be evaluated again in the user phase, and review broad required assignments accordingly.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Windows Autopilot device preparation</h3>
+
+
+
+<p class="wp-block-paragraph">For Windows Autopilot device preparation, use the selected apps list in the device preparation policy to control what must run during OOBE. Only device-targeted apps can be selected, and the policy caps the list at a small number of apps, so it can only ever hold the baseline.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="770" height="537" src="https://patchmypc.com/app/uploads/2026/09/ap4.png" alt="" class="wp-image-194615" style="aspect-ratio:1.433933715482876;width:676px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap4.png 770w, https://patchmypc.com/app/uploads/2026/09/ap4-300x209.png 300w, https://patchmypc.com/app/uploads/2026/09/ap4-768x536.png 768w" sizes="(max-width: 770px) 100vw, 770px" /></figure>
+
+
+
+<p class="wp-block-paragraph">As with ESP, selecting an app in the device preparation policy does not assign it. Each selected app must also be assigned as <strong>Required</strong> to the device group used by the device preparation policy. An app that is selected but not assigned to that group is not installed during OOBE.</p>
+
+
+
+<p class="wp-block-paragraph">Best practice:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Keep the app list focused on the required baseline.</li>
+
+
+
+<li>Select only apps required before the user starts work.</li>
+
+
+
+<li>Do not use device preparation as a catch-all app installation phase.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Device preparation is separate from classic Autopilot and ESP, but the app guidance is the same. Required apps assigned outside the selected apps list are still evaluated after the device preparation flow completes.</p>
+
+
+
+<h2 class="wp-block-heading">Required app targeting limitations</h2>
+
+
+
+<p class="wp-block-paragraph">If a required Win32 app is assigned to a user or device, Intune delivers that policy to the IME and the IME has to decide what to do with it. Requirement and detection logic prevents the wrong install, but the logic still has to run.</p>
+
+
+
+<p class="wp-block-paragraph">There is no native Intune option that says:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Make this required app apply to this broad population, but do not evaluate it during Autopilot or first sign-in.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">There is no &#8220;defer until after provisioning&#8221;, no &#8220;evaluate only after day one&#8221;, and no way for a Win32 app to tell IME to skip it while ESP is running. ESP blocking app selection controls what the <em>user waits for</em>; it does not control what IME <em>evaluates</em>.</p>
+
+
+
+<p class="wp-block-paragraph">Because of that limitation, assignment scope is the only setting that changes the amount of work. The broader the required assignment, the more work the platform does to decide what applies.</p>
+
+
+
+<h3 id="h-order-of-installation" class="wp-block-heading">Order of installation</h3>
+
+
+
+<p class="wp-block-paragraph">Its worth knowing that you cannot control the order in which IME works through the required apps. There is no priority setting. IME processes apps in alphabetical order of their app ID (GUID), so the app whose GUID sorts closest to <code>00000000-0000-...</code> is evaluated first and the one closest to <code>ffffffff-ffff-...</code> is evaluated last. The order has nothing to do with how important the app is or when it was assigned. If a blocking app happens to have a GUID that sorts late, it can sit behind hundreds of update app evaluations before IME reaches it. App dependencies are the only way to force one app to be processed before another.</p>
+
+
+
+<h2 id="h-reducing-evaluation-during-autopilot" class="wp-block-heading">Reducing evaluation during Autopilot</h2>
+
+
+
+<p class="wp-block-paragraph">If the evaluation overhead is a problem in your environment and blocking apps does not work in your specific scenario, the options below can reduce it. Each one works by keeping the app policy off the device entirely for the duration of Autopilot, rather than by making the evaluation cheaper.</p>
+
+
+
+<h3 id="h-option-1-exclude-autopilot-device-groups" class="wp-block-heading">Option 1: Exclude Autopilot device groups</h3>
+
+
+
+<p class="wp-block-paragraph">Some organizations add devices to a dedicated group while they are being provisioned, populated by automation when the device is registered or enrolled, and removed by the same automation once provisioning is complete. That group can be used as an exclude assignment on Patch My PC update apps, so devices in it are not targeted with updates until they leave it.</p>
+
+
+
+<p class="wp-block-paragraph">Do not use a dynamic group based on the Autopilot device attribute for this. A device matches that rule for as long as it is Autopilot-registered, so it never leaves the group and the exclusion becomes permanent.</p>
+
+
+
+<p class="wp-block-paragraph">The static group approach depends entirely on the automation that removes the device, and on that removal being reliable. If a device is reset and re-provisioned, the automation also needs to add it back to the group at re-enrollment; if it does not, the device evaluates the full update estate during ESP and first sign-in on the second run, which is the harmless way for this approach to fail.</p>
+
+
+
+<h3 class="wp-block-heading">Option 2: Assignment filters</h3>
+
+
+
+<p class="wp-block-paragraph">Assignment filters can exclude devices from an app assignment based on device properties. The useful property here is deviceCategory, because it can be changed after provisioning and so can act as a signal that provisioning is complete.</p>
+
+
+
+<p class="wp-block-paragraph">For example, an update app assigned as required to All Devices can carry an exclude filter that keeps it off devices whose device category is still unset or still reads &#8220;Provisioning&#8221;. Once the category is changed, either by the user at enrollment or by automation, the filter no longer excludes the device and updates begin to apply at the next check-in.</p>
+
+
+
+<p class="wp-block-paragraph">Filters are evaluated in the service at each check-in, so there is nothing for IME to run on the client for an excluded app.</p>
+
+
+
+<p class="wp-block-paragraph">Do not build the exclusion on a property that never changes. enrollmentProfileName, for example, identifies the Autopilot profile the device enrolled with and stays set for the life of the device record. An exclude filter based on it alone would keep updates off the device permanently, not just during provisioning.</p>
+
+
+
+<p class="wp-block-paragraph">Device category also only helps on a device&#8217;s first provisioning. If a device is reset and re-provisioned with the same Intune device record, the category is still set from the first time round, the filter no longer excludes the device, and it evaluates the full update estate during ESP and first sign-in. That is the harmless direction to fail in, because the device is still patched at the end of it, but if the rebuild case matters to you the reset process needs to clear the category.</p>
+
+
+
+<h3 class="wp-block-heading">Option 3: Narrow the assignments</h3>
+
+
+
+<p class="wp-block-paragraph">The simplest option is often to review why every update is assigned to All Devices in the first place. An update app for a product that only exists on a subset of devices can be assigned to a group representing that subset. This reduces evaluation on every device at every check-in, not only during Autopilot.</p>
+
+
+
+<h3 id="h-before-you-exclude-updates" class="wp-block-heading">Before you exclude updates</h3>
+
+
+
+<p class="wp-block-paragraph">All three options mean an update is temporarily or permanently not assigned to a device. Stop and consider that and think about what happens if the exclusion is not removed. If the automation that removes the exclusion breaks, if a dynamic group rule stops matching, or if a filter is written incorrectly, the result is a device that never receives updates and nobody notices until it starts to show up in your reports.</p>
+
+
+
+<p class="wp-block-paragraph">IME evaluation overhead is a legitimate performance hit when you are deploying hundreds of thousands of required Win32 apps as updates, but it has no security impact. A device that spends an extra 30 minutes evaluating updates after first sign-in is still fully patched at the end of it.</p>
+
+
+
+<p class="wp-block-paragraph">For most environments the recommendation is:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Keep the ESP and device preparation baselines small and built from base install apps.</li>
+
+
+
+<li>Set <strong>Only fail selected blocking apps in technician phase</strong> to <strong>No</strong>.</li>
+
+
+
+<li>Narrow update assignments where the product clearly only exists on a subset of devices.</li>
+
+
+
+<li>Use group or filter exclusions only if the remaining overhead is still a problem, and only where the removal of the exclusion is monitored.</li>
+</ol>
+
+
+
+<h2 class="wp-block-heading">Practical checklist</h2>
+
+
+
+<p class="wp-block-paragraph">Use this checklist when reviewing Patch My PC apps for Autopilot:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Check</th><th>Guidance</th></tr></thead><tbody><tr><td>Is the app required before the user signs in?</td><td>Consider it for ESP blocking or device preparation selection, using the base install app</td></tr><tr><td>Is the app selected in ESP or the device preparation policy?</td><td>Confirm it is also assigned as Required to the devices or users being provisioned; selection alone does not install it</td></tr><tr><td>Is the app security, access, identity, or management related?</td><td>Usually keep it in the baseline if required early</td></tr><tr><td>Is the app large or slow to install?</td><td>Avoid blocking Autopilot unless required immediately</td></tr><tr><td>Is the app an update for software not present on new builds?</td><td>It will never install during Autopilot; review whether it needs broad required targeting</td></tr><tr><td>Is the app only relevant to certain device types?</td><td>Use groups, filters, or device categories</td></tr><tr><td>Is the app assigned broadly because the requirement script will prevent the wrong install?</td><td>The script prevents the install, not the evaluation; review the assignment scope</td></tr><tr><td>Is pre-provisioning in use?</td><td>Set <code>Only fail selected blocking apps in technician phase</code> to <strong>No</strong></td></tr><tr><td>Are update apps excluded during provisioning by a group or filter?</td><td>Confirm something removes the exclusion, and monitor it</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/">Using Patch My PC Win32 Apps with Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Defender is On. Intune Says Noncompliant</title>
 		<link>https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/?utm_term=rss</link>
 					<comments>https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/#respond</comments>
@@ -61,7 +508,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="1368" height="852" src="https://patchmypc.com/app/uploads/2026/09/image_01.jpg" alt="" class="wp-image-194569" style="aspect-ratio:1.605645817984412;width:498px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_01.jpg 1368w, https://patchmypc.com/app/uploads/2026/09/image_01-300x187.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_01-1024x638.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_01-768x478.jpg 768w" sizes="(max-width: 1368px) 100vw, 1368px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1368" height="852" src="https://patchmypc.com/app/uploads/2026/09/image_01.jpg" alt="" class="wp-image-194569" style="aspect-ratio:1.605645817984412;width:498px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_01.jpg 1368w, https://patchmypc.com/app/uploads/2026/09/image_01-300x187.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_01-1024x638.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_01-768x478.jpg 768w" sizes="(max-width: 1368px) 100vw, 1368px" /></figure>
 
 
 
@@ -2586,51 +3033,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://patchmypc.com/blog/inside-intunes-new-sync-status-window/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Patch My PC Publisher Production Version 3.0.4.0 Released</title>
-		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-4-0-released/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-4-0-released/#respond</comments>
-		
-		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
-		<pubDate>Mon, 10 Aug 2026 19:45:46 +0000</pubDate>
-				<category><![CDATA[Production Release]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=191606</guid>
-
-					<description><![CDATA[<p>This release contains a variety of fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-4-0-released/">Patch My PC Publisher Production Version 3.0.4.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This release contains a variety of fixes, as noted below.</p>
-
-
-
-<p class="wp-block-paragraph">This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&nbsp;<strong><a href="https://patchmypc.com/publishing-service-setup-documentation">MSI installer</a></strong>.</p>
-
-
-
-<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Fixes generic settings &#8220;File may be locked&#8221; error and replaces it with more descriptive error message.​</li>
-
-
-
-<li>Fixes configmgr user-based apps always installing as SYSTEM</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-4-0-released/">Patch My PC Publisher Production Version 3.0.4.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-4-0-released/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
