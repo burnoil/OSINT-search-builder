@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Sat, 12 Sep 2026 16:42:09 +0000</lastBuildDate>
+	<lastBuildDate>Sun, 13 Sep 2026 08:26:04 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -53,29 +53,37 @@
 
 
 
-<h2 class="wp-block-heading">Summary</h2>
+<h2 id="h-key-points" class="wp-block-heading">Key Points</h2>
 
 
 
 <ul class="wp-block-list">
-<li>Decide which apps the device must have at each stage of Autopilot, and keep the blocking app list small.</li>
+<li>Put only the apps a user needs before they can start work in the ESP blocking app list or the device preparation selected apps list, and keep that list small.</li>
 
 
 
-<li>Use Patch My PC <strong>base install</strong> apps, not update apps, for anything that must be installed before the user signs in.</li>
+<li>Use Patch My PC base install apps for those, not update apps.</li>
 
 
 
-<li>For pre-provisioning, set <strong>Only fail selected blocking apps in technician phase</strong> to <strong>No</strong> so the technician phase stays focused on the blocking apps.</li>
+<li>Selecting an app in ESP or device preparation does not assign it. The app still needs a Required assignment to the devices or users being provisioned.</li>
 
 
 
-<li>There is no native Intune setting that defers a required app until after Autopilot.</li>
+<li>Every required Win32 app assigned to a device is evaluated by IME during provisioning and first sign-in, even when it does not apply.</li>
+
+
+
+<li>For pre-provisioning, set Only fail selected blocking apps in technician phase to No.</li>
+
+
+
+<li>Intune has no setting that defers a required app until after Autopilot.</li>
 </ul>
 
 
 
-<h2 id="h-recommended-approach" class="wp-block-heading">Recommended approach</h2>
+<h2 id="h-which-apps-belong-in-the-blocking-list" class="wp-block-heading">Which apps belong in the blocking list</h2>
 
 
 
@@ -129,6 +137,90 @@
 
 
 
+<h2 id="h-adding-patch-my-pc-apps-to-the-esp-profile" class="wp-block-heading">Adding Patch My PC apps to the ESP Profile</h2>
+
+
+
+<p class="wp-block-paragraph">The steps are the same whichever Autopilot scenario you use. Create the base install app, assign it as Required to the group the Autopilot devices belong to, then select it in the ESP profile. Both Patch My PC Publisher and Patch My PC Cloud can manage the ESP step for you and keep it current as the app is updated.</p>
+
+
+
+<h3 id="h-patch-my-pc-cloud" class="wp-block-heading">Patch My PC Cloud</h3>
+
+
+
+<p class="wp-block-paragraph">In the deployment wizard, add the <strong>ESP Profiles</strong> tool on the Configurations tab and select one or more profiles. When a new version of the app is created during a scheduled sync, the previous version is replaced in the ESP profile, so the blocking app is never left pointing at a version that potentially no longer exists.. </p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/ap6.png"><img fetchpriority="high" decoding="async" width="1024" height="840" src="https://patchmypc.com/app/uploads/2026/09/ap6-1024x840.png" alt="" class="wp-image-194636" style="aspect-ratio:1.219074370326277;width:679px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap6-1024x840.png 1024w, https://patchmypc.com/app/uploads/2026/09/ap6-300x246.png 300w, https://patchmypc.com/app/uploads/2026/09/ap6-768x630.png 768w, https://patchmypc.com/app/uploads/2026/09/ap6.png 1201w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
+
+
+
+<p class="wp-block-paragraph">Important considerations:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Adding the app to an ESP profile does not assign it. The app still needs a Required assignment to the devices or users being provisioned.</li>
+
+
+
+<li>Only ESP profiles with <code>Show app and profile configuration progress enabled</code> appear in the list.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">For more information, see <a href="https://docs.patchmypc.com/patch-my-pc-cloud/deployments/deploy-app/configurations-tab/additional-tools/esp-profiles">https://docs.patchmypc.com/patch-my-pc-cloud/deployments/deploy-app/configurations-tab/additional-tools/esp-profiles</a></p>
+
+
+
+<h3 id="h-patch-my-pc-publisher" class="wp-block-heading">Patch My PC Publisher</h3>
+
+
+
+<p class="wp-block-paragraph">On the Intune Apps tab, right-click a product, vendor, or product group and choose <strong>Manage Enrollment Status Page</strong>. Select the ESP profiles the app should be added to and click OK. The association is made at the next sync. When Publisher publishes a new version of the app, it removes the previous version it created from those ESP profiles and adds the new one, so the blocking app is never left pointing at a version that no longer exists. </p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/ap5.png"><img decoding="async" width="1024" height="612" src="https://patchmypc.com/app/uploads/2026/09/ap5-1024x612.png" alt="" class="wp-image-194634" style="aspect-ratio:1.6732625236174232;width:652px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap5-1024x612.png 1024w, https://patchmypc.com/app/uploads/2026/09/ap5-300x179.png 300w, https://patchmypc.com/app/uploads/2026/09/ap5-768x459.png 768w, https://patchmypc.com/app/uploads/2026/09/ap5.png 1249w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
+
+
+
+<p class="wp-block-paragraph">Important considerations:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Adding the app to an ESP profile does not assign it. The app still needs a Required assignment to the devices or users being provisioned.</li>
+
+
+
+<li>Only ESP profiles with <code>Show app and profile configuration progress</code> enabled appear in the list. </li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">For more information, see <a href="https://docs.patchmypc.com/patch-my-pc-publisher/customizations/list-customizations/manage-enrollment-status-page">https://docs.patchmypc.com/patch-my-pc-publisher/customizations/list-customizations/manage-enrollment-status-page</a></p>
+
+
+
+<h3 id="h-windows-autopilot-device-preparation-support" class="wp-block-heading">Windows Autopilot device preparation support</h3>
+
+
+
+<p class="wp-block-paragraph">Neither Publisher nor Cloud can add an app to a device preparation policy. After the base install app has been created and assigned as Required to the device group used by the policy, select it in the policy&#8217;s blocking app list manually in Intune. There is an idea open to add this to the product at <a href="https://ideas.patchmypc.com/ideas/PATCHMYPC-I-4284">https://ideas.patchmypc.com/ideas/PATCHMYPC-I-4284</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Because the app is not managed alongside the policy, there is a risk to be aware of. When Patch My PC publishes a new version of an app, the previous version it created can be deleted from Intune depending on your update and cleanup settings. If that version was selected in a device preparation policy, it disappears from the policy&#8217;s app list without warning, and the next device onboarding through Autopilot will not get it.</p>
+
+
+
+<p class="wp-block-paragraph">A workaround until the idea is delivered is to create a second, dedicated deployment of the app in Patch My PC Cloud, scoped to the Autopilot device group, with Updates Paused enabled. That deployment does not update itself out of existence, so the Intune app it creates can be relied on in the device preparation policy. The cost is that this copy does not stay current on its own, you need to update it manually from time to time, in the device preparation policy, so that devices are not provisioned with an old version. At this time, there is not a way to create a second copy of the same app in Patch My PC Publisher.</p>
+
+
+
 <h2 id="h-how-the-ime-processes-required-apps-during-autopilot" class="wp-block-heading">How the IME processes required apps during Autopilot</h2>
 
 
@@ -145,17 +237,7 @@
 
 
 
-<p class="wp-block-paragraph">When a required Win32 app is assigned to a device, IME does not just install it. It first has to decide whether the app applies. For a Patch My PC update app that means running two pieces of logic:</p>
-
-
-
-<ol class="wp-block-list">
-<li><strong>Requirement rule</strong> &#8211; is an older, eligible version installed? If not, the app is not applicable and IME stops here.</li>
-
-
-
-<li><strong>Detection rule</strong> &#8211; is the target version already installed? If so, nothing to do.</li>
-</ol>
+<p class="wp-block-paragraph">When a required Win32 app is assigned to a device, IME does not just install it. It first has to decide whether the app applies. For Patch My PC update apps, IME evaluates requirement and detection logic to determine whether the update applies. The requirement rule checks whether an older eligible version is installed, and the detection rule checks whether the target version is already installed.</p>
 
 
 
@@ -163,7 +245,7 @@
 
 
 
-<p class="wp-block-paragraph">When the IME evaluates these, deciding to do nothing still costs time and processing power. For script-based requirement and detection rules, IME hands execution to AgentExecutor, which starts a PowerShell process to run the script. Even when the script itself is quick, there is process start-up, execution, output capture, log writing, state update, and reporting overhead each time. Each script costs roughly two seconds of overhead, so an update app that runs a requirement script and a detection script can cost around five seconds of IME time per evaluation, before any download or install happens.</p>
+<p class="wp-block-paragraph">When the IME evaluates these, if the outcome is to &#8220;do nothing&#8221;, that still costs time and processing power. For script-based requirement and detection rules, IME hands execution to AgentExecutor, which starts a PowerShell process to run the script. Even when the script itself is quick, there is process start-up, execution, output capture, log writing, state update, and reporting overhead each time. Each script costs roughly two seconds of overhead, so an update app that runs a requirement script and a detection script can cost around five seconds of IME time per evaluation, before any download or install happens.</p>
 
 
 
@@ -191,7 +273,7 @@
 
 
 
-<h3 class="wp-block-heading">User-driven Autopilot</h3>
+<h3 id="h-user-driven-autopilot" class="wp-block-heading">User-driven Autopilot</h3>
 
 
 
@@ -225,7 +307,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/ap2.png"><img fetchpriority="high" decoding="async" width="780" height="764" src="https://patchmypc.com/app/uploads/2026/09/ap2.png" alt="" class="wp-image-194480" style="aspect-ratio:1.020963288679824;width:564px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap2.png 780w, https://patchmypc.com/app/uploads/2026/09/ap2-300x294.png 300w, https://patchmypc.com/app/uploads/2026/09/ap2-768x752.png 768w" sizes="(max-width: 780px) 100vw, 780px" /></a></figure>
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/ap2.png"><img decoding="async" width="780" height="764" src="https://patchmypc.com/app/uploads/2026/09/ap2.png" alt="" class="wp-image-194480" style="aspect-ratio:1.020963288679824;width:564px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap2.png 780w, https://patchmypc.com/app/uploads/2026/09/ap2-300x294.png 300w, https://patchmypc.com/app/uploads/2026/09/ap2-768x752.png 768w" sizes="(max-width: 780px) 100vw, 780px" /></a></figure>
 
 
 
@@ -233,7 +315,7 @@
 
 
 
-<h3 class="wp-block-heading">Autopilot pre-provisioning</h3>
+<h3 id="h-autopilot-pre-provisioning" class="wp-block-heading">Autopilot pre-provisioning</h3>
 
 
 
@@ -256,7 +338,7 @@
 
 
 <ul class="wp-block-list">
-<li><strong>Yes</strong> &#8211; Intune attempts <em>all</em> device-targeted required apps during the technician flow, but only fails the deployment if one of the selected blocking apps fails. If the device is already targeted with hundreds of Patch My PC update apps, all of them are evaluated during the technician flow, which can significantly extend it.</li>
+<li><strong>Yes</strong> &#8211; Intune attempts <em>all</em> device-targeted required apps during the technician flow, but only fails the deployment if one of the selected blocking apps fails. If the device is already targeted with hundreds of Patch My PC update apps, those apps can be evaluated during the technician flow, which can significantly extend it.</li>
 </ul>
 
 
@@ -291,7 +373,7 @@
 
 
 
-<h3 class="wp-block-heading">Windows Autopilot device preparation</h3>
+<h3 id="h-windows-autopilot-device-preparation" class="wp-block-heading">Windows Autopilot device preparation</h3>
 
 
 
@@ -329,7 +411,7 @@
 
 
 
-<h2 class="wp-block-heading">Required app targeting limitations</h2>
+<h2 id="h-required-app-targeting-limitations" class="wp-block-heading">Required app targeting limitations</h2>
 
 
 
@@ -359,63 +441,33 @@
 
 
 
-<p class="wp-block-paragraph">Its worth knowing that you cannot control the order in which IME works through the required apps. There is no priority setting. IME processes apps in alphabetical order of their app ID (GUID), so the app whose GUID sorts closest to <code>00000000-0000-...</code> is evaluated first and the one closest to <code>ffffffff-ffff-...</code> is evaluated last. The order has nothing to do with how important the app is or when it was assigned. If a blocking app happens to have a GUID that sorts late, it can sit behind hundreds of update app evaluations before IME reaches it. App dependencies are the only way to force one app to be processed before another.</p>
+<p class="wp-block-paragraph">It&#8217;s worth knowing that you cannot control the order in which IME works through the required apps. There is no priority setting. IME processes apps in alphabetical order of their app ID (GUID), so the app whose GUID sorts closest to <code>00000000-0000-...</code> is evaluated first and the one closest to <code>ffffffff-ffff-...</code> is evaluated last. The order has nothing to do with how important the app is or when it was assigned. If a blocking app happens to have a GUID that sorts late, it can sit behind hundreds of update app evaluations before IME reaches it. App dependencies are the only way to force one app to be processed before another.</p>
 
 
 
-<h2 id="h-reducing-evaluation-during-autopilot" class="wp-block-heading">Reducing evaluation during Autopilot</h2>
+<h2 id="h-targeting-considerations" class="wp-block-heading">Targeting considerations</h2>
 
 
 
-<p class="wp-block-paragraph">If the evaluation overhead is a problem in your environment and blocking apps does not work in your specific scenario, the options below can reduce it. Each one works by keeping the app policy off the device entirely for the duration of Autopilot, rather than by making the evaluation cheaper.</p>
+<p class="wp-block-paragraph">Because assignment scope is the only thing that changes how much policy the IME has to evaluate, it is worth reviewing how Patch My PC update apps are targeted. None of the points below are Autopilot features. They are ordinary targeting decisions that could reduce the work a new device does during provisioning and first sign-in.</p>
 
 
 
-<h3 id="h-option-1-exclude-autopilot-device-groups" class="wp-block-heading">Option 1: Exclude Autopilot device groups</h3>
+<ul class="wp-block-list">
+<li><strong>Narrow the assignments</strong><br>Review why every update is assigned to All Devices in the first place. An update for a product that only exists on a subset of devices can be assigned to a group that represents that subset.</li>
 
 
 
-<p class="wp-block-paragraph">Some organizations add devices to a dedicated group while they are being provisioned, populated by automation when the device is registered or enrolled, and removed by the same automation once provisioning is complete. That group can be used as an exclude assignment on Patch My PC update apps, so devices in it are not targeted with updates until they leave it.</p>
+<li><strong>Use filters or device categories for known device types</strong><br>Where a product only belongs on a particular kind of device, such as a model, a department, or a role, an assignment filter or a device category can keep the update app off everything else. Filters are resolved in the service at check-in, so an app excluded by a filter is never delivered to the IME for evaluation.</li>
 
 
 
-<p class="wp-block-paragraph">Do not use a dynamic group based on the Autopilot device attribute for this. A device matches that rule for as long as it is Autopilot-registered, so it never leaves the group and the exclusion becomes permanent.</p>
+<li><strong>Use your existing ring groups</strong><br>If you already run a phased ring strategy, and you already have a mechanism that guarantees every enrolled device ends up in at least one ring, such as Windows Autopatch groups or your own ring group automation, assign Patch My PC update apps to those ring groups rather than to All Devices. A device that has just enrolled is not in a ring yet, so it is not targeted with update policy while it is being provisioned, and it starts receiving updates once the ring mechanism places it, the same way it starts receiving Windows updates.<br><br>The work you have already done to get devices into rings is doing the targeting for you, and the &#8220;never patched&#8221; failure mode is covered by whatever monitoring you already have on ring membership. This only holds if the ring mechanism is reliable and every device is guaranteed to land in a ring. A device that falls through the gaps misses application updates as well as everything else assigned to the rings.</li>
 
 
 
-<p class="wp-block-paragraph">The static group approach depends entirely on the automation that removes the device, and on that removal being reliable. If a device is reset and re-provisioned, the automation also needs to add it back to the group at re-enrollment; if it does not, the device evaluates the full update estate during ESP and first sign-in on the second run, which is the harmless way for this approach to fail.</p>
-
-
-
-<h3 class="wp-block-heading">Option 2: Assignment filters</h3>
-
-
-
-<p class="wp-block-paragraph">Assignment filters can exclude devices from an app assignment based on device properties. The useful property here is deviceCategory, because it can be changed after provisioning and so can act as a signal that provisioning is complete.</p>
-
-
-
-<p class="wp-block-paragraph">For example, an update app assigned as required to All Devices can carry an exclude filter that keeps it off devices whose device category is still unset or still reads &#8220;Provisioning&#8221;. Once the category is changed, either by the user at enrollment or by automation, the filter no longer excludes the device and updates begin to apply at the next check-in.</p>
-
-
-
-<p class="wp-block-paragraph">Filters are evaluated in the service at each check-in, so there is nothing for IME to run on the client for an excluded app.</p>
-
-
-
-<p class="wp-block-paragraph">Do not build the exclusion on a property that never changes. enrollmentProfileName, for example, identifies the Autopilot profile the device enrolled with and stays set for the life of the device record. An exclude filter based on it alone would keep updates off the device permanently, not just during provisioning.</p>
-
-
-
-<p class="wp-block-paragraph">Device category also only helps on a device&#8217;s first provisioning. If a device is reset and re-provisioned with the same Intune device record, the category is still set from the first time round, the filter no longer excludes the device, and it evaluates the full update estate during ESP and first sign-in. That is the harmless direction to fail in, because the device is still patched at the end of it, but if the rebuild case matters to you the reset process needs to clear the category.</p>
-
-
-
-<h3 class="wp-block-heading">Option 3: Narrow the assignments</h3>
-
-
-
-<p class="wp-block-paragraph">The simplest option is often to review why every update is assigned to All Devices in the first place. An update app for a product that only exists on a subset of devices can be assigned to a group representing that subset. This reduces evaluation on every device at every check-in, not only during Autopilot.</p>
+<li><strong>Filters and groups are not Autopilot phase detection aware</strong><br>There is no device property that says &#8220;this device is currently being provisioned&#8221;. Properties that identify Autopilot devices, such as the enrollment profile name, stay set for the life of the device record, so an exclusion built on them is permanent rather than temporary. Some organizations build automation that adds devices to an exclusion group during provisioning and removes them afterwards or changes a device category once provisioning completes. That is possible, but it is a custom solution with its own failure risks. If the exclusion is never removed, the device never receives updates and nothing natively in Intune flags app compliance. Weigh that against the cost it avoids.</li>
+</ul>
 
 
 
@@ -423,7 +475,7 @@
 
 
 
-<p class="wp-block-paragraph">All three options mean an update is temporarily or permanently not assigned to a device. Stop and consider that and think about what happens if the exclusion is not removed. If the automation that removes the exclusion breaks, if a dynamic group rule stops matching, or if a filter is written incorrectly, the result is a device that never receives updates and nobody notices until it starts to show up in your reports.</p>
+<p class="wp-block-paragraph">All four options above mean an update is temporarily or permanently not assigned to a device. Stop and consider that and think about what happens if the exclusion is not removed. If the automation that removes the exclusion breaks, if a dynamic group rule stops matching, or if a filter is written incorrectly, the result is a device that never receives updates and nobody notices until it starts to show up in your reports.</p>
 
 
 
@@ -453,7 +505,7 @@
 
 
 
-<h2 class="wp-block-heading">Practical checklist</h2>
+<h2 id="h-practical-checklist" class="wp-block-heading">Practical checklist</h2>
 
 
 
