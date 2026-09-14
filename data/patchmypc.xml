@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Sun, 13 Sep 2026 08:26:04 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 14 Sep 2026 16:03:13 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -552,6 +552,10 @@
 
 
 
+<p class="has-small-font-size wp-block-paragraph"><strong>Please Note</strong>: The PowerShell script and the link to the official Defender update are not supported by Patch My PC. The PowerShell script itself should be threated as an informal script to better understand the scenario and details</p>
+
+
+
 <h2 id="h-defender-turned-off" class="wp-block-heading">Defender Turned Off</h2>
 
 
@@ -748,7 +752,7 @@
 
 
 
-<p class="wp-block-paragraph">Once <a href="https://call4cloud.nl/defenderupdate.zip">4.18.26080.4 became available,</a> we moved a test device to the Defender Beta platform update channel so we did not have to wait for the Broad rollout.</p>
+<p class="wp-block-paragraph">Once<strong> 4.18.26080.4 </strong>became available, we moved a test device to the Defender Beta platform update channel so we did not have to wait for the Broad rollout.</p>
 
 
 
@@ -764,7 +768,7 @@
 
 
 
-<p class="wp-block-paragraph">Once we validated the fix, we captured the Download itself and published it here. <a href="https://call4cloud.nl/defenderupdate.zip">Defender update here</a></p>
+<p class="wp-block-paragraph">Once we validated the fix, we captured the Download itself and were able to deploy it to different devices to check if it fixed the issue&#8230;. which it did.</p>
 
 
 
