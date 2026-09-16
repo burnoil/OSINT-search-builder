@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 14 Sep 2026 16:03:13 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 16 Sep 2026 15:43:23 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,177 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Preview Version 3.1.0.286 Released</title>
+		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Wed, 16 Sep 2026 15:43:21 +0000</pubDate>
+				<category><![CDATA[Preview Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=194944</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Improvements Fixes</p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/">Patch My PC Publisher Preview Version 3.1.0.286 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<h2 id="h-improvements" class="wp-block-heading">Improvements</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Publisher UI updates. Cloud, WSUS Options, Sync Schedule, About &amp; Service Status, Notifications (SMTP/Webhooks), Advanced, ConfigMgr Base Install Options, and the Scan wizards have all been redesigned with a consistent, card-based layout.​</li>
+
+
+
+<li>Restored quick type-to-jump search on the product tree views.​</li>
+
+
+
+<li>Context menus no longer overflow the screen &#8211; they scroll instead.​</li>
+
+
+
+<li>Clearer validation errors now appear when saving or applying webhook settings.​</li>
+
+
+
+<li>Webhook settings can be copied inline instead of opening a separate editor.​</li>
+
+
+
+<li>Tenant icon uploads are now validated by actual file content, not just file extension.​</li>
+
+
+
+<li>Advanced settings tab layout fixed: correct rail width/height, no redundant page title, proper spacing.​</li>
+
+
+
+<li>Redesigned the &#8220;Conflicting Processes&#8221; preview notification to render in-process.​</li>
+
+
+
+<li>Enter key now activates NumberSelector and SpinTimePicker controls inside dialogs.​</li>
+
+
+
+<li>Add support for naming conventions on WSUS products</li>
+</ul>
+
+
+
+<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Ensure code-signing enforces timestamping and provide a clearer error when a certificate uses an unsupported legacy SHA-1 key.​</li>
+
+
+
+<li>Fixed &#8220;Exclude From Auto-Enrollment&#8221; not respecting product-level and vendor-override changes.​</li>
+
+
+
+<li>Fixed email reports listing products in reverse (Z-A) order.​</li>
+
+
+
+<li>Fixed oversized dialogs and truncated hostnames in heartbeat/message dialogs.​</li>
+
+
+
+<li>Fixed cursor stuck in a spinner state after disconnecting or closing the cloud sign-in browser.​</li>
+
+
+
+<li>Fixed misplaced dependency badges on grouped grid cards.​</li>
+
+
+
+<li>Fixed an extra empty column appearing in smart-resize and Intune/CVE import grids.​</li>
+
+
+
+<li>Fixed Copy Products ignoring an &#8220;All Vendors&#8221; install-override setting.​</li>
+
+
+
+<li>Added a warning and read-only mode when required WSUS admin tools are missing.​</li>
+
+
+
+<li>Blocked publishing or redeploying custom apps that are missing their cloud source files.​</li>
+
+
+
+<li>Fixed multiple Intune tenant management issues: stale names/results after rename, new tenants showing old data, deleting/favoriting unconfigured tenants, duplicate import messaging, and certificate-auth save validation.​</li>
+
+
+
+<li>Fixed Publisher freezing when refreshing after selecting many Catalog products.​</li>
+
+
+
+<li>Fixed a WSUS update re-signing failure.​</li>
+
+
+
+<li>Fixed a permissions issue causing the settings window to fail to open across user accounts.​</li>
+
+
+
+<li>Fixed duplicate &#8220;Cloud Connection Cleared&#8221; dialogs causing Publisher to hang.​</li>
+
+
+
+<li>Restored TreeView selection, scroll position, and expansion state after applying filters.​</li>
+
+
+
+<li>Fixed remote UI incorrectly showing service status as &#8220;Unknown&#8221; instead of &#8220;Running&#8221;.​</li>
+
+
+
+<li>Fixed the SMS Provider connection badge staying green after saving an invalid server name.​</li>
+
+
+
+<li>Fixed publishing alerts showing an internal title instead of the catalog name.​</li>
+
+
+
+<li>Fixed a crash in WSUS Options when the WSUS service and IIS were both offline.​</li>
+
+
+
+<li>Fixed recurring, unexplained &#8220;republish needed&#8221; warnings for WSUS updates.​</li>
+
+
+
+<li>Fixed a missing cloud-deployment indicator for custom apps coexisting with cloud-managed apps.​</li>
+
+
+
+<li>Fixed slow ConfigMgr cold sync caused by a per-app install-context check.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/">Patch My PC Publisher Preview Version 3.1.0.286 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Using Patch My PC Win32 Apps with Autopilot</title>
 		<link>https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/?utm_term=rss</link>
 					<comments>https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/#respond</comments>
@@ -2698,397 +2869,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-10-0-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Inside Intune&#8217;s New Sync Status Window</title>
-		<link>https://patchmypc.com/blog/inside-intunes-new-sync-status-window/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/inside-intunes-new-sync-status-window/#respond</comments>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Thu, 13 Aug 2026 18:05:24 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=191861</guid>
-
-					<description><![CDATA[<p>Microsoft has quietly improved the Windows device sync experience in Intune. Instead of only sending a push request that tells the device to check in through IC3 and WNS, the portal can now also open a live Sync status window that shows the progress Intune receives back from the service. That change matters because Intune ... <a href="https://patchmypc.com/blog/inside-intunes-new-sync-status-window/">Continue Reading  &#187;</a></p>
-<p>The post <a href="https://patchmypc.com/blog/inside-intunes-new-sync-status-window/">Inside Intune&#8217;s New Sync Status Window</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Microsoft has quietly improved the <a href="https://patchmypc.com/blog/intune-on-demand-device-sync-now-uses-ic3-for-ime-workloads/">Windows device sync experience in Intune</a>. Instead of only sending a push request that tells the device to check in through IC3 and WNS, the portal can now also open a live Sync status window that shows the progress Intune receives back from the service. That change matters because Intune is no longer relying on one single device-side engine. Windows MDM still follows its own path, while Intune Management Extension workloads use a separate path. The portal then pulls those results together into one monitoring pane.</p>
-
-
-
-<h2 id="h-what-the-new-sync-status-pane-looks-like" class="wp-block-heading">What the New Sync Status pane looks like</h2>
-
-
-
-<p class="wp-block-paragraph">The current pane opens on the right side of the device page after <strong><a href="https://learn.microsoft.com/en-us/intune/device-management/actions/sync?pivots=windows">Sync is triggered.</a></strong> In this example below, it shows a completed notification step, a partial success result for Policies, and completed summary rows for Applications and Scripts.</p>
-
-
-
-<figure class="wp-block-image size-large"><a href="https://patchmypc.com/app/uploads/2026/08/image-9.png"><img decoding="async" width="1024" height="559" src="https://patchmypc.com/app/uploads/2026/08/image-9-1024x559.png" alt="Current Sync status pane example from the device page in Intune." class="wp-image-191871" srcset="https://patchmypc.com/app/uploads/2026/08/image-9-1024x559.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-9-300x164.png 300w, https://patchmypc.com/app/uploads/2026/08/image-9-768x419.png 768w, https://patchmypc.com/app/uploads/2026/08/image-9.png 1257w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
-
-
-
-<h2 id="h-what-changed" class="wp-block-heading">What changed</h2>
-
-
-
-<p class="wp-block-paragraph">The key change isn&#8217;t just a nicer sync status window. The portal now behaves more like a lightweight monitoring client. It starts the Sync action, opens the pane, and keeps polling for updated status while the action is in progress.</p>
-
-
-
-<p class="wp-block-paragraph">At the same time, the device-side paths are different depending on the workload. Classic Windows MDM still uses WNS and the WindowsMDMPush path. IME workloads use the <strong><a href="https://patchmypc.com/blog/intune-on-demand-device-sync-now-uses-ic3-for-ime-workloads/">notification path built around IC3</a></strong> and Trouter DirectSync. That split is the reason one Sync action can light up different rows in the pane.</p>
-
-
-
-<h2 id="h-the-mdm-and-ime-world-vs-the-status-sync-window" class="wp-block-heading">The MDM and IME World vs the Status Sync Window</h2>
-
-
-
-<p class="wp-block-paragraph" id="h-the-big-picture">This first diagram is the map for the rest of the article. It shows how one Sync action is accepted, monitored, split into workload-specific paths (2 worlds), correlated by the service, and finally returned to the Sync status pane.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="672" src="https://patchmypc.com/app/uploads/2026/08/image-12-1024x672.png" alt=" Sync status high overview" class="wp-image-191875" srcset="https://patchmypc.com/app/uploads/2026/08/image-12-1024x672.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-12-300x197.png 300w, https://patchmypc.com/app/uploads/2026/08/image-12-768x504.png 768w, https://patchmypc.com/app/uploads/2026/08/image-12.png 1280w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The Sync Window pane is therefore best understood as a summarized service view. It is not a direct log viewer, and it is not a one-to-one mirror of every individual action on the device.</p>
-
-
-
-<h2 id="h-breaking-the-main-sync-status-window-flow-into-smaller-parts" class="wp-block-heading">Breaking the main Sync Status Window flow into smaller parts</h2>
-
-
-
-<p class="wp-block-paragraph">The high-level flow is useful, but it becomes much easier to explain once it is broken into smaller pieces. The next diagrams zoom in on the portal sequence, the split between Windows MDM and IME, the Policies row, and the Applications and Scripts rows.</p>
-
-
-
-<h3 id="h-1-from-sync-click-to-live-monitoring" class="wp-block-heading">1. From Sync click to live monitoring</h3>
-
-
-
-<p class="wp-block-paragraph">The first part is fully portal-side. The browser <strong>executes the syncDevice command</strong>, the service accepts the action, a monitoring record is created, and the new Sync Status Window opens. Only after that does the polling loop begin with a 4 hour timeout.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="768" src="https://patchmypc.com/app/uploads/2026/08/image-36-1024x768.png" alt="" class="wp-image-192567" srcset="https://patchmypc.com/app/uploads/2026/08/image-36-1024x768.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-36-300x225.png 300w, https://patchmypc.com/app/uploads/2026/08/image-36-768x576.png 768w, https://patchmypc.com/app/uploads/2026/08/image-36-1536x1152.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-36.png 1969w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">That distinction matters during troubleshooting. A successful <strong>syncDevic</strong>e response only proves that the request was accepted. It does not prove that every workload has already started or completed.</p>
-
-
-
-<h3 id="h-2-one-sync-action-splits-into-two-notification-paths-worlds" class="wp-block-heading">2. One Sync action splits into two notification paths/worlds</h3>
-
-
-
-<p class="wp-block-paragraph">What looks like one action in the portal is delivered through two different device-side paths (the 2 worlds I have been talking about). <strong>Windows MDM </strong>is still woken through WNS and the WindowsMDMPush task. IC3 is used to initiate a direct connection to the Intune management Extension.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="668" height="501" src="https://patchmypc.com/app/uploads/2026/08/image-18.jpg" alt="One Sync action, two different device side notification paths." class="wp-image-191863" srcset="https://patchmypc.com/app/uploads/2026/08/image-18.jpg 668w, https://patchmypc.com/app/uploads/2026/08/image-18-300x225.jpg 300w" sizes="(max-width: 668px) 100vw, 668px" /></figure>
-
-
-
-<p class="wp-block-paragraph">This split explains why the pane isn&#8217;t backed by a single Sync engine.<strong> Policies live on the Windows MDM side</strong>. <strong>Applications and Scripts live on the IME side.</strong></p>
-
-
-
-<h2 id="h-the-new-sync-status-window-is-not-counting-intune-objects" class="wp-block-heading">The new Sync Status window is not counting Intune objects</h2>
-
-
-
-<p class="wp-block-paragraph">The biggest challenge with interpreting the new Sync Status window is that the rows do not represent one-to-one mappings with objects that administrators see in the Intune portal.</p>
-
-
-
-<p class="wp-block-paragraph">A device can have an application assigned in Intune, but the way that application appears in Sync Status depends on which client is responsible for processing it.</p>
-
-
-
-<p class="wp-block-paragraph">This is the important distinction:</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Intune workload</th><th>Device-side processing engine</th><th>Sync Status row</th></tr></thead><tbody><tr><td>Configuration profiles</td><td>Windows MDM</td><td>Policies</td></tr><tr><td>MSI Line of Business applications</td><td>Windows MDM / EnterpriseDesktopManagement</td><td>Policies</td></tr><tr><td>Web Links</td><td>Windows MDM</td><td>Policies</td></tr><tr><td>Win32 required applications</td><td>Intune Management Extension</td><td>Applications</td></tr><tr><td>Required Store / Enterprise App Catalog apps handled by IME</td><td>Intune Management Extension</td><td>Applications</td></tr><tr><td>Remediations</td><td>HealthScripts in IME</td><td>Scripts</td></tr><tr><td>Custom Compliance discovery scripts</td><td>HealthScripts in IME</td><td>Scripts</td></tr><tr><td>Platform PowerShell scripts</td><td>PowerShellScriptWorkload in IME</td><td>Depends on whether new policy data is returned</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">This explains the behaviour we see in the Sync Status window. Two applications can both be called “applications” in Intune, but only one of them may increase the Applications counter. The difference is not the portal object type. The difference is the client-side engine processing the workload.</p>
-
-
-
-<h2 id="h-where-does-the-policies-number-come-from" class="wp-block-heading">Where does the Policies number come from?</h2>
-
-
-
-<p class="wp-block-paragraph">Now that we understand that Policies represents Windows MDM owned work, the next question becomes: how does Intune calculate the number shown in this row? In this example, the Sync Status window shows:<strong> 68 of 73 Policies succeeded</strong></p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="472" height="228" src="https://patchmypc.com/app/uploads/2026/08/image-44.png" alt="" class="wp-image-192676" srcset="https://patchmypc.com/app/uploads/2026/08/image-44.png 472w, https://patchmypc.com/app/uploads/2026/08/image-44-300x145.png 300w" sizes="(max-width: 472px) 100vw, 472px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The first question is obvious. Where does the number 73 come from? To answer that, we first need to understand what the Policies row represents. This part of the Sync Status experience belongs to the Windows MDM path. During a sync operation, Windows receives the notification, the MDM stack wakes up, an OMA DM session is created, and Windows processes the requested management operations. The resulting status information is then returned back to Intune, where the service exposes the summary through the Sync Status experience.</p>
-
-
-
-<p class="wp-block-paragraph">At first, it is tempting to assume that the Policies number is simply the number of Device Configuration policies assigned to the device. However, the first piece of evidence already shows that the story is slightly different. When opening Device Configuration status for the same device, Intune calls the Graph report:</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="525" src="https://patchmypc.com/app/uploads/2026/08/image-39-1024x525.png" alt="" class="wp-image-192579" srcset="https://patchmypc.com/app/uploads/2026/08/image-39-1024x525.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-39-300x154.png 300w, https://patchmypc.com/app/uploads/2026/08/image-39-768x394.png 768w, https://patchmypc.com/app/uploads/2026/08/image-39-1536x788.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-39-2048x1050.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph"><strong>The response returns: TotalRowCount: 71</strong>. That same number is also visible in the Device Monitor experience.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="658" height="255" src="https://patchmypc.com/app/uploads/2026/08/image-42.png" alt="" class="wp-image-192582" srcset="https://patchmypc.com/app/uploads/2026/08/image-42.png 658w, https://patchmypc.com/app/uploads/2026/08/image-42-300x116.png 300w" sizes="(max-width: 658px) 100vw, 658px" /></figure>
-
-
-
-<p class="wp-block-paragraph">So we can confidently say that 71 represents the Device Configuration reporting count for this device.<strong> Please Note: </strong>A policy can appear multiple times in the report because Intune reports the result per processing context, such as device or user scope.</p>
-
-
-
-<p class="wp-block-paragraph">The question then becomes: If Device Configuration reports 71, why does Sync Status show 73?  Is Windows creating two additional policies locally? Are there hidden Policy CSP objects involved?</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="472" height="228" src="https://patchmypc.com/app/uploads/2026/08/image-44.png" alt="" class="wp-image-192676" srcset="https://patchmypc.com/app/uploads/2026/08/image-44.png 472w, https://patchmypc.com/app/uploads/2026/08/image-44-300x145.png 300w" sizes="(max-width: 472px) 100vw, 472px" /></figure>
-
-
-
-<p class="wp-block-paragraph">To answer that question, we moved from the portal into the device-side evidence. Debug logging was enabled and the DMEDP Event log was exported to XML. The trace showed Windows actively processing Policy CSP settings during the OMA DM session. The capture contained 356 Policy GetValue operations covering 89 unique Policy CSP paths. Each of those paths was read four times during the trace.</p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="855" src="https://patchmypc.com/app/uploads/2026/08/image-40-1024x855.png" alt="" class="wp-image-192580" style="aspect-ratio:1.1976863189444058;width:1024px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-40-1024x855.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-40-300x250.png 300w, https://patchmypc.com/app/uploads/2026/08/image-40-768x641.png 768w, https://patchmypc.com/app/uploads/2026/08/image-40-1536x1282.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-40.png 1561w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">This tells us something important. The Sync Status number is not a simple count of Policy CSP reads performed by Windows. The device is not looking at those 356 operations and turning them into either 71 or 73. The additional two entries are not being created because Windows suddenly discovered two extra Policy CSP paths. <strong>So where do they come from?</strong></p>
-
-
-
-<p class="wp-block-paragraph">The answer appears to be that Sync Status is not showing exactly the same dataset as the Device Configuration report. The Device Configuration report is showing configuration policy reporting. The Sync Status Policies counter appears to represent a broader Windows MDM result set. This also explains another observation from testing. When adding a traditional MSI Line of Business application, the Policies counter changed from 70 to 71, while the Applications counter remains untouched.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="548" height="437" src="https://patchmypc.com/app/uploads/2026/08/image-45.png" alt="" class="wp-image-192678" srcset="https://patchmypc.com/app/uploads/2026/08/image-45.png 548w, https://patchmypc.com/app/uploads/2026/08/image-45-300x239.png 300w" sizes="(max-width: 548px) 100vw, 548px" /></figure>
-
-
-
-<p class="wp-block-paragraph">That MSI application is NOT processed by the Intune Management Extension. It belongs to the Windows MDM EnterpriseDesktopManagement path. This means the Policies row is not simply a configuration profile counter. It is a summary of Windows MDM owned work that Intune combines into the Sync Status experience&#8230;.. and MSI/Lob Apps are deployed to your device using a CSP (AKA a policy)</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="187" src="https://patchmypc.com/app/uploads/2026/08/image-46-1024x187.png" alt="" class="wp-image-192680" srcset="https://patchmypc.com/app/uploads/2026/08/image-46-1024x187.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-46-300x55.png 300w, https://patchmypc.com/app/uploads/2026/08/image-46-768x141.png 768w, https://patchmypc.com/app/uploads/2026/08/image-46-1536x281.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-46.png 1737w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The Policies number appears to represent Windows MDM-owned workload results returned to Intune during the Sync operation. Configuration policies are part of this count, but the MSI experiment shows that the bucket is broader than configuration profiles alone.</p>
-
-
-
-<h2 id="h-zoom-in-on-applications-and-scripts" class="wp-block-heading">Zoom in on Applications and Scripts</h2>
-
-
-
-<p class="wp-block-paragraph"><strong>Applications and Scripts</strong> both sit on the IME side of the Sync operation, but they aren&#8217;t handled by a single workload engine. The latest device logs make the <strong>“offered”</strong> numbers much easier to explain because the same counts appear inside IME during the exact DirectSync session.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="603" src="https://patchmypc.com/app/uploads/2026/08/image-16-1024x603.png" alt="" class="wp-image-191974" srcset="https://patchmypc.com/app/uploads/2026/08/image-16-1024x603.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-16-300x177.png 300w, https://patchmypc.com/app/uploads/2026/08/image-16-768x452.png 768w, https://patchmypc.com/app/uploads/2026/08/image-16.png 1516w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 id="h-where-does-the-application-number-come-from" class="wp-block-heading">Where does the Application number come from?</h3>
-
-
-
-<p class="wp-block-paragraph">The Sync Status pane showed<strong> 28 applications </strong>offered.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="506" height="378" src="https://patchmypc.com/app/uploads/2026/08/image-32.png" alt="" class="wp-image-192562" srcset="https://patchmypc.com/app/uploads/2026/08/image-32.png 506w, https://patchmypc.com/app/uploads/2026/08/image-32-300x224.png 300w" sizes="(max-width: 506px) 100vw, 506px" /></figure>
-
-
-
-<p class="wp-block-paragraph">While the Managed Apps report is showing only a couple more.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="579" height="172" src="https://patchmypc.com/app/uploads/2026/08/image-47.png" alt="" class="wp-image-192695" srcset="https://patchmypc.com/app/uploads/2026/08/image-47.png 579w, https://patchmypc.com/app/uploads/2026/08/image-47-300x89.png 300w" sizes="(max-width: 579px) 100vw, 579px" /></figure>
-
-
-
-<p class="wp-block-paragraph">So let&#8217;s examine what applications are counted and shown in the new status sync window.  To do so, we need to examine the AppWorkload log on the device itself. When triggering the sync, the IME first requests the required apps. Intune then returns <strong>28 Win32 app objects,</strong> and the V3 processor starts processing 28 subgraphs. A few hundred milliseconds later, it finishes those same 28 subgraphs.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="211" src="https://patchmypc.com/app/uploads/2026/08/image-29-1024x211.png" alt="" class="wp-image-192559" srcset="https://patchmypc.com/app/uploads/2026/08/image-29-1024x211.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-29-300x62.png 300w, https://patchmypc.com/app/uploads/2026/08/image-29-768x158.png 768w, https://patchmypc.com/app/uploads/2026/08/image-29-1536x316.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-29-2048x421.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The 28 in the portal match the 28 Win32 app objects returned to IME and the 28 app subgraphs evaluated by the V3 processor. This makes the Applications counter fairly clear. “28 offered” does not mean 28 applications were installed. It means the IME needs to check the 28 object it is responsible for. <strong>This means it will check the REQUIRED Win32Apps,EAM Apps and Store Apps (WinGet). MSI/LOB apps are not included!</strong></p>
-
-
-
-<h3 id="h-scripts-the-counter-is-broader-than-platform-scripts" class="wp-block-heading">Scripts: the counter is broader than Platform scripts</h3>
-
-
-
-<p class="wp-block-paragraph">The Scripts row showed 2 offered.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="530" height="408" src="https://patchmypc.com/app/uploads/2026/08/image-31.png" alt="" class="wp-image-192561" srcset="https://patchmypc.com/app/uploads/2026/08/image-31.png 530w, https://patchmypc.com/app/uploads/2026/08/image-31-300x231.png 300w" sizes="(max-width: 530px) 100vw, 530px" /></figure>
-
-
-
-<p class="wp-block-paragraph"> During the same DirectSync notification, the IME explicitly wakes <strong>Proactive Remediation and the regular PowerShellScriptWorkload. </strong>HealthScripts then sends a GetScript request and receives exactly 2 script objects. The local scheduler resolves exactly 2 policies.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="301" src="https://patchmypc.com/app/uploads/2026/08/image-33-1024x301.png" alt="" class="wp-image-192563" srcset="https://patchmypc.com/app/uploads/2026/08/image-33-1024x301.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-33-300x88.png 300w, https://patchmypc.com/app/uploads/2026/08/image-33-768x226.png 768w, https://patchmypc.com/app/uploads/2026/08/image-33-1536x452.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-33.png 1721w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The same <strong>DirectSync</strong> notification wakes both script-related workloads, while HealthScripts receives and resolves exactly two script policies. Those two objects are not simply two Platform PowerShell scripts. One of them is the EnableAdmin <strong>Remediation </strong></p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="638" height="174" src="https://patchmypc.com/app/uploads/2026/08/image-30.jpg" alt="" class="wp-image-192553" srcset="https://patchmypc.com/app/uploads/2026/08/image-30.jpg 638w, https://patchmypc.com/app/uploads/2026/08/image-30-300x82.jpg 300w" sizes="(max-width: 638px) 100vw, 638px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The second HealthScripts policy is PolicyType 8 and returns structured compliance-style JSON, which clearly shows it is connected to the Custom Compliance policy I created for BitLocker.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="638" height="145" src="https://patchmypc.com/app/uploads/2026/08/image-33.jpg" alt="" class="wp-image-192554" srcset="https://patchmypc.com/app/uploads/2026/08/image-33.jpg 638w, https://patchmypc.com/app/uploads/2026/08/image-33-300x68.jpg 300w" sizes="(max-width: 638px) 100vw, 638px" /></figure>
-
-
-
-<p class="wp-block-paragraph">SO the 2 Scripts that are offered are a PowerShell Remediation Script and Health Script&#8230; why? Because they can be executed once more, while PowerShell Platform scripts are only executed once.</p>
-
-
-
-<h3 id="h-but-directsync-also-wakes-platform-scripts" class="wp-block-heading">But DirectSync also wakes Platform scripts</h3>
-
-
-
-<p class="wp-block-paragraph">The regular PowerShellScriptWorkload is definitely triggered as part of the same DirectSync. On this device, IME already has eight Platform script policy results and sends them in its PolicyRequest. Intune returns an empty PolicyResponse, so there were no <strong>NEW Platform script policies offered during this particular sync</strong>.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="233" src="https://patchmypc.com/app/uploads/2026/08/image-34-1024x233.png" alt="" class="wp-image-192564" srcset="https://patchmypc.com/app/uploads/2026/08/image-34-1024x233.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-34-300x68.png 300w, https://patchmypc.com/app/uploads/2026/08/image-34-768x175.png 768w, https://patchmypc.com/app/uploads/2026/08/image-34.png 1453w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">This is why the Scripts row should not be described as the Platform scripts blade. In this capture, the value of 2 lines up with the two HealthScripts objects returned by GetScript, while the regular Platform script workload separately reports eight existing policy records and receives no new policy payload.</p>
-
-
-
-<h3 id="h-a-cleaner-way-to-read-the-counters" class="wp-block-heading">A cleaner way to read the counters</h3>
-
-
-
-<p class="wp-block-paragraph">DirectSync<br>&nbsp; |<br>&nbsp; +&#8211; Win32 App Workload<br>&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&gt; Intune returns 28 Win32 apps<br>&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&gt; Applications: 28 offered<br>&nbsp; |<br>&nbsp; +&#8211; HealthScripts<br>&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&gt; GetScript returns 2 policies<br>&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&gt; Remediation + custom compliance style discovery<br>&nbsp; |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&gt; Scripts: 2 offered<br>&nbsp; |<br>&nbsp; +&#8211; PowerShellScriptWorkload<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&gt; 8 existing results sent<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&gt; PolicyResponse []<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&gt; 0 new Platform scripts offered</p>
-
-
-
-<h3 id="h-offered-does-not-mean-executed" class="wp-block-heading">Offered does not mean executed</h3>
-
-
-
-<p class="wp-block-paragraph">The HealthScripts response returned two policies, but IME did not immediately launch two PowerShell processes because Sync was clicked. After resolving the two policies, HealthScripts checks their existing state and schedule. One policy uses an eight hour interval and EnableAdmin uses a daily schedule. The number is therefore closer to “script policies offered for evaluation” than “scripts executed now”. The same idea applies to applications.</p>
-
-
-
-<h2 id="h-where-is-compliance" class="wp-block-heading">Where is Compliance?</h2>
-
-
-
-<p class="wp-block-paragraph">The current Sync Status Window appears to stop after Scripts, but the getSyncStatus response for the same Sync operation still contained a Compliance component. At that moment the service reported Compliance as inProgress. That gives us the missing clue: Compliance was not skipped. The portal was still tracking it, but it was not rendering the row yet.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="565" height="159" src="https://patchmypc.com/app/uploads/2026/08/image-18.png" alt="" class="wp-image-191989" srcset="https://patchmypc.com/app/uploads/2026/08/image-18.png 565w, https://patchmypc.com/app/uploads/2026/08/image-18-300x84.png 300w" sizes="(max-width: 565px) 100vw, 565px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The Intune portal code confirms why the row disappears. Compliance is one of the normal stages in the model, but the display filter only keeps the Compliance row once its normalized status is success or failure. An inProgress Compliance stage therefore exists in the model and can keep the monitor active while remaining invisible in the pane.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="566" src="https://patchmypc.com/app/uploads/2026/08/image-17-1024x566.png" alt="Figure 10. The portal filter hides Compliance while it is still in progress. The polling logic separately continues to look for Compliance after the other stages reach a final state." class="wp-image-191988" srcset="https://patchmypc.com/app/uploads/2026/08/image-17-1024x566.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-17-300x166.png 300w, https://patchmypc.com/app/uploads/2026/08/image-17-768x424.png 768w, https://patchmypc.com/app/uploads/2026/08/image-17.png 1504w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">This also explains the full blue progress bar in the capture. The portal calculates progress from the stages that survive the display filter. If Compliance is still in progress and therefore hidden, Notifying device, Policies, Applications, and Scripts can all be in final states and the visible progress bar can reach 100 percent while Compliance is still running behind the pane.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="586" height="433" src="https://patchmypc.com/app/uploads/2026/08/image-19.png" alt="" class="wp-image-191990" srcset="https://patchmypc.com/app/uploads/2026/08/image-19.png 586w, https://patchmypc.com/app/uploads/2026/08/image-19-300x222.png 300w" sizes="(max-width: 586px) 100vw, 586px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The polling logic does not stop immediately when that happens. Once the other stages have reached a final state, the view explicitly looks for Compliance and gives it a separate 90 second wait to finish. If Compliance later returns a final state such as Compliant, In grace period, Not applicable, or Managed by Configuration Manager, the portal presents that as a successful Compliance result. Other final Compliance results are presented as failure.</p>
-
-
-
-<h2 id="h-how-to-read-the-sync-status-counters" class="wp-block-heading">How to read the Sync Status counters</h2>
-
-
-
-<p class="wp-block-paragraph">The easiest way to read the Sync Status window is not by looking at Intune object types. The same object type can end up in a different row depending on which Windows component processes it. The counters follow the processing engine, not the category shown in the Intune portal.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Sync Status row</th><th>Which Windows world processes it?</th><th>Where does the data come from?</th><th>What we can explain today</th></tr></thead><tbody><tr><td>Policies</td><td>Windows MDM</td><td>MDM policy processing results returned to Intune during the Sync operation</td><td>Includes Windows MDM owned workloads. Device Configuration policies are part of this number, but the MSI LOB experiment shows this is broader than configuration profiles alone.</td></tr><tr><td>Applications</td><td>Intune Management Extension</td><td>Required application objects returned to the IME application workload</td><td>The number maps to application objects offered to IME for evaluation. In this capture, 28 matches the Win32 app objects returned and the 28 application graphs processed by the V3 processor.</td></tr><tr><td>Scripts</td><td>Intune Management Extension</td><td>Script objects returned to IME script workloads</td><td>The number represents script policies offered to IME. In this capture, the 2 objects came from HealthScripts: a Remediation and a Custom Compliance discovery script.</td></tr><tr><td>Compliance</td><td>Service-side compliance tracking</td><td>Compliance state tracked by the Sync Status service model</td><td>Compliance can exist in the backend state even when the row is not visible because the UI only displays certain normalized states.</td></tr><tr><td>Notifying device</td><td>Sync notification flow</td><td>Start of the device notification process</td><td>Confirms the service started the sync request. It does not prove that workloads completed.</td></tr></tbody></table></figure>
-
-
-
-<h2 id="h-closing-thoughts" class="wp-block-heading">Closing thoughts</h2>
-
-
-
-<p class="wp-block-paragraph">The Sync Status window becomes much easier to understand once the counters are linked to the workload that processes them.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Policies</strong> represents Windows MDM processed workloads. This includes configuration policies and other MDM based workloads such as MSI Line of Business applications and Web Links. The number should be interpreted as Windows MDM work reported back to Intune, not simply the number of configuration profiles assigned.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Applications</strong> represents application objects offered to the Intune Management Extension for evaluation. The number does not mean applications were installed. It shows how many required application objects were handed to IME during that Sync operation. This includes Win32App/EAM/Store apps</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Scripts</strong> represents script objects offered to IME script workloads. The number should be interpreted as scripts available for evaluation, not necessarily scripts that executed immediately.</p>
-
-
-
-<p class="wp-block-paragraph">The Sync Status window is therefore best viewed as a combined status view of different Windows management workloads.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">The Sync Status window is therefore best viewed as a combined status view of different Windows management workloads. The counters make sense once you understand which client is responsible for processing the work.</p>
-<p>The post <a href="https://patchmypc.com/blog/inside-intunes-new-sync-status-window/">Inside Intune&#8217;s New Sync Status Window</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/blog/inside-intunes-new-sync-status-window/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
