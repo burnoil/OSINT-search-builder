@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Wed, 16 Sep 2026 15:43:23 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 18 Sep 2026 09:59:43 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -916,6 +916,14 @@
 
 
 <p class="wp-block-paragraph">At the time of writing, Microsoft&#8217;s public Windows release health advisory still lists the issue as Confirmed and says a resolution will come in a future Defender update. The 4.18.26080.4 behavior described above is based on our testing and the platform changes we observed, not on a public Microsoft advisory that already names .4 as the resolved build.</p>
+
+
+
+<p class="wp-block-paragraph">Well&#8230; after some poking and people asking for an update on the issue. It seems Microsoft indeed updated the Health Message. It mentions that the .4 update will fix the &#8220;Incorrect Notification&#8221; issue.</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="578" height="942" src="https://patchmypc.com/app/uploads/2026/09/defender.jpg" alt="" class="wp-image-195087" srcset="https://patchmypc.com/app/uploads/2026/09/defender.jpg 578w, https://patchmypc.com/app/uploads/2026/09/defender-184x300.jpg 184w" sizes="(max-width: 578px) 100vw, 578px" /></figure>
 
 
 
