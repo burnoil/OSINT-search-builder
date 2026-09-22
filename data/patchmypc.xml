@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 21 Sep 2026 15:18:54 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 22 Sep 2026 05:31:11 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -57,7 +57,7 @@
 
 
 
-<p class="wp-block-paragraph">That architecture now matters for another reason. In the current Device Inventory Agent build I tested, App Inventory no longer has to wait for the normal four hour collection before it notices a new application. The agent can detect an application change, queue it, validate that something really changed, and start a targeted App Inventory collection on the next five-minute scheduler pass.</p>
+<p class="wp-block-paragraph">That architecture now matters for another reason. In the current Device Inventory Agent build I tested, App Inventory no longer has to wait for the normal four-hour collection before it notices a new application. The agent can detect an application change, queue it, validate that something really changed, and start a targeted App Inventory collection on the next five-minute scheduler pass.</p>
 
 
 
@@ -117,7 +117,7 @@
 
 
 
-<p class="wp-block-paragraph">That means timing mattered. If an application appeared just after a normal inventory run, the device could know nothing about it until the next periodic refresh. Microsoft public documentation currently describes App Inventory as running multiple times per day with the MMP C check in cycle. That still describes the normal path, but the current client now has another path for application changes.</p>
+<p class="wp-block-paragraph">That means timing mattered. If an application appeared just after a normal inventory run, the device could know nothing about it until the next periodic refresh. Microsoft public documentation currently describes App Inventory as running multiple times per day with the MMP C check-in cycle. That still describes the normal path, but the current client now has another path for application changes.</p>
 
 
 
@@ -157,11 +157,11 @@
 
 
 
-<p class="wp-block-paragraph">The first part of the design is deliberately cheap. The agent watches the application registration locations instead of repeatedly rebuilding the entire app inventory just to see whether something changed. For Win32 applications that means the uninstall locations. For AppX and MSIX it means the package registration locations.</p>
+<p class="wp-block-paragraph">The first part of the design is deliberately cheap. The agent watches the application registration locations instead of repeatedly rebuilding the entire app inventory just to see whether something changed. For Win32 applications, that means the uninstall locations. For AppX and MSIX it means the package registration locations.</p>
 
 
 
-<p class="wp-block-paragraph">When Windows reports a change, the agent logs it and queues an application event. Rapid follow-up changes are suppressed for a short period so one noisy installer does not create a storm of collection runs. The important point is that detection and collection are separate. Detecting a registry or package change only says something might have happened.</p>
+<p class="wp-block-paragraph">When Windows reports a change, the agent logs it and queues an application event. Rapid follow-up changes are suppressed for a short period, so one noisy installer does not create a storm of collection runs. The important point is that detection and collection are separate. Detecting a registry or package change only says something might have happened.</p>
 
 
 
@@ -201,7 +201,7 @@
 
 
 
-<p class="wp-block-paragraph">Once the trigger is accepted, the agent does not run every Device Inventory category. The collection is filtered to Application Inventory. It also invalidates the existing merged application cache first, which is the key to freshness. The next App Inventory pass must rebuild the local application state instead of reusing the older cached result.</p>
+<p class="wp-block-paragraph">Once the trigger is accepted, the agent no longer runs for every Device Inventory category. The collection is filtered to Application Inventory. It also invalidates the existing merged application cache first, which is the key to freshness. The next App Inventory pass must rebuild the local application state instead of reusing the older cached result.</p>
 
 
 
@@ -213,7 +213,7 @@
 
 
 
-<p class="wp-block-paragraph">The fresh App Inventory pass then does what App Inventory already did before this trigger existed. It collects Win32 application data from registry-based sources, collects packaged applications through the Windows package manager, merges the results, and writes the current state into the shared inventory database.</p>
+<p class="wp-block-paragraph">The fresh App Inventory pass then does what App Inventory already did before this trigger existed. It collects Win32 application data from registry-based sources, collects packaged applications through the Windows Package Manager, merges the results, and writes the current state to the shared inventory database.</p>
 
 
 
@@ -225,7 +225,7 @@
 
 
 
-<p class="wp-block-paragraph">In this Firefox test, the fresh local harvest contained 502 application entities while the uploader had 501 existing application states. The result was one App Inventory upload request. The log never prints the application name inside that request, so I would not claim the request payload line alone proves that the entity is Firefox. But the sequence is very strong: Firefox is the validated addition, the local application count increases by one, and one changed entity is uploaded immediately afterwards.</p>
+<p class="wp-block-paragraph">In this Firefox test, the fresh local harvest contained 502 application entities while the uploader had 501 existing application states. The result was one App Inventory upload request. The log never prints the application name in that request, so I wouldn&#8217;t claim the request payload line alone proves the entity is Firefox. But the sequence is very strong: Firefox is the validated addition, the local application count increases by one, and one changed entity is uploaded immediately afterward.</p>
 
 
 
@@ -241,11 +241,11 @@
 
 
 
-<p class="wp-block-paragraph">That distinction matters. A five minute full application scan and upload loop would be wasteful. What we are seeing is much more controlled. Change detection is lightweight. Validation happens before collection. Triggered collections are throttled. The collection is limited to App Inventory. The cache is refreshed only when necessary. The uploader then sends a delta instead of the whole local state.</p>
+<p class="wp-block-paragraph">That distinction matters. A five-minute full application scan and upload loop would be wasteful. What we are seeing is much more controlled. Change detection is lightweight. Validation happens before collection. Triggered collections are throttled. The collection is limited to App Inventory. The cache is refreshed only when necessary. The uploader then sends a delta instead of the whole local state.</p>
 
 
 
-<p class="wp-block-paragraph">The agent also keeps safety rails around the trigger. Rapid duplicate events are suppressed. Triggered collections have a cooldown. The log shows a daily trigger counter and backoff level, and a triggered run does not reset the normal scheduled collection. Those controls are what make an event driven inventory path practical on a managed Windows fleet.</p>
+<p class="wp-block-paragraph">The agent also keeps safety rails around the trigger. Rapid duplicate events are suppressed. Triggered collections have a cooldown. The log shows a daily trigger counter and backoff level, and a triggered run does not reset the normal scheduled collection. Those controls are what make an event-driven inventory path practical on a managed Windows fleet.</p>
 
 
 
@@ -253,11 +253,11 @@
 
 
 
-<p class="wp-block-paragraph">The change solves one of the most visible gaps in App Inventory: data freshness after an application install or removal. The normal four hour path can remain as the safety net, but an application change no longer has to wait for that timer. In the lab capture, the application was detected immediately, validated on the next five minute scheduler pass and uploaded a few seconds later.</p>
+<p class="wp-block-paragraph">The change solves one of the most visible gaps in App Inventory: data freshness after an application install or removal. The normal four-hour path can remain as the safety net, but an application change no longer has to wait for that timer. In the lab capture, the application was detected immediately, validated on the next five-minute scheduler pass, and uploaded a few seconds later.</p>
 
 
 
-<p class="wp-block-paragraph">It also reinforces the larger Device Inventory story. Application inventory, hardware inventory and registry inventory are not isolated features. They are workloads running on the same extensible client foundation. Once that foundation can react to events, Microsoft can improve freshness for a specific workload without redesigning the complete inventory stack.</p>
+<p class="wp-block-paragraph">It also reinforces the larger Device Inventory story. Application inventory, hardware inventory, and registry inventory are not isolated features. They run as workloads on the same extensible client foundation. Once that foundation can react to events, Microsoft can improve freshness for a specific workload without redesigning the complete inventory stack.</p>
 
 
 
@@ -269,15 +269,15 @@
 
 
 
-<p class="wp-block-paragraph">Microsoft documentation currently says App Inventory collection runs multiple times per day and is triggered with the MMP C sync and check in cycle. It does not currently document this application change trigger or the five minute scheduler behavior.</p>
+<p class="wp-block-paragraph">Microsoft documentation currently says App Inventory collection runs multiple times per day and is triggered with the MMP C sync and check-in cycle. It does not currently document this application change trigger or the five-minute scheduler behavior.</p>
 
 
 
-<p class="wp-block-paragraph">The behavior described here comes from the current Device Inventory Agent package and the matching Harvester log captured during a real Firefox install. The client also uses flighting, so I would treat this as current client behavior that can still be controlled or rolled out by Microsoft rather than assume every tenant and every device already behaves identically.</p>
+<p class="wp-block-paragraph">The behavior described here comes from the current Device Inventory Agent package and the matching Harvester log captured during a real Firefox install. The client also uses flighting, so I would treat this as current client behavior that Microsoft can still control or roll out, rather than assume every tenant and every device already behaves identically.</p>
 
 
 
-<p class="wp-block-paragraph">That is also why I would not replace “multiple times per day” in operational documentation with a hard five minute SLA. What we can say from this test is more useful anyway: the agent now has an event driven application change path that can get new App Inventory data uploaded on the next five minute scheduler pass instead of relying only on the normal four hour collection.</p>
+<p class="wp-block-paragraph">That is also why I would not replace “multiple times per day” in operational documentation with a hard five-minute SLA. What we can say from this test is more useful anyway: the agent now has an event-driven application change path that can get new App Inventory data uploaded on the next five-minute scheduler pass instead of relying only on the normal four-hour collection.</p>
 
 
 
@@ -305,7 +305,11 @@
 
 
 
-<p class="wp-block-paragraph">For application inventory, that turns a four hour freshness window into something that can react in minutes without turning every five minute cycle into a full upload. Detect the change, prove it is real, refresh only what is needed and send only the delta. That is a much better fit for the kind of application visibility Intune is trying to become.</p>
+<p class="wp-block-paragraph">For application inventory, that turns a four-hour freshness window into something that can react in minutes without turning every five-minute cycle into a full upload. Detect the change, prove it is real, refresh only what is needed and send only the delta. That is a much better fit for the kind of application visibility Intune is trying to become.</p>
+
+
+
+<p class="wp-block-paragraph">Please Note: This behavior is currently controlled through service flighting <strong><a href="https://patchmypc.com/blog/how-controlled-feature-rollout-actually-works/">(Controlled Feature Rollout)</a></strong>, so it may not yet be enabled for every tenant.</p>
 <p>The post <a href="https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/">Intune App Inventory From Four Hours to About Five Minutes</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
