@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Tue, 22 Sep 2026 05:31:11 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 25 Sep 2026 20:05:08 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,107 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Preview Version 3.1.0.462 Released</title>
+		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Fri, 25 Sep 2026 20:05:07 +0000</pubDate>
+				<category><![CDATA[Preview Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=195546</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Features Improvements Fixes</p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/">Patch My PC Publisher Preview Version 3.1.0.462 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<h1 id="h-features" class="wp-block-heading">Features</h1>
+
+
+
+<ul class="wp-block-list">
+<li>Allow content distribution overrides by vendor and product.</li>
+</ul>
+
+
+
+<h1 id="h-improvements" class="wp-block-heading">Improvements</h1>
+
+
+
+<ul class="wp-block-list">
+<li>Ongoing improvements to accessibility.</li>
+
+
+
+<li>Warn administrators when All Vendors assignment changes will overwrite product-level assignments</li>
+
+
+
+<li>Custom applications now update their name and appropriate metadata when the name is changed in the cloud portal. </li>
+
+
+
+<li>Add version column to package info view.</li>
+
+
+
+<li>Add filter in the publisher to show apps that have dependencies.</li>
+
+
+
+<li>Prevent deployment and redeployment of Custom Apps with missing files in Publisher.</li>
+</ul>
+
+
+
+<h1 id="h-fixes" class="wp-block-heading">Fixes</h1>
+
+
+
+<ul class="wp-block-list">
+<li>WSUS Options page throwing false negative errors after auto upgrade.</li>
+
+
+
+<li>Fixed a bug causing Publisher to fail to sign updates after new certificate added in Publisher UI.</li>
+
+
+
+<li>The Slack logo did not display clearly in Webhook tab in dark theme.</li>
+
+
+
+<li>All Vendors checkbox incorrectly displays indeterminate state in Publisher when no apps are selected.</li>
+
+
+
+<li>Vendor checkbox did not reflect selected child product after enabling dependencies that apply a filter.</li>
+
+
+
+<li>Test Email fails with &#8220;Sequence contains no matching element&#8221; when Use existing app registration is checked.</li>
+
+
+
+<li>Cloud deployment indicator for coexistence were not displayed for public apps on Publisher.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/">Patch My PC Publisher Preview Version 3.1.0.462 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Intune App Inventory From Four Hours to About Five Minutes</title>
 		<link>https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/?utm_term=rss</link>
 					<comments>https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/#respond</comments>
@@ -3036,81 +3137,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://patchmypc.com/blog/intune-client-driven-compliance-evaluation-for-windows-devices/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Patch My PC Publisher Production Version 3.0.14.0 Released</title>
-		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-14-0-released/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-14-0-released/#respond</comments>
-		
-		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
-		<pubDate>Wed, 26 Aug 2026 20:13:14 +0000</pubDate>
-				<category><![CDATA[Production Release]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=193407</guid>
-
-					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Improvements Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-14-0-released/">Patch My PC Publisher Production Version 3.0.14.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
-
-
-
-<p class="wp-block-paragraph">This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&nbsp;<strong><a href="https://patchmypc.com/publishing-service-setup-documentation">MSI installer</a></strong>.</p>
-
-
-
-<h2 id="h-improvements" class="wp-block-heading">Improvements</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Lets you republish metadata-only WSUS products.</li>
-
-
-
-<li>Updates release notes links to the maintained documentation short links.</li>
-</ul>
-
-
-
-<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Keeps products visible when they require ARM64 only.</li>
-
-
-
-<li>Prevents icon caching from locking out the configured proxy service account.</li>
-
-
-
-<li>Keeps the WSUS Full Content setting at its own scope.</li>
-
-
-
-<li>Keeps weekly sync schedules from skipping a week after a service restart or upgrade.</li>
-
-
-
-<li>Uses your explicit “Perform the installation” choice instead of the MCP default.</li>
-
-
-
-<li>Fixes a bug preventing the user from browsing for a custom ConfigMgr code-signing certificate.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-14-0-released/">Patch My PC Publisher Production Version 3.0.14.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-0-14-0-released/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
