@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Sat, 26 Sep 2026 15:30:31 +0000</lastBuildDate>
+	<lastBuildDate>Sat, 26 Sep 2026 17:52:05 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -45,7 +45,7 @@
 
 
 
-<h1 class="wp-block-heading">The desktop is ready but the required apps are missing</h1>
+<h1 id="h-the-desktop-is-ready-but-the-required-apps-are-missing" class="wp-block-heading">The desktop is ready but the required apps are missing</h1>
 
 
 
@@ -93,7 +93,7 @@
 
 
 
-<h2 class="wp-block-heading">Required apps and ESP blocking apps</h2>
+<h2 id="h-required-apps-and-esp-blocking-apps" class="wp-block-heading">Required apps and ESP blocking apps</h2>
 
 
 
