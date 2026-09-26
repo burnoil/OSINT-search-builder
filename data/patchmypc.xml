@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Fri, 25 Sep 2026 20:05:08 +0000</lastBuildDate>
+	<lastBuildDate>Sat, 26 Sep 2026 15:30:31 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,245 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Faster Required App Delivery After Autopilot</title>
+		<link>https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/?utm_term=rss</link>
+					<comments>https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/#respond</comments>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Sat, 26 Sep 2026 13:47:41 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=187865</guid>
+
+					<description><![CDATA[<p>Required Win32 apps sometimes waited 60 minutes after Autopilot ESP completed. IME 1.103.101.0 introduces a FirstSync registry watcher that detects ESP completion and immediately triggers another app workload check in.</p>
+<p>The post <a href="https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/">Faster Required App Delivery After Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Windows Autopilot can finish while required Win32 apps are still waiting to install. This blog explains which apps ESP waits for, why the remaining apps could face a 60-minute delay, and how the IME now picks them up sooner.</p>
+
+
+
+<h1 class="wp-block-heading">The desktop is ready but the required apps are missing</h1>
+
+
+
+<p class="wp-block-paragraph">Autopilot finishes. The Enrollment Status Page (ESP) completes. The user reaches the desktop, but some of the required Win32 apps have not even started installing. Then, about an hour later, those applications suddenly begin to arrive.</p>
+
+
+
+<p class="wp-block-paragraph">That was the frustrating behavior we described in <strong><a href="https://patchmypc.com/blog/why-do-required-apps-wait-60-minutes-after-autopilot-enrollment/">the earlier blog. </a></strong>The blocking apps that you configured in the ESP  profile had completed, so Windows let the user continue. The remaining required apps still needed the Microsoft Intune Management Extension, or the IME, to pick them up through normal app processing.</p>
+
+
+
+<p class="wp-block-paragraph">For the user, that distinction does not help much. They have just finished setting up a new device, the desktop looks ready, and the application they need is missing. From their side, setup is done. In the affected deployments, the remaining required apps could sit idle until the next scheduled check (which was up to 60 minutes)</p>
+
+
+
+<h2 id="h-microsoft-has-now-officially-announced-the-improvement" class="wp-block-heading">Microsoft has now officially announced the improvement</h2>
+
+
+
+<p class="wp-block-paragraph">Microsoft now lists <strong>Faster Win32 app delivery after Windows enrollment</strong> in <a href="https://learn.microsoft.com/en-us/intune/whats-new/#faster-win32-app-delivery-after-windows-enrollment">What’s new in Microsoft Intune</a>, under service release 2609, week of 28 September 2026. The announcement describes an immediate app assignment check after ESP completes, reducing the delay before remaining required Win32 apps begin installing.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="836" height="273" src="https://patchmypc.com/app/uploads/2026/09/1-2.png" alt="Faster Win32 App Delivery After Windows Enrollment." class="wp-image-195574" style="aspect-ratio:3.0582959641255605;width:682px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1-2.png 836w, https://patchmypc.com/app/uploads/2026/09/1-2-300x98.png 300w, https://patchmypc.com/app/uploads/2026/09/1-2-768x251.png 768w" sizes="(max-width: 836px) 100vw, 836px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows">documentation for the Intune Management Extension</a> describes the improved handover too. To understand why it matters, we first need to return to the timing problem in the original flow. Then we can follow what the IME now does when enrollment finishes.</p>
+
+
+
+<h2 id="h-a-recap-of-the-original-required-app-delay" class="wp-block-heading">A recap of the original required app delay</h2>
+
+
+
+<p class="wp-block-paragraph">In our <a href="https://patchmypc.com/blog/why-do-required-apps-wait-60-minutes-after-autopilot-enrollment/">earlier blog about the required app delay</a>, we described a specific timing problem. At sign-in, the IME could check for apps while ESP was still active or before the real user session was ready. The available-app pass ran first. When that pass exited early, the immediate required-app check did not follow.</p>
+
+
+
+<p class="wp-block-paragraph">ESP could then finish and the desktop could appear, while the remaining required apps waited roughly 60 minutes for another check. Restarting the device or the IME gave app processing another attempt once enrollment and the user session were ready. The new behavior addresses that missed transition.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" src="https://patchmypc.com/app/uploads/2026/09/image-1.png" alt="" style="aspect-ratio:2.2142857142857144;width:682px;height:auto"/></figure>
+
+
+
+<h2 class="wp-block-heading">Required apps and ESP blocking apps</h2>
+
+
+
+<p class="wp-block-paragraph">Adding an app to the <strong>ESP blocking list</strong> tells ESP to wait until that app has installed successfully before letting the user continue. The app must also be assigned as <strong>Required</strong> to the user or device.</p>
+
+
+
+<p class="wp-block-paragraph">What happens to the other required apps depends on the Autopilot scenario. During <strong>user-driven and self-deploying Autopilot</strong>, nonblocking Win32 apps wait until ESP completes, as described in <a href="https://learn.microsoft.com/en-us/intune/device-enrollment/windows/setup-status-page#block-access-to-a-device-until-a-specific-application-is-installed">Microsoft’s ESP documentation</a>.</p>
+
+
+
+<p class="wp-block-paragraph">During <strong>pre-provisioning</strong>, additional required apps can also install in the technician phase. With <strong>Only fail selected blocking apps in technician phase</strong> set to <strong>Yes</strong>, Intune attempts all required apps eligible for that phase, but a nonblocking app failure allows provisioning to continue. Setting it to <strong>No</strong> limits installation attempts during that phase to the blocking apps.</p>
+
+
+
+<p class="wp-block-paragraph">When this blog refers to <strong>remaining required apps</strong>, it means the apps still awaiting installation when ESP finishes. The new IME behavior triggers an earlier app check, reducing the wait before those apps can begin installing.</p>
+
+
+
+<h2 id="h-what-changed-in-the-required-apps-handover" class="wp-block-heading">What changed in the required apps handover</h2>
+
+
+
+<p class="wp-block-paragraph">The change gives the IME a way to react when enrollment moves on. While ESP is still active, the IME can monitor the enrollment state stored beneath FirstSync in the Windows registry. That gives it a signal when the state changes, including the transition we were missing in the earlier flow.</p>
+
+
+
+<p class="wp-block-paragraph">As that state changes, the IME receives a notification and checks the ESP phase again. A registry change is a reason to recheck; it does not automatically mean that enrollment has finished. Once the IME confirms that the device has left ESP, it queues another app workload check.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/3-2-scaled.png"><img decoding="async" width="2560" height="1760" src="https://patchmypc.com/app/uploads/2026/09/3-2-scaled.png" alt="" class="wp-image-195576" style="aspect-ratio:1.4541577825159915;width:682px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/3-2-scaled.png 2560w, https://patchmypc.com/app/uploads/2026/09/3-2-300x206.png 300w, https://patchmypc.com/app/uploads/2026/09/3-2-1024x704.png 1024w, https://patchmypc.com/app/uploads/2026/09/3-2-768x528.png 768w, https://patchmypc.com/app/uploads/2026/09/3-2-1536x1056.png 1536w, https://patchmypc.com/app/uploads/2026/09/3-2-2048x1408.png 2048w" sizes="(max-width: 2560px) 100vw, 2560px" /></a></figure>
+
+
+
+<p class="wp-block-paragraph">This supplies the missing connection between enrollment finishing and the next app evaluation. Scheduled checks continue to exist, but the end of ESP now provides an additional reason to run the app workload sooner.</p>
+
+
+
+<p class="wp-block-paragraph">The detailed sequence below describes the IME 1.106.102.0 build. Its timing includes a <strong>60-second delay</strong> before the queued app workload is invoked. Microsoft’s “immediate” description therefore means an early completion-triggered check here; it is not a promise that every app starts or finishes installing at the instant the desktop appears.</p>
+
+
+
+<h2 id="h-how-the-ime-follows-enrollment-step-by-step" class="wp-block-heading">How the IME follows enrollment step by step</h2>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="2560" height="2542" src="https://patchmypc.com/app/uploads/2026/09/esp-required-apps-scaled.png" alt="" class="wp-image-195589" style="aspect-ratio:1.0070844686648501;width:660px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/esp-required-apps-scaled.png 2560w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-300x298.png 300w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-1024x1017.png 1024w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-150x150.png 150w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-768x763.png 768w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-1536x1525.png 1536w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-2048x2034.png 2048w" sizes="(max-width: 2560px) 100vw, 2560px" /></figure>
+
+
+
+<h3 id="h-step-1-watch-the-state-that-changes-during-enrollment" class="wp-block-heading">Step 1: Watch the state that changes during enrollment</h3>
+
+
+
+<p class="wp-block-paragraph">The first part starts while the IME still sees the device in ESP. If the feature is enabled through its service-delivered configuration, the IME looks below the local machine enrollment registry location for an entry containing a FirstSync subtree. It then watches for value changes beneath that location, including its child keys.</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="688" height="213" src="https://patchmypc.com/app/uploads/2026/09/7.png" alt="" class="wp-image-195581" srcset="https://patchmypc.com/app/uploads/2026/09/7.png 688w, https://patchmypc.com/app/uploads/2026/09/7-300x93.png 300w" sizes="(max-width: 688px) 100vw, 688px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Windows updates those values as enrollment progresses. The watcher gives the IME a notification when something changes, so it has a reason to look at the ESP phase again. If monitoring is already active, the existing watcher stays in place. Another app workload run does not create a second watcher.</p>
+
+
+
+<h3 id="h-step-2-cover-the-moment-when-monitoring-starts" class="wp-block-heading">Step 2: Cover the moment when monitoring starts</h3>
+
+
+
+<p class="wp-block-paragraph">The IME also accounts for a small timing gap when monitoring starts. The IME can check the ESP, find that it is active, and then start its watcher just as Windows finishes enrollment. If it simply waited for the next registry change, that final transition might already have happened.</p>
+
+
+
+<p class="wp-block-paragraph">To cover that gap, the IME checks the ESP phase once more immediately after monitoring starts. If the ESP has already finished, it proceeds through the completion path without needing a later notification. Otherwise, the watcher remains ready for the next change. That closes the gap between deciding to monitor enrollment and actually receiving its updates.</p>
+
+
+
+<h3 id="h-step-3-confirm-what-the-registry-change-means" class="wp-block-heading">Step 3: Confirm what the registry change means</h3>
+
+
+
+<p class="wp-block-paragraph">A FirstSync notification only tells the IME that something changed. Enrollment can update several values while setup is still in progress, so treating every notification as completion would start the handover too early again. The IME therefore checks the ESP phase after receiving the notification.</p>
+
+
+
+<p class="wp-block-paragraph">If the device is still in ESP, monitoring continues. When the phase check says the device is no longer in ESP, the IME can move forward. This separates the signal from the decision: the registry change gets its attention, and the ESP check determines whether enrollment has actually ended.</p>
+
+
+
+<h2 id="h-how-completion-becomes-another-app-check" class="wp-block-heading">How completion becomes another app check</h2>
+
+
+
+<h3 id="h-step-4-queue-the-handover-and-remove-the-watcher" class="wp-block-heading">Step 4: Queue the handover and remove the watcher</h3>
+
+
+
+<p class="wp-block-paragraph">Once completion is confirmed, the IME queues a background app check with a reason identifying it as after Autopilot. This gives the app workload another attempt after enrollment. The completion path invokes the normal workload directly; it does not first launch a separate available-app check and wait for that pass to succeed.</p>
+
+
+
+<p class="wp-block-paragraph">The IME then stops the temporary watcher and removes its safety timer. Its job was to catch the transition out of ESP, and that handover has now been queued. A watcher left running also has a 24-hour cleanup timeout. That timeout removes the watcher; it does not hold apps for a day or schedule an installation.</p>
+
+
+
+<h3 id="h-step-5-run-the-queued-check-after-a-short-delay" class="wp-block-heading">Step 5: Run the queued check after a short delay</h3>
+
+
+
+<p class="wp-block-paragraph">A useful timing detail: In the IME 1.106.102.0 build, the queued task waits 60 seconds before invoking the app workload. The completion message describes an immediate check-in, but the workload invocation follows that delay. The watcher can therefore stop before the next app check appears in the logs.</p>
+
+
+
+<p class="wp-block-paragraph">The practical change is that this attempt is tied to ESP completion. The device can process its apps early without depending on the old one-hour wait. Sixty seconds is the delay before the attempt in this build, not a guarantee that an app will be installed one minute after setup.</p>
+
+
+
+<h3 id="h-step-6-continue-through-the-normal-app-delivery-process" class="wp-block-heading">Step 6: Continue through the normal app delivery process</h3>
+
+
+
+<p class="wp-block-paragraph">From this point, the IME still has its usual work to do. It obtains the user and device context, retrieves assignments, checks detection and applicability, and processes the required apps that are eligible and due. Dependencies, content download and the installer still take time. Existing workload coordination and throttling also still apply.</p>
+
+
+
+<p class="wp-block-paragraph">That is the user-visible benefit of the change: remaining apps get a useful evaluation sooner. It does not make an inapplicable app applicable or turn a failed installer into a success. If the check runs promptly but an app is still missing, the next question is where that particular app stopped.</p>
+
+
+
+<h2 id="h-following-the-same-sequence-in-the-logs" class="wp-block-heading">Following the same sequence in the logs</h2>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows#intune-management-extension-logs">IME logs</a> let you connect the monitoring start, ESP reassessment, completion trigger and later app workload. Follow the same app ID into evaluation and installation, and use Windows enrollment events for context. A nearby installation timestamp alone does not prove which action triggered the check, especially if someone also restarted the service or initiated a sync.</p>
+
+
+
+<h2 id="h-putting-the-old-and-new-flows-together" class="wp-block-heading">Putting the old and new flows together</h2>
+
+
+
+<p class="wp-block-paragraph">Previously, an app check could run before enrollment, and the user session was ready. If that attempt exited early, the desktop could appear while the remaining required apps waited for the later scheduled check. The updated flow gives the IME another attempt tied to confirmed ESP completion.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" src="https://patchmypc.com/app/uploads/2026/09/image-3.png" alt="" class="wp-image-195587" style="aspect-ratio:1.502202643171806;width:682px;height:auto"/></figure>
+
+
+
+<h2 id="h-a-better-first-experience-for-the-user" class="wp-block-heading">A better first experience for the user</h2>
+
+
+
+<p class="wp-block-paragraph">That can make a substantial difference on a newly enrolled device. The user reaches the desktop, and the remaining eligible apps can start moving through installation much sooner, reducing the unexplained idle period and the need to restart the IME or sign out simply to prompt another attempt.</p>
+
+
+
+<p class="wp-block-paragraph">Apps still need time to download and install. Anything that must be present before desktop access should remain part of the ESP blocking requirements. For the remaining required apps, this change connects the end of setup to the next useful app check and makes the handover much smoother.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft <a href="https://learn.microsoft.com/en-us/intune/fundamentals/servicing-information">rolls out Intune updates in phases</a>. Verify the completion-triggered check on representative devices before retiring an existing workaround. For affected users, the benefit is clear: less waiting after setup, fewer interruptions, and earlier access to the applications they need.</p>
+<p>The post <a href="https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/">Faster Required App Delivery After Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Patch My PC Publisher Preview Version 3.1.0.462 Released</title>
 		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/?utm_term=rss</link>
 					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/#respond</comments>
@@ -234,7 +473,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="1672" height="941" src="https://patchmypc.com/app/uploads/2026/09/1-1.png" alt="Figure 1. Simplified flow from application change to delta upload." class="wp-image-195174" style="aspect-ratio:1.77831715210356;width:1099px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1-1.png 1672w, https://patchmypc.com/app/uploads/2026/09/1-1-300x169.png 300w, https://patchmypc.com/app/uploads/2026/09/1-1-1024x576.png 1024w, https://patchmypc.com/app/uploads/2026/09/1-1-768x432.png 768w, https://patchmypc.com/app/uploads/2026/09/1-1-1536x864.png 1536w" sizes="(max-width: 1672px) 100vw, 1672px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1672" height="941" src="https://patchmypc.com/app/uploads/2026/09/1-1.png" alt="Figure 1. Simplified flow from application change to delta upload." class="wp-image-195174" style="aspect-ratio:1.77831715210356;width:1099px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1-1.png 1672w, https://patchmypc.com/app/uploads/2026/09/1-1-300x169.png 300w, https://patchmypc.com/app/uploads/2026/09/1-1-1024x576.png 1024w, https://patchmypc.com/app/uploads/2026/09/1-1-768x432.png 768w, https://patchmypc.com/app/uploads/2026/09/1-1-1536x864.png 1536w" sizes="(max-width: 1672px) 100vw, 1672px" /></figure>
 
 
 
@@ -2738,405 +2977,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://patchmypc.com/blog/windows-autopilot-device-association/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Inside Intune Client-Driven Compliance Evaluation for Windows Devices</title>
-		<link>https://patchmypc.com/blog/intune-client-driven-compliance-evaluation-for-windows-devices/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/intune-client-driven-compliance-evaluation-for-windows-devices/#respond</comments>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Thu, 27 Aug 2026 13:09:05 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=189500</guid>
-
-					<description><![CDATA[<p>Microsoft has announced client-driven compliance evaluation for Windows devices to reduce delays in compliance reporting. Supported Windows devices can detect important local state changes and proactively request a new compliance evaluation. That means Intune can learn faster when a device becomes unhealthy and when it has been fixed again. The Intune Management Extension already contains ... <a href="https://patchmypc.com/blog/intune-client-driven-compliance-evaluation-for-windows-devices/">Continue Reading  &#187;</a></p>
-<p>The post <a href="https://patchmypc.com/blog/intune-client-driven-compliance-evaluation-for-windows-devices/">Inside Intune Client-Driven Compliance Evaluation for Windows Devices</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph"><strong><a href="https://learn.microsoft.com/en-us/intune/whats-new/in-development">Microsoft has announced client-driven compliance evaluation for Windows devices</a></strong> to reduce delays in compliance reporting. Supported Windows devices can detect important local state changes and proactively request a new compliance evaluation. That means Intune can learn faster when a device becomes unhealthy and when it has been fixed again. The Intune Management Extension already contains the client-side component that makes this possible. Inside the code, Microsoft calls that component ComplianceMonitor.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="643" height="199" src="https://patchmypc.com/app/uploads/2026/07/image-97.png" alt="Microsoft describes the feature as client driven compliance evaluation for Windows devices." class="wp-image-189536" srcset="https://patchmypc.com/app/uploads/2026/07/image-97.png 643w, https://patchmypc.com/app/uploads/2026/07/image-97-300x93.png 300w" sizes="(max-width: 643px) 100vw, 643px" /></figure>
-
-
-
-<p class="wp-block-paragraph">With Microsoft also<strong><a href="https://github.com/MicrosoftDocs/memdocs/blob/main/intune/device-security/compliance/create-policy.md#client-driven-compliance-evaluation-preview"> releasing some Docs..</a></strong>. Well.. Let&#8217;s start investigating how the Client-Driver compliance evaluation works under the hood, shall we?</p>
-
-
-
-<h2 id="h-the-compliance-evaluation-delay" class="wp-block-heading">The Compliance Evaluation Delay</h2>
-
-
-
-<p class="wp-block-paragraph"><strong><a href="https://patchmypc.com/blog/custom-compliance-policies-and-the-eight-hour-waiting-fix/">Windows compliance evaluation has always depended heavily on timing</a></strong>. A device can report that its firewall, TPM, Secure Boot, or Defender configuration is healthy, then drift away from that state shortly afterward. Intune continues to show the last reported compliance result until Windows performs another compliance evaluation and sends fresh information.</p>
-
-
-
-<p class="wp-block-paragraph">The same delay exists when the problem is fixed. A device might already be healthy again, while Intune still considers it noncompliant because the recovery has not yet been reported. Client-driven compliance evaluation is designed to reduce that gap in both directions. IME version 1.103.101.0 contains a component called ComplianceMonitor. Its purpose is to support Intune client-driven compliance evaluation by reducing the time between a local Windows state change and the next compliance evaluation.</p>
-
-
-
-<p class="wp-block-paragraph">The Compliance Monitor observes selected Windows security signals locally. When one changes, it can request a new compliance evaluation by starting a Windows MDM device check in. Whether that check in is actually invoked depends on the current service configuration and feature rollout. During testing, we found that Microsoft can enable the monitor and drift detection while still keeping the final DCI trigger in simulation mode.</p>
-
-
-
-<h2 id="h-inside-the-ime-compliance-monitor" class="wp-block-heading">Inside the IME Compliance Monitor</h2>
-
-
-
-<p class="wp-block-paragraph">The Compliance Monitor runs inside Microsoft.Management.Services.IntuneWindowsAgent.exe as part of the existing Intune Management Extension service. It is the client-side component that watches for changes that may require a fresh compliance evaluation.</p>
-
-
-
-<p class="wp-block-paragraph">The Client-Side Compliance Evaluation implementation is divided into several classes. When the IME service is executed, the Compliance Monitor Launcher control starts up and retries. The Compliance Monitor owns the timer and executes each monitoring cycle. The Compliance Setting Helper reads the Windows signals and detects drift. From there, the <strong>DciHelper</strong> (Device Check-In Helper) decides whether to simulate, defer, or invoke a new MDM check-in. Compliance Monitor Auditing aggregates operational telemetry&#8230;. For those who prefer my paint skill&#8230; The complete <strong>client-driven compliance evaluation </strong>flow looks like this:</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="576" src="https://patchmypc.com/app/uploads/2026/08/image-52-1024x576.png" alt="" class="wp-image-193585" srcset="https://patchmypc.com/app/uploads/2026/08/image-52-1024x576.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-52-300x169.png 300w, https://patchmypc.com/app/uploads/2026/08/image-52-768x432.png 768w, https://patchmypc.com/app/uploads/2026/08/image-52-1536x864.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-52.png 1672w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 id="h-starting-the-ime-compliance-monitor" class="wp-block-heading">Starting the IME Compliance Monitor</h3>
-
-
-
-<p class="wp-block-paragraph">The monitor is started by the IME service through ComplianceMonitorLauncher. Before it begins polling, the launcher checks whether client driven compliance evaluation is enabled for the account.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="159" src="https://patchmypc.com/app/uploads/2026/07/image-96.png" alt="" class="wp-image-189534" srcset="https://patchmypc.com/app/uploads/2026/07/image-96.png 624w, https://patchmypc.com/app/uploads/2026/07/image-96-300x76.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">If the Real Time Compliance feature is unavailable, the launcher does not disappear permanently. It arms a recurring retry timer and checks again later. The launcher interval in this build is one hour.</p>
-
-
-
-<p class="wp-block-paragraph">Once the feature becomes available, it attempts to launch the monitor again. The launch operation is protected against duplicate starts, so another attempt has no effect when the monitor is already running. The device must also pass several local applicability checks. The operating system build must be at least 15063, the device must have an MDM enrollment, and Microsoft Defender must be the active antivirus provider.</p>
-
-
-
-<p class="wp-block-paragraph">If one of those checks fails, the monitor logs the failed precondition and does not start. The Defender requirement is particularly interesting because it limits the current implementation even when some of the other monitored signals, such as BitLocker or TPM, would still be available.</p>
-
-
-
-<p class="wp-block-paragraph">When all checks pass, the monitor initializes its registry store, auditing components, setting readers, DCI helper, and timer. The log then records: [ComplianceMonitor] Start entered.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="416" height="33" src="https://patchmypc.com/app/uploads/2026/07/image-95.png" alt="" class="wp-image-189542" srcset="https://patchmypc.com/app/uploads/2026/07/image-95.png 416w, https://patchmypc.com/app/uploads/2026/07/image-95-300x24.png 300w" sizes="(max-width: 416px) 100vw, 416px" /></figure>
-
-
-
-<p class="wp-block-paragraph">On our test device, running IME 1.104.102.0, the configuration was enabled and the monitor successfully started.</p>
-
-
-
-<h3 id="h-delivering-the-compliance-monitor-configuration" class="wp-block-heading">Delivering the Compliance Monitor Configuration</h3>
-
-
-
-<p class="wp-block-paragraph">The operational configuration for client-driven compliance evaluation comes from the Intune service through the normal Sidecar gateway response.</p>
-
-
-
-<p class="wp-block-paragraph">Once IME stores the service settings on the device, the Compliance Monitor can read them from HKLM\SOFTWARE\Microsoft\IntuneManagementExtension\SessionSettings.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="766" height="179" src="https://patchmypc.com/app/uploads/2026/08/image-48.png" alt="" class="wp-image-193471" srcset="https://patchmypc.com/app/uploads/2026/08/image-48.png 766w, https://patchmypc.com/app/uploads/2026/08/image-48-300x70.png 300w" sizes="(max-width: 766px) 100vw, 766px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The Compliance Monitor reads a specific value named: <strong>ComplianceMonitorConfigJson</strong></p>
-
-
-
-<p class="wp-block-paragraph">A valid configuration looks like this:</p>
-
-
-
-<p class="wp-block-paragraph">{<br>&nbsp; &#8220;Enabled&#8221;: true,<br>&nbsp; &#8220;PollIntervalSeconds&#8221;: 60,<br>&nbsp; &#8220;DciMaxCheckInsPerHourPerDevice&#8221;: 2,<br>&nbsp; &#8220;Settings&#8221;: [<br>&nbsp;&nbsp;&nbsp; &#8220;ActiveFirewallRequired&#8221;,<br>&nbsp;&nbsp;&nbsp; &#8220;OsBuildVersion&#8221;<br>&nbsp; ],<br>&nbsp; &#8220;PerSetting&#8221;: {<br>&nbsp;&nbsp;&nbsp; &#8220;ActiveFirewallRequired&#8221;: {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#8220;Enabled&#8221;: true<br>&nbsp;&nbsp;&nbsp; },<br>&nbsp;&nbsp;&nbsp; &#8220;OsBuildVersion&#8221;: {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#8220;Enabled&#8221;: true<br>&nbsp;&nbsp;&nbsp; }<br>&nbsp; }<br>}</p>
-
-
-
-<p class="wp-block-paragraph">The Settings collection alone is not enough. During each cycle, the monitor checks whether every listed setting also exists in PerSetting and has Enabled set to true. A name without the corresponding per-setting configuration is silently filtered out.</p>
-
-
-
-<figure class="wp-block-image size-full"><a href="https://patchmypc.com/app/uploads/2026/07/image-111.png"><img decoding="async" width="624" height="240" src="https://patchmypc.com/app/uploads/2026/07/image-111.png" alt="" class="wp-image-189550" srcset="https://patchmypc.com/app/uploads/2026/07/image-111.png 624w, https://patchmypc.com/app/uploads/2026/07/image-111-300x115.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></a></figure>
-
-
-
-<p class="wp-block-paragraph">After parsing the JSON, the monitor saves a local copy beneath:</p>
-
-
-
-<p class="wp-block-paragraph">HKLM\SOFTWARE\Microsoft\IntuneManagementExtension\ComplianceMonitor\Config</p>
-
-
-
-<p class="wp-block-paragraph">The enabled state and numeric values are stored as DWORDs. The active setting names are stored as a semicolon-separated string, while each per setting state is persisted under Config\PerSetting.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="111" src="https://patchmypc.com/app/uploads/2026/07/image-110.png" alt="" class="wp-image-189549" srcset="https://patchmypc.com/app/uploads/2026/07/image-110.png 624w, https://patchmypc.com/app/uploads/2026/07/image-110-300x53.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">If the service configuration is absent during a later cycle, the monitor logs that it will retry. It can continue using the previously persisted local configuration.</p>
-
-
-
-<h3 id="h-polling-for-compliance-changes" class="wp-block-heading">Polling for Compliance Changes</h3>
-
-
-
-<p class="wp-block-paragraph">The default polling interval is 300 seconds. The monitor accepts values between 60 and 3,600 seconds. With the minimum interval, a supported local change can be detected within approximately 60 seconds and can then start a new compliance evaluation.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="414" height="52" src="https://patchmypc.com/app/uploads/2026/07/image-99.png" alt="" class="wp-image-189537" srcset="https://patchmypc.com/app/uploads/2026/07/image-99.png 414w, https://patchmypc.com/app/uploads/2026/07/image-99-300x38.png 300w" sizes="(max-width: 414px) 100vw, 414px" /></figure>
-
-
-
-<p class="wp-block-paragraph">When the timer is created, its initial due time is randomized within the polling interval. This prevents many devices from starting their compliance observations at exactly the same moment.</p>
-
-
-
-<p class="wp-block-paragraph">Only one monitoring cycle can run at a time. If a timer callback arrives while the previous cycle is still active, the new cycle is skipped. This prevents slow WMI operations from producing overlapping evaluations.</p>
-
-
-
-<p class="wp-block-paragraph">At the beginning of every cycle, the monitor refreshes its relevant feature state and ingests the latest server configuration.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="547" height="24" src="https://patchmypc.com/app/uploads/2026/07/image-101.png" alt="" class="wp-image-189540" srcset="https://patchmypc.com/app/uploads/2026/07/image-101.png 547w, https://patchmypc.com/app/uploads/2026/07/image-101-300x13.png 300w" sizes="(max-width: 547px) 100vw, 547px" /></figure>
-
-
-
-<p class="wp-block-paragraph">It stops itself if the master feature is disabled or if the server configuration contains Enabled=false. The active setting list is validated and deduplicated. The monitor processes no more than 14 settings in one cycle and limits concurrent observation work to eight readers.</p>
-
-
-
-<h3 id="h-reading-the-supported-compliance-signals" class="wp-block-heading">Reading the Supported Compliance Signals</h3>
-
-
-
-<p class="wp-block-paragraph">The monitor contains 14 recognized setting names that can be used to detect changes that may require a new compliance evaluation. These are ActiveFirewallRequired, DefenderEnabled, RtpEnabled, DefenderVersion, SignatureOutOfDate, AntivirusRequired, AntivirusRequireCurrentSignature, AntiSpywareRequired, AntiSpywareRequireCurrentSignature, BitLockerEnabled, SecureBootEnabled, CodeIntegrityEnabled, TpmRequired, and OsBuildVersion.</p>
-
-
-
-<figure class="wp-block-image size-full"><a href="https://patchmypc.com/app/uploads/2026/07/image-103.png"><img decoding="async" width="303" height="264" src="https://patchmypc.com/app/uploads/2026/07/image-103.png" alt="" class="wp-image-189539" srcset="https://patchmypc.com/app/uploads/2026/07/image-103.png 303w, https://patchmypc.com/app/uploads/2026/07/image-103-300x261.png 300w" sizes="(max-width: 303px) 100vw, 303px" /></a></figure>
-
-
-
-<p class="wp-block-paragraph">Firewall, antivirus, antispyware, BitLocker, and Secure Boot are read through the MDM Bridge WMI provider in root\cimv2\mdm\dmmap. Defender status, version, security intelligence age, and real time protection use the Defender WMI providers. Code Integrity comes from Win32_DeviceGuard, while TPM state comes from Win32_Tpm.</p>
-
-
-
-<p class="wp-block-paragraph">The OS build reader combines two registry values:</p>
-
-
-
-<p class="wp-block-paragraph">HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion<br>CurrentBuild<br>UBR</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="81" src="https://patchmypc.com/app/uploads/2026/07/image-104.png" alt="" class="wp-image-189544" srcset="https://patchmypc.com/app/uploads/2026/07/image-104.png 624w, https://patchmypc.com/app/uploads/2026/07/image-104-300x39.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">On our test device, those values produced: 26200.8655</p>
-
-
-
-<p class="wp-block-paragraph">If a setting name is not recognized, the monitor logs that the setting is unknown and skips it. The setting names must also pass the allowlist expression [A-Za-z0-9_]{1,64}.</p>
-
-
-
-<h3 id="h-storing-the-compliance-baseline" class="wp-block-heading">Storing the Compliance Baseline</h3>
-
-
-
-<p class="wp-block-paragraph">The Compliance Monitor is a change detector for client-driven compliance evaluation. It does not contain the desired policy values and does not calculate the final compliant or noncompliant result itself. Instead, it remembers the last value observed for every setting as its baseline:</p>
-
-
-
-<p class="wp-block-paragraph">HKLM\SOFTWARE\Microsoft\IntuneManagementExtension<br>\ComplianceMonitor\Settings\&lt;SettingName&gt;\LastValue</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="152" src="https://patchmypc.com/app/uploads/2026/07/image-113.png" alt="" class="wp-image-189553" srcset="https://patchmypc.com/app/uploads/2026/07/image-113.png 624w, https://patchmypc.com/app/uploads/2026/07/image-113-300x73.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">During a cycle, ComplianceSettingHelper reads the current value and asks ComplianceMonitorStore for the baseline. It compares both strings using an ordinal comparison.</p>
-
-
-
-<p class="wp-block-paragraph">When the strings match, nothing has changed. When they differ, the helper creates a DriftRecord containing the setting name, old value, and new value.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="275" src="https://patchmypc.com/app/uploads/2026/07/image-116.png" alt="" class="wp-image-189556" srcset="https://patchmypc.com/app/uploads/2026/07/image-116.png 624w, https://patchmypc.com/app/uploads/2026/07/image-116-300x132.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">A baseline longer than 256 characters is rejected and treated as missing. This is another defensive measure intended to prevent corrupted or manipulated registry data from affecting the component. The monitor does not need to know whether the new value is good or bad. It only needs to know that it changed.</p>
-
-
-
-<p class="wp-block-paragraph">A firewall status changing from 0 to 1 is drift. Status 0 means the firewall is enabled and monitored, while 1 means it is disabled. When the firewall becomes healthy again, the value changes from 1 back to 0. That recovery is also drifting and deserves another compliance check.</p>
-
-
-
-<h3 id="h-deciding-when-to-request-a-compliance-evaluation" class="wp-block-heading">Deciding When to Request a Compliance Evaluation</h3>
-
-
-
-<p class="wp-block-paragraph">The detected drift records are handed to DciHelper. The code does not explicitly expand the acronym DCI, but the implementation consistently leads to a device check-in. The helper decides whether the change should start a real MDM session and a fresh compliance evaluation, or whether the request must be simulated or deferred.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="652" height="287" src="https://patchmypc.com/app/uploads/2026/07/image-115.png" alt="" class="wp-image-189552" srcset="https://patchmypc.com/app/uploads/2026/07/image-115.png 652w, https://patchmypc.com/app/uploads/2026/07/image-115-300x132.png 300w" sizes="(max-width: 652px) 100vw, 652px" /></figure>
-
-
-
-<p class="wp-block-paragraph">When there are no drift records, the cycle ends as idle. When simulation mode is active, DciHelper records:[DciHelper] decision=Simulated drifts=[OsBuildVersion]</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="545" height="34" src="https://patchmypc.com/app/uploads/2026/07/image-108.png" alt="" class="wp-image-189551" srcset="https://patchmypc.com/app/uploads/2026/07/image-108.png 545w, https://patchmypc.com/app/uploads/2026/07/image-108-300x19.png 300w" sizes="(max-width: 545px) 100vw, 545px" /></figure>
-
-
-
-<p class="wp-block-paragraph">It then writes the new values to the baseline store. No MDM check-in or compliance evaluation is triggered. When simulation is disabled, the helper checks its hourly device limit. The default is two additional device check-ins per hour, although the configuration accepts values between zero and ten.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="279" height="45" src="https://patchmypc.com/app/uploads/2026/07/image-98.png" alt="" class="wp-image-189535"/></figure>
-
-
-
-<p class="wp-block-paragraph">The rate window information is stored beneath:</p>
-
-
-
-<p class="wp-block-paragraph">HKLM\SOFTWARE\Microsoft\IntuneManagementExtension<br>\ComplianceMonitor\Config\RateWindow</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="97" src="https://patchmypc.com/app/uploads/2026/07/image-105.png" alt="" class="wp-image-189545" srcset="https://patchmypc.com/app/uploads/2026/07/image-105.png 624w, https://patchmypc.com/app/uploads/2026/07/image-105-300x47.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">WindowStartTicks is stored as a string containing UTC ticks, while Count is a DWORD. The helper validates the persisted state before trusting it. A window start may not be more than five minutes in the future or more than two hours old, and the count cannot be negative.</p>
-
-
-
-<p class="wp-block-paragraph">Invalid or missing state is handled conservatively. The helper initially assumes the configured cap has been reached, preventing corrupted rate information from creating an uncontrolled check-in loop. When the window expires or is reset, it creates a fresh one-hour window with a count of zero.</p>
-
-
-
-<p class="wp-block-paragraph">If the cap has already been reached, the helper records:</p>
-
-
-
-<p class="wp-block-paragraph">[DciHelper] decision=DeviceCapReachedDeferred</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="624" height="32" src="https://patchmypc.com/app/uploads/2026/07/image-107.png" alt="" class="wp-image-189546" srcset="https://patchmypc.com/app/uploads/2026/07/image-107.png 624w, https://patchmypc.com/app/uploads/2026/07/image-107-300x15.png 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The changed baseline is not committed, allowing the same drift to be reconsidered during a later cycle.</p>
-
-
-
-<h3 id="h-starting-the-mdm-compliance-check-in" class="wp-block-heading">Starting the MDM Compliance Check In</h3>
-
-
-
-<p class="wp-block-paragraph">When another check-in is allowed, DciHelper creates a DciTrigger and prepares the Windows MDM alert that requests a new compliance evaluation.</p>
-
-
-
-<p class="wp-block-paragraph">Source = IntuneRealTimeCompliance<br>Type&nbsp;&nbsp; = DriftRetry<br>Target = LocalDevice<br>Mark&nbsp;&nbsp; = 4<br>Format = 0<br>Data&nbsp;&nbsp; = RealTimeCompliance drift retry</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="505" height="55" src="https://patchmypc.com/app/uploads/2026/07/image-106.png" alt="" class="wp-image-189548" srcset="https://patchmypc.com/app/uploads/2026/07/image-106.png 505w, https://patchmypc.com/app/uploads/2026/07/image-106-300x33.png 300w" sizes="(max-width: 505px) 100vw, 505px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The trigger calls MdmSessionWrapper.RunCheckInAsync(). That wrapper uses the Windows MDM API to create a session, adds the alert, and calls MdmSession.StartAsync().</p>
-
-
-
-<p class="wp-block-paragraph">Windows then contacts the MDM endpoint associated with the device’s existing enrollment. The Compliance Monitor does not contain a hardcoded Intune URL and does not send its observations directly to the Sidecar service. It relies on Windows DMClient and the existing MDM enrollment.</p>
-
-
-
-<p class="wp-block-paragraph">When Windows accepts and completes the trigger operation, IME records: [DciHelper] decision=Invoked drifts=[OsBuildVersion] corrId=&#8230;</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="653" height="27" src="https://patchmypc.com/app/uploads/2026/07/image-114.png" alt="" class="wp-image-189555" srcset="https://patchmypc.com/app/uploads/2026/07/image-114.png 653w, https://patchmypc.com/app/uploads/2026/07/image-114-300x12.png 300w" sizes="(max-width: 653px) 100vw, 653px" /></figure>
-
-
-
-<p class="wp-block-paragraph">A successful trigger causes two local changes. The current observed values are committed as the new baselines, and the rate window count is increased.</p>
-
-
-
-<p class="wp-block-paragraph">If the MDM session fails or times out, the helper records decision=TriggerFailed together with the HRESULT. It does not commit the changed baseline, which allows the drift to be retried.</p>
-
-
-
-<h3 id="h-reporting-the-compliance-evaluation-to-intune" class="wp-block-heading">Reporting the Compliance Evaluation to Intune</h3>
-
-
-
-<p class="wp-block-paragraph">The Compliance Monitor does not send a final result saying that a device is compliant or noncompliant. Windows still reports the current compliance information, and Intune still evaluates that information against the assigned compliance policy.</p>
-
-
-
-<p class="wp-block-paragraph">The monitor has a more focused role. It recognizes that information used during compliance evaluation has changed and starts an additional MDM session so that the device can be evaluated again.</p>
-
-
-
-<p class="wp-block-paragraph">During that session, Windows reevaluates and reports its current compliance information. Intune receives the updated state and applies the assigned policy requirements. When the local value changes again because the problem was fixed, the monitor starts another MDM session so that the recovery can trigger a new compliance evaluation.</p>
-
-
-
-<p class="wp-block-paragraph">This is how a device can move toward noncompliance and back toward compliance without waiting for the normal compliance evaluation cycle or requiring someone to press Sync.</p>
-
-
-
-<p class="wp-block-paragraph">With a 60 second polling configuration, the local drift should normally be detected within that interval. The initial timer randomization, MDM session duration, Intune processing, and portal summarization can add more time. The correct claim is therefore that detection can happen within approximately 60 seconds, not that the portal is guaranteed to update within exactly one minute.</p>
-
-
-
-<h2 id="h-what-client-driven-compliance-evaluation-means" class="wp-block-heading">What Client-Driven Compliance Evaluation Means</h2>
-
-
-
-<p class="wp-block-paragraph">The Compliance Monitor is the client-side change detector behind Intune client-driven compliance evaluation. It monitors key Windows security signals, including Firewall, Defender, BitLocker, Secure Boot, TPM, and the Windows build.</p>
-
-
-
-<p class="wp-block-paragraph">When one of these settings changes, the Compliance Monitor detects the drift and hands it to DciHelper. Once Microsoft enables the full client driven compliance flow for the device, DciHelper can start a new Windows MDM check in so Windows can report the latest state to Intune.<br><br>Interestingly, the rollout can happen in stages. On our test device, Microsoft had already enabled the Real Time Compliance account flight and delivered an enabled Compliance Monitor configuration. The monitor was running and detecting real changes to Defender and BitLocker, but EnableComplianceMonitorSimulateMode was still effectively enabled. DciHelper therefore recorded decision=Simulated instead of decision=Invoked.<br></p>
-<p>The post <a href="https://patchmypc.com/blog/intune-client-driven-compliance-evaluation-for-windows-devices/">Inside Intune Client-Driven Compliance Evaluation for Windows Devices</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/blog/intune-client-driven-compliance-evaluation-for-windows-devices/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
