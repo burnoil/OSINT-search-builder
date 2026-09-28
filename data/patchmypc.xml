@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Sun, 27 Sep 2026 09:49:03 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 28 Sep 2026 08:06:38 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -217,7 +217,11 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="2512" height="1210" src="https://patchmypc.com/app/uploads/2026/09/8.png" alt="The IC3 / IME branch completes the Win32 workload. The other management branches remain waiting in this capture." class="wp-image-195630" style="aspect-ratio:2.0792682926829267;width:682px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/8.png 2512w, https://patchmypc.com/app/uploads/2026/09/8-300x145.png 300w, https://patchmypc.com/app/uploads/2026/09/8-1024x493.png 1024w, https://patchmypc.com/app/uploads/2026/09/8-768x370.png 768w, https://patchmypc.com/app/uploads/2026/09/8-1536x740.png 1536w, https://patchmypc.com/app/uploads/2026/09/8-2048x986.png 2048w" sizes="(max-width: 2512px) 100vw, 2512px" /></figure>
+<figure class="wp-block-image size-full is-resized"><a href="https://youtu.be/oNx8_dJEub0"><img decoding="async" width="2512" height="1210" src="https://patchmypc.com/app/uploads/2026/09/8.png" alt="The IC3 / IME branch completes the Win32 workload. The other management branches remain waiting in this capture." class="wp-image-195630" style="aspect-ratio:2.0792682926829267;width:682px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/8.png 2512w, https://patchmypc.com/app/uploads/2026/09/8-300x145.png 300w, https://patchmypc.com/app/uploads/2026/09/8-1024x493.png 1024w, https://patchmypc.com/app/uploads/2026/09/8-768x370.png 768w, https://patchmypc.com/app/uploads/2026/09/8-1536x740.png 1536w, https://patchmypc.com/app/uploads/2026/09/8-2048x986.png 2048w" sizes="(max-width: 2512px) 100vw, 2512px" /></a></figure>
+
+
+
+<p class="wp-block-paragraph">Please note: The picture above shows the live, uncut view of what happens when you add a new App as required in Intune</p>
 
 
 
@@ -440,7 +444,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="2560" height="2542" src="https://patchmypc.com/app/uploads/2026/09/esp-required-apps-scaled.png" alt="" class="wp-image-195589" style="aspect-ratio:1.0070844686648501;width:660px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/esp-required-apps-scaled.png 2560w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-300x298.png 300w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-1024x1017.png 1024w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-150x150.png 150w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-768x763.png 768w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-1536x1525.png 1536w, https://patchmypc.com/app/uploads/2026/09/esp-required-apps-2048x2034.png 2048w" sizes="(max-width: 2560px) 100vw, 2560px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1226" height="1283" src="https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after.jpg" alt="" class="wp-image-195665" style="aspect-ratio:1.0070844686648501;width:660px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after.jpg 1226w, https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after-287x300.jpg 287w, https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after-979x1024.jpg 979w, https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after-768x804.jpg 768w" sizes="(max-width: 1226px) 100vw, 1226px" /></figure>
 
 
 
@@ -544,7 +548,7 @@
 
 
 
-<h2 class="wp-block-heading">Faster Win32 app delivery does not stop at Autopilot</h2>
+<h2 id="h-faster-win32-app-delivery-does-not-stop-at-autopilot" class="wp-block-heading">Faster Win32 app delivery does not stop at Autopilot</h2>
 
 
 
