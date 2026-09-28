@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 28 Sep 2026 08:06:38 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 28 Sep 2026 16:24:35 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,289 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Autopilot Device Preparation BitLocker 256 Bit Issue: The 128 Bit Race Is Finally Fixed</title>
+		<link>https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/?utm_term=rss</link>
+					<comments>https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/#respond</comments>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Mon, 28 Sep 2026 14:16:24 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=143114</guid>
+
+					<description><![CDATA[<p>This blog explores a new Windows Insider feature aimed at fixing the Autopilot BitLocker 256 bit issue. We show how it delays encryption during OOBE, allowing 256 bit policies to apply during Autopilot Device Preparation, and what broke when we tested it</p>
+<p>The post <a href="https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/">Autopilot Device Preparation BitLocker 256 Bit Issue: The 128 Bit Race Is Finally Fixed</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">For a long time, <strong><a href="https://patchmypc.com/blog/autopilot-device-preparation-vs-device-association-vs-autopilot/">Autopilot Device Preparation</a></strong> could start BitLocker too early, causing a device configured for XTS AES 256 to begin encrypting with the default XTS AES 128 instead. Microsoft has now changed that timing: BitLocker is held back during Device Preparation and only starts once the configured policy is ready, allowing the drive to begin directly with XTS AES 256.</p>
+
+
+
+<p class="wp-block-paragraph">For a long time, Autopilot Device Preparation could let BitLocker start too early, so a device configured for XTS AES 256 could begin encrypting with the default XTS AES 128 instead. Microsoft has now changed that timing: BitLocker stays deferred during Device Preparation and starts only after the configured policy is ready, allowing the drive to begin directly with XTS AES 256.</p>
+
+
+
+<h2 id="h-the-bitlocker-256-bit-race-that-stayed-on-the-known-issues-list" class="wp-block-heading">The BitLocker 256 bit race that stayed on the known issues list</h2>
+
+
+
+<p class="wp-block-paragraph">For more than two years, one<strong><a href="https://patchmypc.com/blog/autopilot-device-preparation-vs-device-association-vs-autopilot/"> Autopilot Device Preparation</a></strong> problem kept hanging around: you could configure the XTS AES 256 BitLocker encryption in Intune and still end up with a newly provisioned Windows device encrypting its operating system drive with XTS AES 128.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft added this problem to the Windows Autopilot Device Preparation known issues page on July 8, 2024. The description was simple: some AP DP deployments could fall back to 128-bit even when the administrator configured 256-bit because of a race condition. That entry stayed there until September 14, 2026, when Microsoft updated it and marked the issue as resolved.</p>
+
+
+
+<p class="wp-block-paragraph">That history is visible on <a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/known-issues">Microsoft’s AP DP known issues page</a>.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="1600" height="600" src="https://patchmypc.com/app/uploads/2026/09/1-4.png" alt="The known bitlocker encryption issue with ap-dp was added in July 2024 and marked resolved in September 2026." class="wp-image-195705" style="aspect-ratio:2.6653061224489796;width:653px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1-4.png 1600w, https://patchmypc.com/app/uploads/2026/09/1-4-300x113.png 300w, https://patchmypc.com/app/uploads/2026/09/1-4-1024x384.png 1024w, https://patchmypc.com/app/uploads/2026/09/1-4-768x288.png 768w, https://patchmypc.com/app/uploads/2026/09/1-4-1536x576.png 1536w" sizes="(max-width: 1600px) 100vw, 1600px" /></figure>
+
+
+
+<p class="wp-block-paragraph">That is a big change from the original version of this article. Back in 2025 there was no supported fix to point at. The only useful way to understand the problem was to reproduce it, inspect the timing, and test what happened when encryption was delayed. Now Microsoft has documented the intended behavior, so this rewrite can focus on the supported flow instead of hidden feature IDs, internal function names, or modified OOBE files.</p>
+
+
+
+<h2 id="h-why-bitlocker-256-bit-could-lose-even-when-the-policy-was-correct" class="wp-block-heading">Why Bitlocker 256 bit could lose even when the policy was correct</h2>
+
+
+
+<p class="wp-block-paragraph">The problem was not that Intune could not configure XTS AES 256. The problem was &#8220;when&#8221; the setting arrived.</p>
+
+
+
+<p class="wp-block-paragraph">Windows supports automatic BitLocker encryption during OOBE. Microsoft documents XTS AES 128 as the default method for automatic encryption. It also documents an important rule: BitLocker uses the configured encryption algorithm when BitLocker is first enabled. If a different policy arrives after automatic encryption has already started, the drive has to be decrypted before the algorithm can be changed. <a href="https://learn.microsoft.com/en-us/autopilot/bitlocker">Microsoft explains that behavior here</a>.</p>
+
+
+
+<p class="wp-block-paragraph">That rule turns a small timing difference into a real deployment problem. If automatic encryption wins the race, XTS AES 128 is already in motion. Intune can deliver XTS AES 256 seconds later, and the policy itself can be completely valid, but it cannot switch the active encryption run from 128 to 256 halfway through.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1513" height="1039" src="https://patchmypc.com/app/uploads/2026/09/2-4.png" alt="The original race: automatic encryption could choose XTS AES 128 before the configured 256 bit policy arrived." class="wp-image-195706" style="aspect-ratio:1.4557522123893805;width:658px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/2-4.png 1513w, https://patchmypc.com/app/uploads/2026/09/2-4-300x206.png 300w, https://patchmypc.com/app/uploads/2026/09/2-4-1024x703.png 1024w, https://patchmypc.com/app/uploads/2026/09/2-4-768x527.png 768w" sizes="(max-width: 1513px) 100vw, 1513px" /></figure>
+
+
+
+<h2 id="h-why-the-old-bitlocker-256-bit-workaround-was-so-ugly" class="wp-block-heading">Why the old Bitlocker 256 bit workaround was so ugly</h2>
+
+
+
+<p class="wp-block-paragraph">Once the drive had started with XTS AES 128, there was no clean in-place change to XTS AES 256. The practical workaround was to decrypt the operating system drive and then start BitLocker again with the required method. That eventually produced the right result, but it meant encrypting a new device twice simply because the first encryption decision happened too early.</p>
+
+
+
+<p class="wp-block-paragraph">For environments that required 256-bit encryption for compliance or security policy, this was not just cosmetic. A freshly provisioned device could finish setup in a state that did not match the policy you had intentionally configured.</p>
+
+
+
+<h2 id="h-microsoft-now-says-the-race-is-resolved" class="wp-block-heading">Microsoft now says the race is resolved</h2>
+
+
+
+<p class="wp-block-paragraph">On September 14, 2026, Microsoft changed two pieces of documentation at the same time. The <a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/known-issues">AP DP known issues page</a> changed the BitLocker race from an active issue to resolved. The <a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/whats-new">AP DP What’s new page</a> added a performance and reliability improvement explaining the new behavior.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>What Microsoft now documents:</strong> The default 128-bit BitLocker encryption policy is no longer applied during OOBE. Administrator-configured BitLocker policies are prioritized so the device can use the configured encryption method.</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">That wording matters because it addresses the actual race instead of trying to repair the drive afterward. Windows is no longer supposed to let the default 128-bit path get a head start during AP DP OOBE. The configured policy gets the opportunity to define the encryption method before BitLocker commits to it.</p>
+
+
+
+<h2 id="h-how-the-new-bitlocker-256-bit-handoff-works" class="wp-block-heading">How the new BitLocker 256 bit handoff works</h2>
+
+
+
+<p class="wp-block-paragraph">Microsoft does not document every internal implementation detail, and we do not need those details to understand the supported behavior. From an administrator&#8217;s point of view, the clear explanation is simple: BitLocker no longer gets the old 128-bit head start during AP DP; the configured policy gets a chance to apply first, and encryption starts only after Windows is ready to release it.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1536" height="1024" src="https://patchmypc.com/app/uploads/2026/09/3-4.png" alt="The supported behavior in practical terms: Device Preparation finishes, Windows releases the deferral, and BitLocker starts once with XTS AES 256." class="wp-image-195707" style="aspect-ratio:1.500035620146755;width:658px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/3-4.png 1536w, https://patchmypc.com/app/uploads/2026/09/3-4-300x200.png 300w, https://patchmypc.com/app/uploads/2026/09/3-4-1024x683.png 1024w, https://patchmypc.com/app/uploads/2026/09/3-4-768x512.png 768w" sizes="(max-width: 1536px) 100vw, 1536px" /></figure>
+
+
+
+<h3 id="h-step-1-ap-dp-reaches-the-encryption-decision" class="wp-block-heading">Step 1: AP DP reaches the encryption decision</h3>
+
+
+
+<p class="wp-block-paragraph">The device is still moving through Windows OOBE and Autopilot Device Preparation. On capable hardware, Windows would normally be able to start automatic device encryption around this stage.</p>
+
+
+
+<h3 id="h-step-2-the-default-128-bit-path-no-longer-wins-automatically" class="wp-block-heading">Step 2: The default 128 bit path no longer wins automatically</h3>
+
+
+
+<p class="wp-block-paragraph">This is the important change. During AP DP OOBE, Microsoft now says the default 128 bit BitLocker policy is not applied. That removes the behavior that previously allowed XTS AES 128 to be selected simply because the administrator policy had not arrived yet.</p>
+
+
+
+<h3 id="h-step-3-the-configured-bitlocker-256-bit-policy-gets-priority" class="wp-block-heading">Step 3: The configured BitLocker 256 bit policy gets priority</h3>
+
+
+
+<p class="wp-block-paragraph">The BitLocker settings assigned by the administrator can now take precedence. If your operating system drive policy specifies XTS AES 256, Windows has a chance to receive and apply that setting before automatic encryption commits to an algorithm.</p>
+
+
+
+<h3 id="h-step-4-the-encryption-method-is-already-known-before-bitlocker-starts" class="wp-block-heading">Step 4: The encryption method is already known before BitLocker starts</h3>
+
+
+
+<p class="wp-block-paragraph">This is the part that fixes the race. BitLocker does not need a special conversion later. The correct method is available at the moment the drive starts encrypting.</p>
+
+
+
+<h3 id="h-step-5-bitlocker-starts-once" class="wp-block-heading">Step 5: BitLocker starts once</h3>
+
+
+
+<p class="wp-block-paragraph">When encryption begins, it can begin directly with the method from policy. For a tenant that requires XTS AES 256, the expected result is that the new device starts with XTS AES 256 from the beginning instead of starting at 128 and being repaired later.</p>
+
+
+
+<h3 id="h-step-6-normal-management-continues" class="wp-block-heading">Step 6: Normal management continues</h3>
+
+
+
+<p class="wp-block-paragraph">After that, the device continues through the normal Intune and BitLocker lifecycle. Recovery key escrow, compliance, reporting, and other BitLocker policy settings are still separate parts of the configuration. This change is about which encryption method wins at the moment automatic encryption starts.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>What changed</strong> The default 128 bit policy no longer gets the automatic OOBE head start. Administrator configured BitLocker policy is prioritized before the encryption method is chosen.</td><td><strong>What did not change</strong> You still need the BitLocker policy. Existing encrypted drives keep their current method. Recovery key escrow, compliance, and the rest of BitLocker management continue normally.</td></tr></tbody></table></figure>
+
+
+
+<h2 id="h-watching-the-supported-flow-happen-on-windows-11-25h2" class="wp-block-heading">Watching the supported flow happen on Windows 11 25H2</h2>
+
+
+
+<p class="wp-block-paragraph">The flow diagram above explains the supported handoff. I also wanted to see it happen on a real device. On Windows 11 25H2 build 26200.9550, I watched the policy state, normal Windows event logs, and the BitLocker volume state during a fresh Autopilot Device Preparation run.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="683" src="https://patchmypc.com/app/uploads/2026/09/5-4-1024x683.png" alt="This runtime timeline shows the practical order: policy present while the drive is still decrypted, Device Preparation completes, Windows releases the deferral, and BitLocker starts with XTS AES 256." class="wp-image-195717" srcset="https://patchmypc.com/app/uploads/2026/09/5-4-1024x683.png 1024w, https://patchmypc.com/app/uploads/2026/09/5-4-300x200.png 300w, https://patchmypc.com/app/uploads/2026/09/5-4-768x512.png 768w, https://patchmypc.com/app/uploads/2026/09/5-4.png 1084w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h2 id="h-how-the-observed-flow-lines-up-with-the-supported-flow" class="wp-block-heading">How the observed flow lines up with the supported flow</h2>
+
+
+
+<p class="wp-block-paragraph">First, the configured BitLocker policy was already present before encryption started. The device reported EncryptionMethodWithXtsOs = 7, which maps to XTS AES 256, while the OS volume was still FullyDecrypted with 0 percent encrypted, no active encryption method, and protection still off.</p>
+
+
+
+<p class="wp-block-paragraph">Second, Device Preparation completed before BitLocker began encrypting. That matters because it means Windows did not need to fall back to the default 128 bit path to keep OOBE moving. The drive stayed in a safe waiting state until the handoff was ready.</p>
+
+
+
+<p class="wp-block-paragraph">Third, Windows made the BitLocker release visible in the normal event log. Shell-Core logged one event when the deferral release started and a second event when the release succeeded. Those two events give you a clean point-in-time marker for when OOBE allows BitLocker to continue.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1545" height="392" src="https://patchmypc.com/app/uploads/2026/09/6-3.png" alt="Event Viewer: Shell-Core logs CommercialOOBE_BitlockerDeferral_Started when the Autopilot BitLocker deferral release begins." class="wp-image-195716" style="aspect-ratio:3.9305555555555554;width:566px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/6-3.png 1545w, https://patchmypc.com/app/uploads/2026/09/6-3-300x76.png 300w, https://patchmypc.com/app/uploads/2026/09/6-3-1024x260.png 1024w, https://patchmypc.com/app/uploads/2026/09/6-3-768x195.png 768w, https://patchmypc.com/app/uploads/2026/09/6-3-1536x390.png 1536w" sizes="(max-width: 1545px) 100vw, 1545px" /></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1601" height="464" src="https://patchmypc.com/app/uploads/2026/09/7-3.png" alt="Event Viewer: Shell-Core then logs CommercialOOBE_BitlockerDeferral_Success when the release signaling succeeds." class="wp-image-195715" style="aspect-ratio:3.451219512195122;width:566px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/7-3.png 1601w, https://patchmypc.com/app/uploads/2026/09/7-3-300x87.png 300w, https://patchmypc.com/app/uploads/2026/09/7-3-1024x297.png 1024w, https://patchmypc.com/app/uploads/2026/09/7-3-768x223.png 768w, https://patchmypc.com/app/uploads/2026/09/7-3-1536x445.png 1536w" sizes="(max-width: 1601px) 100vw, 1601px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Finally, BitLocker started only after that release, and it started with the configured method. In the same capture, BitLocker moved into EncryptionInProgress and reported XTS AES 256 on the first run. That is the practical difference between the old race and the new behavior: no early 128-bit run, no cleanup cycle, and no decrypt/re-encrypt detour on a fresh device.</p>
+
+
+
+<h2 id="h-what-changed-compared-with-the-old-workaround" class="wp-block-heading">What changed compared with the old workaround</h2>
+
+
+
+<p class="wp-block-paragraph">The easiest way to see the value of the fix is to compare the number of encryption cycles. The old race could force the device to encrypt with 128, decrypt, and then encrypt again with 256. The new behavior is designed to let the configured 256 bit policy win before the first encryption run starts.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1774" height="887" src="https://patchmypc.com/app/uploads/2026/09/7-2.png" alt="" class="wp-image-195711" style="aspect-ratio:2;width:658px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/7-2.png 1774w, https://patchmypc.com/app/uploads/2026/09/7-2-300x150.png 300w, https://patchmypc.com/app/uploads/2026/09/7-2-1024x512.png 1024w, https://patchmypc.com/app/uploads/2026/09/7-2-768x384.png 768w, https://patchmypc.com/app/uploads/2026/09/7-2-1536x768.png 1536w" sizes="(max-width: 1774px) 100vw, 1774px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Old behavior: encrypt, decrypt, encrypt again. New behavior: wait, release the deferral, and encrypt once.</em></p>
+
+
+
+<h2 id="h-what-happened-to-the-hidden-feature-and-the-old-code-investigation" class="wp-block-heading">What happened to the hidden feature and the old code investigation?</h2>
+
+
+
+<p class="wp-block-paragraph">The original 2025 article went much deeper because there was no supported answer yet. We found evidence that Windows was being changed to defer automatic BitLocker encryption until the AP DP provisioning state was ready. That investigation helped explain where Microsoft was heading, but the experimental implementation also had side effects and was not something I would recommend deploying.</p>
+
+
+
+<p class="wp-block-paragraph">Now that Microsoft documents the supported outcome, there is no reason to carry the reverse engineering steps into the deployment guidance. Do not enable old hidden feature IDs, patch OOBE JavaScript, or build a production process around those experiments. They are useful history, not the fix you should deploy in 2026.</p>
+
+
+
+<h2 id="h-the-fix-does-not-change-drives-that-are-already-on-128-bit" class="wp-block-heading">The fix does not change drives that are already on 128 bit</h2>
+
+
+
+<p class="wp-block-paragraph">The new behavior changes what happens when BitLocker starts on a fresh deployment. It does not rewrite the encryption algorithm on a drive that is already encrypted.</p>
+
+
+
+<p class="wp-block-paragraph">So there are two different problems to keep separate. A fresh AP DP device should be prevented from choosing the wrong method in the first place. An existing device that already chose XTS AES 128 remains an existing remediation problem. If that device really must move to XTS AES 256, the decrypt and encrypt again requirement still applies.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1600" height="1100" src="https://patchmypc.com/app/uploads/2026/09/8-1.png" alt="The new behavior prevents the race on fresh deployments. It does not convert an existing XTS AES 128 drive." class="wp-image-195712" style="aspect-ratio:1.4557522123893805;width:658px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/8-1.png 1600w, https://patchmypc.com/app/uploads/2026/09/8-1-300x206.png 300w, https://patchmypc.com/app/uploads/2026/09/8-1-1024x704.png 1024w, https://patchmypc.com/app/uploads/2026/09/8-1-768x528.png 768w, https://patchmypc.com/app/uploads/2026/09/8-1-1536x1056.png 1536w" sizes="(max-width: 1600px) 100vw, 1600px" /></figure>
+
+
+
+<h2 id="h-there-is-one-windows-version-detail-i-would-not-hide" class="wp-block-heading">There is one Windows version detail I would not hide</h2>
+
+
+
+<p class="wp-block-paragraph">Microsoft’s known issues page says the problem is resolved in KB5124012 and later Windows updates. That tells us the target behavior, but it still does not map every supported implementation to every 24H2 or 25H2 build, so lab validation still matters.</p>
+
+
+
+<p class="wp-block-paragraph">In my lab, Windows 11 25H2 build 26200.9457 did not yet show the expected new BitLocker behavior. Windows 11 25H2 build 26200.9550 did: the configured XTS AES 256 policy was already present while the drive was still decrypted, Device Preparation completed, Windows logged the deferral release, and BitLocker then started directly with XTS AES 256.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>What that means</strong> Microsoft has documented the target behavior and marked the known issue resolved. I would still validate the exact Windows build and update ring you deploy before removing an existing workaround.</td></tr></tbody></table></figure>
+
+
+
+<h2 id="h-a-much-cleaner-bitlocker-256-bit-handoff" class="wp-block-heading">A much cleaner BitLocker 256 bit handoff</h2>
+
+
+
+<p class="wp-block-paragraph">This issue was on the AP DP known issues list from July 2024 until September 2026. The original problem was simple but painful: automatic encryption could make the 128 bit decision before Intune delivered the 256 bit policy. Because BitLocker chooses its algorithm when encryption starts, being late by a small amount meant decrypting and encrypting the drive again.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft now says that race is resolved, and on Windows 11 25H2 build 26200.9550 I could watch the corrected order happen in practice. The configured XTS AES 256 policy was present while the drive was still decrypted, Windows released the BitLocker deferral after Device Preparation completed, and BitLocker started directly with XTS AES 256.</p>
+
+
+
+<p class="wp-block-paragraph">That is the change I wanted from the beginning. The remaining caution is not about the design of the fix, but about rollout validation: test the exact build and update ring you deploy, then retire the old remediation deliberately once your own fresh AP DP runs behave the same way.</p>
+<p>The post <a href="https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/">Autopilot Device Preparation BitLocker 256 Bit Issue: The 128 Bit Race Is Finally Fixed</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Faster Win32 App Delivery in Intune with Push Notifications</title>
 		<link>https://patchmypc.com/blog/faster-win32-app-delivery-in-intune/?utm_term=rss</link>
 					<comments>https://patchmypc.com/blog/faster-win32-app-delivery-in-intune/#respond</comments>
@@ -73,7 +356,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="2560" height="1094" src="https://patchmypc.com/app/uploads/2026/09/1-3-scaled.png" alt="Without an earlier trigger, the IME discovers the changed assignment on its next scheduled app check." class="wp-image-195623" style="aspect-ratio:2.3405172413793105;width:1086px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1-3-scaled.png 2560w, https://patchmypc.com/app/uploads/2026/09/1-3-300x128.png 300w, https://patchmypc.com/app/uploads/2026/09/1-3-1024x437.png 1024w, https://patchmypc.com/app/uploads/2026/09/1-3-768x328.png 768w, https://patchmypc.com/app/uploads/2026/09/1-3-1536x656.png 1536w, https://patchmypc.com/app/uploads/2026/09/1-3-2048x875.png 2048w" sizes="(max-width: 2560px) 100vw, 2560px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="2560" height="1094" src="https://patchmypc.com/app/uploads/2026/09/1-3-scaled.png" alt="Without an earlier trigger, the IME discovers the changed assignment on its next scheduled app check." class="wp-image-195623" style="aspect-ratio:2.3405172413793105;width:1086px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1-3-scaled.png 2560w, https://patchmypc.com/app/uploads/2026/09/1-3-300x128.png 300w, https://patchmypc.com/app/uploads/2026/09/1-3-1024x437.png 1024w, https://patchmypc.com/app/uploads/2026/09/1-3-768x328.png 768w, https://patchmypc.com/app/uploads/2026/09/1-3-1536x656.png 1536w, https://patchmypc.com/app/uploads/2026/09/1-3-2048x875.png 2048w" sizes="(max-width: 2560px) 100vw, 2560px" /></figure>
 
 
 
@@ -2350,129 +2633,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/publisher-3-1-0-112/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Your Windows Compliance Report Is Lying to You </title>
-		<link>https://patchmypc.com/blog/your-windows-compliance-report-is-lying-to-you/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/your-windows-compliance-report-is-lying-to-you/#respond</comments>
-		
-		<dc:creator><![CDATA[White Hat]]></dc:creator>
-		<pubDate>Fri, 04 Sep 2026 06:13:53 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=194067</guid>
-
-					<description><![CDATA[<p>Most enterprise patching programs were built for a different era. Ten years ago, keeping Windows current eliminated a meaningful portion of enterprise risk. Today, the operating system is just one piece of a much larger software ecosystem that includes browsers, collaboration platforms, document readers, VPNs, remote access tools, developer utilities, and hundreds of other third-party ... <a href="https://patchmypc.com/blog/your-windows-compliance-report-is-lying-to-you/">Continue Reading  &#187;</a></p>
-<p>The post <a href="https://patchmypc.com/blog/your-windows-compliance-report-is-lying-to-you/">Your Windows Compliance Report Is Lying to You </a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Most enterprise patching programs were built for a different era. Ten years ago, keeping Windows current eliminated a meaningful portion of enterprise risk. Today, the operating system is just one piece of a much larger software ecosystem that includes browsers, collaboration platforms, document readers, VPNs, remote access tools, developer utilities, and hundreds of other third-party applications. Attackers adapted to that reality years ago. Many organizations haven&#8217;t.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">According to <strong><a href="https://www.verizon.com/business/resources/reports/dbir/">Verizon&#8217;s 2026 Data Breach Investigations Report</a></strong>, vulnerability exploitation was involved in 48% of breaches, making it one of the most common initial access vectors.¹ Meanwhile, software outside the operating system shows up again and again in CISA advisories, the Known Exploited Vulnerabilities Catalog, and high-profile breach investigations involving file transfer platforms, remote access software, and other third-party technologies.²³⁴ The attack surface didn&#8217;t disappear. It shifted. </p>
-
-
-
-<p class="wp-block-paragraph">The problem isn&#8217;t just that there are more vulnerabilities. It&#8217;s that we&#8217;re discovering them faster than most organizations can remediate them. AI-assisted security research is accelerating vulnerability discovery, but infrastructure teams are still constrained by the same internal workflows and manual processes they&#8217;ve relied on for years. Organizations are getting better at finding exposure. Attackers are getting faster at exploiting it. Too many patching programs are still operating on timelines built for a pre-AI threat landscape.&nbsp;</p>
-
-
-
-<h2 id="h-the-iceberg-beneath-patch-tuesday-nbsp" class="wp-block-heading">The Iceberg Beneath Patch Tuesday&nbsp;</h2>
-
-
-
-<p class="wp-block-paragraph">Most organizations measure patching success by looking at Windows compliance. Green dashboards. Healthy endpoints. Current cumulative updates. Those metrics matter. They just don&#8217;t tell the whole story.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">The modern enterprise isn&#8217;t protected by Windows alone. It&#8217;s protected by hundreds of applications running on top of it: browsers, collaboration tools, PDF readers, VPN clients, password managers, developer tools, line-of-business software, and everything else employees install to do their jobs. Windows updates follow a predictable schedule with mature deployment tools and reporting. Third-party applications don&#8217;t. Every vendor ships on its own timeline, uses its own installer, requires its own testing, and often belongs to nobody in particular.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">That&#8217;s the iceberg. A device can be fully compliant from a Windows perspective while still running multiple applications with known exploitable vulnerabilities. Your dashboard says it&#8217;s healthy. An attacker sees something very different.&nbsp;</p>
-
-
-
-<h2 id="h-attackers-follow-the-path-of-least-resistance-nbsp" class="wp-block-heading">Attackers Follow the Path of Least Resistance&nbsp;</h2>
-
-
-
-<p class="wp-block-paragraph">My black hat counterparts don&#8217;t care whether they&#8217;re exploiting Windows, Chrome, Acrobat, or your VPN client. They care about one thing: which target gives them the highest return for the least amount of effort.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">As Windows became harder to attack, they moved on. Third-party applications are patched on different schedules, packaged differently, tested differently, and often owned by nobody in particular. Chaos is good for attackers.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Lack of awareness isn’t the issue. Every security team knows third-party software is risky. The problem is that discovering vulnerable software takes minutes. Packaging, testing, approvals, and deployment take days, weeks, even months. That&#8217;s where attackers make up the difference.&nbsp;</p>
-
-
-
-<h2 id="h-security-s-new-scaling-problem-nbsp" class="wp-block-heading">Security&#8217;s New Scaling Problem&nbsp;</h2>
-
-
-
-<p class="wp-block-paragraph">Over the last two decades, the cybersecurity industry made enormous investments in visibility. Vulnerability scanners became more sophisticated, asset inventories became more accurate, threat intelligence became more accessible, and organizations gained significantly better insight into the software running across their environments.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">By some measures, those investments paid off.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Most enterprise organizations can identify vulnerable software more efficiently than they could ten years ago, but detection and remediation are not the same animal.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Meanwhile, AI-assisted security research is accelerating vulnerability discovery. Infrastructure teams, however, still have the same staffing, maintenance windows, and deployment processes they had a few years ago. When you can discover vulnerabilities twice as fast but can&#8217;t remediate them any faster, the backlog isn&#8217;t a temporary problem. It&#8217;s your operating model.&nbsp;</p>
-
-
-
-<h2 id="h-the-wrong-metric-nbsp" class="wp-block-heading">The Wrong Metric&nbsp;</h2>
-
-
-
-<p class="wp-block-paragraph">Windows compliance is still important. Nobody is arguing otherwise. But if your patch management strategy begins and ends with operating system updates, you&#8217;re measuring the easiest part of the problem, not the part attackers care about most.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Organizations don&#8217;t reduce risk by producing greener dashboards. They reduce risk by shrinking the time between discovering a vulnerability and updating the software. That means automating packaging, reducing testing friction, simplifying deployments, and treating third-party applications as a core part of the security program rather than an afterthought.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">The iceberg isn&#8217;t getting smaller. It&#8217;s getting larger. The organizations that adapt won&#8217;t be the ones that discover the most vulnerabilities. They&#8217;ll be the ones that can remediate them before somebody else takes advantage of them.&nbsp;</p>
-
-
-
-<h2 id="h-closing-the-gap-nbsp" class="wp-block-heading">Closing the Gap&nbsp;</h2>
-
-
-
-<p class="wp-block-paragraph">This problem doesn’t go away with another scanner to doomscroll. The solution is removing the friction between finding a vulnerability and deploying the fix.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">That&#8217;s where automation changes the equation.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Patch My PC works alongside Microsoft Intune, Configuration Manager, and WSUS to automate the packaging and deployment of third-party application updates. Instead of spending hours rebuilding packages and chasing installers, endpoint teams can automate repetitive work while designing deployment rings and rollout schedules that fit their environment, getting updates into production before attackers can reverse-engineer the patch.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Visibility matters, too. <strong><a href="https://patchmypc.com/product/advanced-insights/">Patch My PC Advanced Insights </a></strong>provides compliance reporting for supported third-party applications, making it easy to see what&#8217;s current, what&#8217;s vulnerable, and where remediation has stalled. Better visibility leads to better deployment decisions. Less time building spreadsheets. More time reducing risk. </p>
-
-
-
-<p class="wp-block-paragraph">The organizations that succeed over the next decade won&#8217;t be the ones that find the most vulnerabilities. They&#8217;ll be the ones that can consistently move updates from discovery to deployment before attackers have a chance to move first.&nbsp;</p>
-<p>The post <a href="https://patchmypc.com/blog/your-windows-compliance-report-is-lying-to-you/">Your Windows Compliance Report Is Lying to You </a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/blog/your-windows-compliance-report-is-lying-to-you/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
