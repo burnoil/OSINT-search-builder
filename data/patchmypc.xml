@@ -12,7 +12,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 28 Sep 2026 16:24:35 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 30 Sep 2026 12:35:33 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,103 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Production Version 3.1.1.0 Released</title>
+		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Wed, 30 Sep 2026 12:35:32 +0000</pubDate>
+				<category><![CDATA[Production Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=195900</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Features Improvements Fixes</p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/">Patch My PC Publisher Production Version 3.1.1.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<p class="wp-block-paragraph">This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&nbsp;<strong><a href="https://patchmypc.com/publishing-service-setup-documentation">MSI installer</a></strong>.</p>
+
+
+
+<h2 id="h-features" class="wp-block-heading">Features</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Add support for content distribution overrides at the Product, Vendor, and All Vendors level. </li>
+
+
+
+<li>Adds full customization of the default command line.</li>
+</ul>
+
+
+
+<h3 id="h-improvements" class="wp-block-heading">Improvements</h3>
+
+
+
+<ul class="wp-block-list">
+<li>Adds republishing support for metadata-only WSUS products.</li>
+
+
+
+<li>Adds Version and Release Date columns in Show Package Info.</li>
+
+
+
+<li>Improves accessibility across Publisher with better screen reader support, keyboard navigation, tab order, visible focus, High Contrast support, and zoom/reflow behavior.</li>
+
+
+
+<li>Performance improvements throughout the service and UI.</li>
+
+
+
+<li>Accessibility improvements throughout the UI. </li>
+</ul>
+
+
+
+<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Fixes various bugs with settings save, backup, and restore.</li>
+
+
+
+<li>Restores coexistence indicator for public catalog apps.</li>
+
+
+
+<li>Fixes sync and publish issues, including missed catch-up syncs, double syncs, stalled saves, weekly syncs skipping after restart or upgrade, and republish problems.</li>
+
+
+
+<li>Fixes product tree, selection, filter, and right-click behavior, including filter resets, refreshes after auto-enrollment, expander handling, and vendor checkbox updates.</li>
+
+
+
+<li>Fixes service, startup, and logging issues, including invalid SMS Provider crashes, restart-service crashes, redundant connection warnings, and incorrect log file locations.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/">Patch My PC Publisher Production Version 3.1.1.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Autopilot Device Preparation BitLocker 256 Bit Issue: The 128 Bit Race Is Finally Fixed</title>
 		<link>https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/?utm_term=rss</link>
 					<comments>https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/#respond</comments>
@@ -2520,119 +2617,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://patchmypc.com/blog/autopilot-device-preparation-vs-device-association-vs-autopilot/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Patch My PC Publisher Preview Version 3.1.0.112 Released</title>
-		<link>https://patchmypc.com/release-notes/preview-release/publisher-3-1-0-112/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/preview-release/publisher-3-1-0-112/#respond</comments>
-		
-		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
-		<pubDate>Fri, 04 Sep 2026 17:09:43 +0000</pubDate>
-				<category><![CDATA[Preview Release]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=143161</guid>
-
-					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Features Improvements Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/preview-release/publisher-3-1-0-112/">Patch My PC Publisher Preview Version 3.1.0.112 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
-
-
-
-<h2 id="h-features" class="wp-block-heading">Features</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Adds full customization for the default command line, including expanded modify command-line options, themed script viewing, and support for uploading MCP banners, custom app icons, and staged content with duplicate file names.​</li>
-
-
-
-<li>Adds support for selecting code-signing certificates for ConfigMgr.​</li>
-
-
-
-<li>Adds project-wide audit logging so you can track who changed what and when.</li>
-</ul>
-
-
-
-<h2 id="h-improvements" class="wp-block-heading">Improvements</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Improves Publisher accessibility and usability across the app with better keyboard navigation, focus handling, tab order, screen reader support, zoom and reflow behavior, and clearer visual contrast.​</li>
-
-
-
-<li>Improves logging and diagnostics with clearer log location and retention controls, better Collect Logs output, richer installed-version details, and improved sync/startup logging.​</li>
-
-
-
-<li>Improves Config API reliability and startup behavior with safer validation, clearer error responses, and bounded retries.​</li>
-
-
-
-<li>Improves service startup and performance by moving blocking checks and backup work off the main UI path and tightening timeout handling.​</li>
-
-
-
-<li>Improves theme consistency, rendering, and overall layout across views, dialogs, grids, pickers, and wizards.​</li>
-
-
-
-<li>Improves documentation links and response guidance with clearer link labels and maintained release-note references.</li>
-</ul>
-
-
-
-<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Fixes regressions on the Settings, About, Welcome, Certificate Management, and Advanced screens, including clipping, invisible text, focus issues, layout problems, and handshake failures.​</li>
-
-
-
-<li>Fixes Intune tenant, app manager, and assignment issues, including tenant switching crashes, authentication and selection problems, stale secrets after restart, and unsupported product handling.​</li>
-
-
-
-<li>Fixes logging and telemetry issues so that logs follow the configured path, usage data sync timing, and service logs are captured correctly.​</li>
-
-
-
-<li>Fixes scan, sync, and product-handling issues, including stale counts, missed catch-up runs, double-published syncs, custom product refreshes, and misleading status messages.​</li>
-
-
-
-<li>Fixes command line, script, staged content, and catalog behavior, including upload and restart handling, validation errors, parsing issues, and false &#8220;file does not exist&#8221; errors.​</li>
-
-
-
-<li>Fixes assorted UI regressions across dialogs, grids, menus, pickers, wizards, and notification previews, including overflow, tooltip, text, icon, and button issues.​</li>
-
-
-
-<li>Fixes WSUS, ConfigMgr, SMTP, and licensing issues, including validation refreshes, reloading of imported settings, proxy error messaging, and heartbeat retries after a permanent license refusal.​</li>
-
-
-
-<li>Restores the confirmation prompt before starting a Publishing Service sync.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/preview-release/publisher-3-1-0-112/">Patch My PC Publisher Preview Version 3.1.0.112 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/publisher-3-1-0-112/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
