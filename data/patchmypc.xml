@@ -5,7 +5,8 @@
 	xmlns:atom="http://www.w3.org/2005/Atom"
 	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
 	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
-	>
+	xmlns:media="http://search.yahoo.com/mrss/"
+>
 
 <channel>
 	<title>Patch My PC</title>
@@ -406,7 +407,8 @@
 			<slash:comments>0</slash:comments>
 		
 		
-			</item>
+		<media:content url="https://patchmypc.com/app/uploads/2026/09/064e9b78-b402-4920-8a22-e330c4ee4e80-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/064e9b78-b402-4920-8a22-e330c4ee4e80-300x169.png" width="300" height="169" /></media:content>
+	</item>
 		<item>
 		<title>Faster Win32 App Delivery in Intune with Push Notifications</title>
 		<link>https://patchmypc.com/blog/faster-win32-app-delivery-in-intune/?utm_term=rss</link>
@@ -709,7 +711,8 @@
 			<slash:comments>0</slash:comments>
 		
 		
-			</item>
+		<media:content url="https://patchmypc.com/app/uploads/2026/09/Faster-Win32App-Delivery-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/Faster-Win32App-Delivery-300x169.png" width="300" height="169" /></media:content>
+	</item>
 		<item>
 		<title>Faster Required App Delivery After Autopilot</title>
 		<link>https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/?utm_term=rss</link>
@@ -968,7 +971,8 @@
 			<slash:comments>0</slash:comments>
 		
 		
-			</item>
+		<media:content url="https://patchmypc.com/app/uploads/2026/07/Autopilot-Required-Apps-No-Longer-Need-to-Wait-60-Minutes-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/07/Autopilot-Required-Apps-No-Longer-Need-to-Wait-60-Minutes-300x169.png" width="300" height="169" /></media:content>
+	</item>
 		<item>
 		<title>Patch My PC Publisher Preview Version 3.1.0.462 Released</title>
 		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/?utm_term=rss</link>
@@ -1360,7 +1364,8 @@
 			<slash:comments>0</slash:comments>
 		
 		
-			</item>
+		<media:content url="https://patchmypc.com/app/uploads/2026/09/Intune-App-Inventory-5-minutes-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/Intune-App-Inventory-5-minutes-300x169.png" width="300" height="169" /></media:content>
+	</item>
 		<item>
 		<title>Patch My PC Publisher Preview Version 3.1.0.286 Released</title>
 		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/?utm_term=rss</link>
@@ -2365,7 +2370,8 @@
 			<slash:comments>0</slash:comments>
 		
 		
-			</item>
+		<media:content url="https://patchmypc.com/app/uploads/2026/09/defender-turned-off-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/defender-turned-off-300x169.png" width="300" height="169" /></media:content>
+	</item>
 		<item>
 		<title>Autopilot Device Preparation vs Device Association vs Classic Autopilot: What Is the Difference?</title>
 		<link>https://patchmypc.com/blog/autopilot-device-preparation-vs-device-association-vs-autopilot/?utm_term=rss</link>
@@ -2620,6 +2626,7 @@
 			<slash:comments>0</slash:comments>
 		
 		
-			</item>
+		<media:content url="https://patchmypc.com/app/uploads/2026/09/53f50843-825a-4d14-8f98-cf755a6140c1-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/53f50843-825a-4d14-8f98-cf755a6140c1-300x169.png" width="300" height="169" /></media:content>
+	</item>
 	</channel>
 </rss>
