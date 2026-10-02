@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Wed, 30 Sep 2026 12:35:33 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 02 Oct 2026 07:21:33 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -371,27 +371,11 @@
 
 
 
-<h2 id="h-there-is-one-windows-version-detail-i-would-not-hide" class="wp-block-heading">There is one Windows version detail I would not hide</h2>
-
-
-
-<p class="wp-block-paragraph">Microsoft’s known issues page says the problem is resolved in KB5124012 and later Windows updates. That tells us the target behavior, but it still does not map every supported implementation to every 24H2 or 25H2 build, so lab validation still matters.</p>
-
-
-
-<p class="wp-block-paragraph">In my lab, Windows 11 25H2 build 26200.9457 did not yet show the expected new BitLocker behavior. Windows 11 25H2 build 26200.9550 did: the configured XTS AES 256 policy was already present while the drive was still decrypted, Device Preparation completed, Windows logged the deferral release, and BitLocker then started directly with XTS AES 256.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>What that means</strong> Microsoft has documented the target behavior and marked the known issue resolved. I would still validate the exact Windows build and update ring you deploy before removing an existing workaround.</td></tr></tbody></table></figure>
-
-
-
 <h2 id="h-a-much-cleaner-bitlocker-256-bit-handoff" class="wp-block-heading">A much cleaner BitLocker 256 bit handoff</h2>
 
 
 
-<p class="wp-block-paragraph">This issue was on the AP DP known issues list from July 2024 until September 2026. The original problem was simple but painful: automatic encryption could make the 128 bit decision before Intune delivered the 256 bit policy. Because BitLocker chooses its algorithm when encryption starts, being late by a small amount meant decrypting and encrypting the drive again.</p>
+<p class="wp-block-paragraph">This issue was on the AP DP known issues list from July 2024 until September 2026. The original problem was simple but painful: automatic encryption could make the 128 bit decision before Intune delivered the 256 bit policy. Because BitLocker chooses its algorithm when encryption starts, even a small delay meant decrypting and re-encrypting the drive.</p>
 
 
 
