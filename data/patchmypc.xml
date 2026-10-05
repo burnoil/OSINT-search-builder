@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 05 Oct 2026 06:19:04 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 05 Oct 2026 09:38:06 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -30,8 +30,8 @@
 </image> 
 	<item>
 		<title>Manage system settings with Endpoint Privilege Management</title>
-		<link>https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/#respond</comments>
+		<link>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/?utm_term=rss</link>
+					<comments>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/#respond</comments>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Mon, 05 Oct 2026 06:02:58 +0000</pubDate>
@@ -39,7 +39,7 @@
 		<guid isPermaLink="false">https://patchmypc.com/?p=187187</guid>
 
 					<description><![CDATA[<p>A look at how Intune EPM appears to be moving beyond file elevation with a System Settings experience for Network Settings and Time Sync.</p>
-<p>The post <a href="https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></description>
 										<content:encoded><![CDATA[
 <p class="wp-block-paragraph">How Intune can let standard users change approved Windows network settings  (EPM System Settings) without giving them local administrator rights.</p>
@@ -371,10 +371,10 @@
 
 
 <p class="wp-block-paragraph">With Network settings, Intune can approve the Windows task itself. Company Portal gives the user a simple place to start. EPM checks the policy. EpmElevate.exe opens the limited settings experience. The user changes only what is allowed and remains a standard user.</p>
-<p>The post <a href="https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/feed/</wfw:commentRss>
+					<wfw:commentRss>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
