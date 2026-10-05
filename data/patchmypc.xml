@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Sat, 03 Oct 2026 18:38:48 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 05 Oct 2026 06:19:04 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,358 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Manage system settings with Endpoint Privilege Management</title>
+		<link>https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/?utm_term=rss</link>
+					<comments>https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/#respond</comments>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Mon, 05 Oct 2026 06:02:58 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=187187</guid>
+
+					<description><![CDATA[<p>A look at how Intune EPM appears to be moving beyond file elevation with a System Settings experience for Network Settings and Time Sync.</p>
+<p>The post <a href="https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">How Intune can let standard users change approved Windows network settings  (EPM System Settings) without giving them local administrator rights.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>Network settings are now documented</strong> Microsoft now documents an Elevation system settings policy for Endpoint Privilege Management. The currently documented category is Network settings. It lets standard users change approved IPv4, IPv6, gateway, and DNS values through a controlled EPM experience that starts in Company Portal.</td></tr></tbody></table></figure>
+
+
+
+<figure class="wp-block-image size-full"><a href="https://learn.microsoft.com/en-us/intune/epm/manage-system-settings"><img fetchpriority="high" decoding="async" width="785" height="138" src="https://patchmypc.com/app/uploads/2026/10/image-15.png" alt="" class="wp-image-196235" srcset="https://patchmypc.com/app/uploads/2026/10/image-15.png 785w, https://patchmypc.com/app/uploads/2026/10/image-15-300x53.png 300w, https://patchmypc.com/app/uploads/2026/10/image-15-768x135.png 768w" sizes="(max-width: 785px) 100vw, 785px" /></a></figure>
+
+
+
+<h2 id="h-introduction" class="wp-block-heading">Introduction</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>Endpoint Privilege Management </strong>normally starts with a file. You define a rule for an executable, MSI, or PowerShell script, EPM matches that file, and the user can perform the required action without becoming a local administrator.</p>
+
+
+
+<p class="wp-block-paragraph">System settings are different. If a user needs to change a static IP address or DNS server, the real requirement is not to elevate some random executable. The requirement is to allow one Windows administration task and nothing more.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft now documents that model in <a href="https://learn.microsoft.com/en-us/intune/epm/manage-system-settings">Manage system settings with Endpoint Privilege Management</a>. The supported experience starts with Network settings. Company Portal is the user entry point, EPM controls the request, and a dedicated helper opens the limited settings experience on the device.</p>
+
+
+
+<p class="wp-block-paragraph">That helper is EpmElevate.exe. It is an important part of this design because it shows how Microsoft separates the privileged task from the normal Windows Settings experience. The user does not launch it directly. EPM invokes it as part of the approved system settings workflow.</p>
+
+
+
+<h2 id="h-why-windows-system-settings-are-harder-to-elevate-with-epm" class="wp-block-heading">Why Windows system settings are harder to elevate with EPM</h2>
+
+
+
+<p class="wp-block-paragraph">Traditional EPM works really well when the administrative task maps to a specific executable. If a user needs to run an installer or an administrative utility, EPM can identify that file and elevate only that process.</p>
+
+
+
+<p class="wp-block-paragraph">Modern Windows Settings does not fit that model nearly as well.</p>
+
+
+
+<p class="wp-block-paragraph">Changing something like a DNS server is not represented by a dedicated ChangeDns.exe that EPM can simply identify and elevate. The user works through the broader Windows Settings experience, while Windows handles the privileged configuration behind that interface.</p>
+
+
+
+<p class="wp-block-paragraph">That distinction matters. The Windows Settings application is a shared experience with many pages and administrative actions. Elevating that whole experience would be much broader than the one task the user actually needs to perform.</p>
+
+
+
+<p class="wp-block-paragraph">This is where EPM System Settings changes the model. Instead of trying to elevate the entire Windows Settings application, EPM creates a dedicated privileged surface for the approved task. For Network Settings, the user gets a purpose built interface for IPv4, IPv6, gateway, and DNS configuration while everything else remains outside that elevated experience.</p>
+
+
+
+<p class="wp-block-paragraph">And that is where EpmElevate.exe starts to make sense. The privilege follows the task, not the entire Settings application and not the user account.</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="485" src="https://patchmypc.com/app/uploads/2026/06/image-27-1024x485.png" alt="" class="wp-image-196211" style="aspect-ratio:2.1113013698630136;width:1233px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-27-1024x485.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-27-300x142.png 300w, https://patchmypc.com/app/uploads/2026/06/image-27-766x363.png 766w, https://patchmypc.com/app/uploads/2026/06/image-27.jpg 1233w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h2 id="h-what-microsoft-supports-today" class="wp-block-heading">What Microsoft supports today</h2>
+
+
+
+<p class="wp-block-paragraph">Microsoft currently documents Network settings. The policy lets a standard user configure IPv4, IPv6, gateway, and DNS server values for the device&#8217;s network adapters. The user can select automatic or manual configuration and enter the values required for the selected adapter.</p>
+
+
+
+<p class="wp-block-paragraph">The device also needs the normal EPM elevation settings policy that enables Endpoint Privilege Management. The system settings policy then defines which system settings experience is available.</p>
+
+
+
+<h2 id="h-is-the-network-settings-ui-out-of-the-box" class="wp-block-heading">Is the Network Settings UI out of the box?</h2>
+
+
+
+<p class="wp-block-paragraph">Yes. From an administrator perspective, you don&#8217;t need to package and deploy a separate Network Settings application. Microsoft explicitly documents that the system settings experience works without a separate app deployment.</p>
+
+
+
+<p class="wp-block-paragraph">The Company Portal is the user entry point. Once EPM is enabled, the system settings policy is assigned, and the device has completed its next policy sync, Company Portal exposes the System settings tile under Help &amp; support. Selecting Edit settings opens the dedicated Endpoint Privilege Management Network Settings experience.</p>
+
+
+
+<p class="wp-block-paragraph">So the UI is part of the EPM experience, not a custom utility IT needs to build. Company Portal still needs to be available on the device, but the Network Settings interface itself does not require a separate application deployment.</p>
+
+
+
+<h2 id="h-a-practical-example-changing-network-settings-while-offline" class="wp-block-heading">A practical example: changing network settings while offline</h2>
+
+
+
+<p class="wp-block-paragraph">One of the best examples is a laptop moving between sites. The new network might require a static IP address or specific DNS servers before the device can get online. That creates an awkward problem for a standard user: the device cannot reach the network until the settings change, but the user usually needs administrator rights to make that change.</p>
+
+
+
+<p class="wp-block-paragraph">If the EPM policy is already on the device, the user can complete the approved network change locally. The user does not need to become a local administrator just to get the device onto the network.</p>
+
+
+
+<h2 id="h-how-the-epm-system-settings-flow-works" class="wp-block-heading">How the EPM system settings flow works</h2>
+
+
+
+<p class="wp-block-paragraph">Before we go into each part, here is the complete flow. Intune places the EPM and system settings policies on the device. Company Portal shows only the category with an assigned policy. The user opens System settings; EpmElevate.exe provides the dedicated Network Settings experience; the user makes the requested change, confirms it, completes any required validation, and EPM applies the approved change while the account remains a standard user.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="341" src="https://patchmypc.com/app/uploads/2026/06/image-95-1024x341.png" alt="" class="wp-image-196222" srcset="https://patchmypc.com/app/uploads/2026/06/image-95-1024x341.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-95-300x100.png 300w, https://patchmypc.com/app/uploads/2026/06/image-95-768x256.png 768w, https://patchmypc.com/app/uploads/2026/06/image-95-1536x512.png 1536w, https://patchmypc.com/app/uploads/2026/06/image-95-2048x683.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h3 id="h-step-1-create-the-system-settings-policy-in-intune" class="wp-block-heading">Step 1: Create the System settings policy in Intune</h3>
+
+
+
+<p class="wp-block-paragraph">The flow starts in the Intune admin center under Endpoint security &gt; Endpoint Privilege Management &gt; Policies. Select Create Policy and choose Windows as the platform.</p>
+
+
+
+<p class="wp-block-paragraph">In my current Intune portal, the profile picker is labeled System settings policy, as shown below. Microsoft Learn currently refers to this policy type as Elevation system settings policy. This profile configures the EPM system settings experience.</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="389" src="https://patchmypc.com/app/uploads/2026/06/image-92-1024x389.png" alt="" class="wp-image-196212" style="aspect-ratio:2.633177570093458;width:1127px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-92-1024x389.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-92-300x114.png 300w, https://patchmypc.com/app/uploads/2026/06/image-92-766x291.png 766w, https://patchmypc.com/app/uploads/2026/06/image-92.png 1127w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">After creating the profile, name it and add an optional description. In Configuration settings, select Add and then Edit instance to open the rule properties. Give the rule a name, set System setting to Network settings, and set Elevation type to User confirmed.</p>
+
+
+
+<p class="wp-block-paragraph">Validation is optional. You can require Business justification, Windows authentication, or both. If you do not select either validation option, the user only needs to confirm the change before EPM applies it.</p>
+
+
+
+<p class="wp-block-paragraph">Finish the policy with Scope tags if needed, assign it to the required groups, and then review and create the profile. The device also needs the normal Elevation settings policy that enables EPM before the System settings policy can take effect.</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="577" src="https://patchmypc.com/app/uploads/2026/06/image-28-1024x577.png" alt="" class="wp-image-196209" style="aspect-ratio:1.7759472817133444;width:1078px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-28-1024x577.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-28-300x169.png 300w, https://patchmypc.com/app/uploads/2026/06/image-28-767x432.png 767w, https://patchmypc.com/app/uploads/2026/06/image-28.jpg 1078w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h3 id="h-step-2-epm-decides-whether-the-system-settings-category-should-be-exposed" class="wp-block-heading">Step 2: EPM decides whether the system settings category should be exposed</h3>
+
+
+
+<p class="wp-block-paragraph">The policy is what makes the experience available. EPM exposes only the settings categories that the device has a policy for. If there is no Network settings rule for the device, that category is not the task the user should be offered.</p>
+
+
+
+<p class="wp-block-paragraph">This is the first security boundary in the flow. Company Portal is not a generic launcher for privileged Windows tools. What the user can start is determined by the EPM System Settings policy.</p>
+
+
+
+<h3 id="h-step-3-the-user-starts-from-company-portal" class="wp-block-heading">Step 3: The user starts from Company Portal</h3>
+
+
+
+<p class="wp-block-paragraph">After the device receives the policy, the user opens the Windows Company Portal. Under Help &amp; support, System settings becomes the entry point for EPM-managed system settings.</p>
+
+
+
+<p class="wp-block-paragraph">The user selects Edit settings. There is no command line to remember, no shortcut to deploy, and no reason for the user to know that EpmElevate.exe exists. Company Portal is simply the front door.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="901" height="556" src="https://patchmypc.com/app/uploads/2026/06/image-29.jpg" alt="" class="wp-image-196210" style="aspect-ratio:1.620503597122302;width:901px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-29.jpg 901w, https://patchmypc.com/app/uploads/2026/06/image-29-300x185.png 300w, https://patchmypc.com/app/uploads/2026/06/image-29-766x473.png 766w" sizes="(max-width: 901px) 100vw, 901px" /></figure>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="421" src="https://patchmypc.com/app/uploads/2026/06/image-30-1024x421.png" alt="" class="wp-image-196216" style="aspect-ratio:2.4336917562724016;width:1358px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-30-1024x421.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-30-300x123.png 300w, https://patchmypc.com/app/uploads/2026/06/image-30-767x315.png 767w, https://patchmypc.com/app/uploads/2026/06/image-30.jpg 1358w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h3 id="h-step-4-epmelevate-exe-opens-the-dedicated-epm-system-settings-experience" class="wp-block-heading">Step 4: EpmElevate.exe opens the dedicated EPM system settings experience</h3>
+
+
+
+<p class="wp-block-paragraph">On the client, EpmElevate.exe is the helper behind the system settings UI. It is installed under C:\Program Files\Microsoft EPM Agent\EPMElevate\EpmElevate.exe.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="624" height="306" src="https://patchmypc.com/app/uploads/2026/06/image-1.jpeg" alt="" class="wp-image-196215" style="aspect-ratio:2.0392156862745097;width:624px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-1.jpeg 624w, https://patchmypc.com/app/uploads/2026/06/image-1-300x147.jpeg 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The important part is not simply that the executable exists. In my testing, launching it manually was not the intended path. The helper expects to be started through the EPM workflow so it runs with the corresponding policy and rule context.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="361" height="189" src="https://patchmypc.com/app/uploads/2026/06/image-94.png" alt="" class="wp-image-196214" style="aspect-ratio:1.91005291005291;width:361px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-94.png 361w, https://patchmypc.com/app/uploads/2026/06/image-94-300x157.png 300w" sizes="(max-width: 361px) 100vw, 361px" /></figure>
+
+
+
+<p class="wp-block-paragraph">That is an important security detail. EpmElevate.exe is not a standalone elevation utility that a standard user can start to access privileged settings. EPM decides whether the task is allowed and then launches the helper in that approved context.</p>
+
+
+
+<p class="wp-block-paragraph">This is also why EpmElevate.exe is architecturally interesting. It gives EPM a task-specific privileged surface without elevating the whole Windows Settings experience.</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="420" src="https://patchmypc.com/app/uploads/2026/06/image-32-1024x420.png" alt="" class="wp-image-196218" style="aspect-ratio:2.4407345575959933;width:1462px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-32-1024x420.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-32-300x123.png 300w, https://patchmypc.com/app/uploads/2026/06/image-32-766x314.png 766w, https://patchmypc.com/app/uploads/2026/06/image-32.jpg 1462w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h3 id="h-step-5-the-user-selects-the-network-adapter-and-setting-to-change" class="wp-block-heading">Step 5: The user selects the network adapter and setting to change</h3>
+
+
+
+<p class="wp-block-paragraph">The Endpoint Privilege Management Network Settings window lists the adapters that are available on the device. The user selects an adapter such as Ethernet and works with the network values that are exposed in the EPM experience.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="672" height="330" src="https://patchmypc.com/app/uploads/2026/06/image-31.jpg" alt="" class="wp-image-196217" style="aspect-ratio:2.036363636363636;width:672px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-31.jpg 672w, https://patchmypc.com/app/uploads/2026/06/image-31-300x147.png 300w" sizes="(max-width: 672px) 100vw, 672px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The user can choose IPv4, IPv6, or DNS and then select automatic or manual configuration. The important point is that this is a focused interface. The user is not being dropped into a full privileged Windows Settings session.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="672" height="674" src="https://patchmypc.com/app/uploads/2026/06/image-33.jpg" alt="" class="wp-image-196219" style="aspect-ratio:0.9970326409495549;width:672px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-33.jpg 672w, https://patchmypc.com/app/uploads/2026/06/image-33-150x150-1.png 150w, https://patchmypc.com/app/uploads/2026/06/image-33-299x300.png 299w" sizes="(max-width: 672px) 100vw, 672px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em>.</em></p>
+
+
+
+<h3 id="h-step-6-the-user-saves-the-requested-change" class="wp-block-heading">Step 6: The user saves the requested change</h3>
+
+
+
+<p class="wp-block-paragraph">After entering the required values, the user selects Save. This is the point where the requested configuration is ready to be committed through EPM.</p>
+
+
+
+<p class="wp-block-paragraph">For IPv4, the documented experience includes values such as IP address, subnet mask, gateway, preferred DNS server, and alternate DNS server. IPv6 uses the corresponding IPv6 address, prefix length, gateway, and DNS values.</p>
+
+
+
+<h3 id="h-step-7-epm-confirms-the-request-and-runs-the-required-validation" class="wp-block-heading">Step 7: EPM confirms the request and runs the required validation</h3>
+
+
+
+<p class="wp-block-paragraph">The system settings rule uses User confirmed. Depending on how the administrator configured the rule, the user can also be required to enter a business justification, authenticate with Windows credentials, or do both before the change is applied.</p>
+
+
+
+<p class="wp-block-paragraph">The validation is tied to the actual privileged action. It is not just a prompt shown when Company Portal opens. If Business justification is required, that justification is also available for review through EPM reporting.</p>
+
+
+
+<h3 id="h-step-8-the-approved-change-is-applied" class="wp-block-heading">Step 8: The approved change is applied</h3>
+
+
+
+<p class="wp-block-paragraph">Once the request satisfies the rule, EPM applies the approved network change. The user receives the privilege needed for that task, but the account remains a standard user.</p>
+
+
+
+<p class="wp-block-paragraph">That is the main value of the design. IT does not need to make the user a local administrator, expose a broader networking tool, or hand out a privileged script just to change a network value.</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="376" src="https://patchmypc.com/app/uploads/2026/06/image-34-1024x376.png" alt="" class="wp-image-196220" style="aspect-ratio:2.7217391304347824;width:1252px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-34-1024x376.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-34-300x110.png 300w, https://patchmypc.com/app/uploads/2026/06/image-34-768x282.png 768w, https://patchmypc.com/app/uploads/2026/06/image-34.jpg 1252w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h2 id="h-why-epmelevate-exe-matters" class="wp-block-heading">Why EpmElevate.exe matters</h2>
+
+
+
+<p class="wp-block-paragraph">Microsoft could have reused the normal Windows Settings experience and somehow elevated the networking pages behind it. Instead, they built a dedicated EPM executable for the job.</p>
+
+
+
+<p class="wp-block-paragraph"><code>EpmElevate.exe</code> provides the privileged Network Settings experience itself. Company Portal is only the entry point; the EPM policy determines whether the user is allowed to make the change, and EpmElevate.exe presents the limited interface for changing IPv4, IPv6, and DNS settings.</p>
+
+
+
+<p class="wp-block-paragraph">The actual network configuration still ultimately relies on Windows networking components underneath, but the privileged user experience is no longer the normal Windows Settings app.</p>
+
+
+
+<p class="wp-block-paragraph">That is the important architectural difference. Instead of elevating a broad Windows Settings process, Microsoft created a purpose-built EPM helper for the specific administrative task. The privilege is therefore tied much more closely to the network configuration action rather than to the whole Settings application or the user account.</p>
+
+
+
+<h2 id="h-what-about-time-sync-system-settings" class="wp-block-heading">What about Time Sync System Settings?</h2>
+
+
+
+<p class="wp-block-paragraph">The Time Sync work is interesting because it shows that Network Settings does not have to be a one off implementation.</p>
+
+
+
+<p class="wp-block-paragraph">The same model can be reused for other Windows settings that are difficult to handle with a traditional file based EPM rule. Microsoft can create another dedicated experience inside <code>EpmElevate.exe</code>, connect it to a System settings policy, and expose only that specific administrative task to the user.  Time Sync appears to follow that pattern. The implementation I found is focused on Windows Time synchronization and NTP configuration, not simply giving users permission to manually change the system clock.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="624" height="517" src="https://patchmypc.com/app/uploads/2026/06/image-2.jpeg" alt="" class="wp-image-196221" style="aspect-ratio:1.206963249516441;width:624px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-2.jpeg 624w, https://patchmypc.com/app/uploads/2026/06/image-2-300x249.jpeg 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Microsoft does not currently document Time Sync in the public System settings policy, so Network Settings is the supported and documented capability today. But it does show where this architecture could go next.</p>
+
+
+
+<p class="wp-block-paragraph">Instead of asking <strong>which executable should EPM elevate?</strong>, Microsoft can keep adding purpose built System Settings experiences for individual Windows administration tasks.</p>
+
+
+
+<h2 id="h-closing-thoughts" class="wp-block-heading">Closing thoughts</h2>
+
+
+
+<p class="wp-block-paragraph">EPM System Settings changes the way we should think about Endpoint Privilege Management. It is no longer only about finding the right executable to elevate.</p>
+
+
+
+<p class="wp-block-paragraph">With Network settings, Intune can approve the Windows task itself. Company Portal gives the user a simple place to start. EPM checks the policy. EpmElevate.exe opens the limited settings experience. The user changes only what is allowed and remains a standard user.</p>
+<p>The post <a href="https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/blog/intune-epm-system-settings-network-and-time-sync-elevation/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://patchmypc.com/app/uploads/2026/06/Intune-EPM-System-Settings-Network-and-Time-Sync-Elevation-e1781772466613-1-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/06/Intune-EPM-System-Settings-Network-and-Time-Sync-Elevation-e1781772466613-1-300x169.png" width="300" height="169" /></media:content>
+	</item>
+		<item>
 		<title>Intune Can Now Bypass Windows Update Group Policy</title>
 		<link>https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/?utm_term=rss</link>
 					<comments>https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/#respond</comments>
@@ -70,7 +422,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="629" height="486" src="https://patchmypc.com/app/uploads/2026/10/image-10.png" alt="" class="wp-image-196166" style="aspect-ratio:1.294238683127572;width:629px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-10.png 629w, https://patchmypc.com/app/uploads/2026/10/image-10-300x232.png 300w" sizes="(max-width: 629px) 100vw, 629px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="629" height="486" src="https://patchmypc.com/app/uploads/2026/10/image-10.png" alt="" class="wp-image-196166" style="aspect-ratio:1.294238683127572;width:629px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-10.png 629w, https://patchmypc.com/app/uploads/2026/10/image-10-300x232.png 300w" sizes="(max-width: 629px) 100vw, 629px" /></figure>
 
 
 
@@ -2364,341 +2716,5 @@
 		
 		
 			</item>
-		<item>
-		<title>Defender is On. Intune Says Noncompliant</title>
-		<link>https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/#respond</comments>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Sat, 12 Sep 2026 07:37:04 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=194553</guid>
-
-					<description><![CDATA[<p>Defender was running. Windows said it was off. Intune could then mark the device noncompliant, and Conditional Access could block the user. Here is how the startup race happened, what our PowerShell workaround did, and what we found when testing Defender 4.18.26080.4</p>
-<p>The post <a href="https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/">Defender is On. Intune Says Noncompliant</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Seeing Windows claim Defender is off while Defender is actually running is one thing. Having that same bad state flow into Intune compliance is something else entirely.</p>
-
-
-
-<p class="wp-block-paragraph">That is what made this issue so disruptive.It was not just a confusing message in Windows Security. For affected tenants, devices could fail the Antivirus compliance check, become noncompliant, and then get blocked by Conditional Access even though Microsoft Defender Antivirus was still active and protecting the device.</p>
-
-
-
-<p class="wp-block-paragraph">So the real story was not only that Windows showed the wrong status. The real story was that Windows Security Center could hold the wrong antivirus state, Intune could trust it, and access to company resources could be cut off because of it.</p>
-
-
-
-<p class="has-small-font-size wp-block-paragraph"><strong>Please Note</strong>: The PowerShell script and the link to the official Defender update are not supported by Patch My PC. The PowerShell script itself should be threated as an informal script to better understand the scenario and details</p>
-
-
-
-<h2 id="h-defender-turned-off" class="wp-block-heading">Defender Turned Off</h2>
-
-
-
-<p class="wp-block-paragraph">Suddenly, many users started reporting the Windows Security notification was telling them to turn virus protection back on&#8230; </p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1368" height="852" src="https://patchmypc.com/app/uploads/2026/09/image_01.jpg" alt="" class="wp-image-194569" style="aspect-ratio:1.605645817984412;width:498px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_01.jpg 1368w, https://patchmypc.com/app/uploads/2026/09/image_01-300x187.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_01-1024x638.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_01-768x478.jpg 768w" sizes="(max-width: 1368px) 100vw, 1368px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Others opened Security providers and saw Microsoft Defender Antivirus listed as turned off.</p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="808" src="https://patchmypc.com/app/uploads/2026/09/image_02-1024x808.jpg" alt="" class="wp-image-194570" style="width:485px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_02-1024x808.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_02-300x237.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_02-768x606.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_02-1536x1212.jpg 1536w, https://patchmypc.com/app/uploads/2026/09/image_02-2048x1615.jpg 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Which is weird&#8230;. because at the same time, Defender itself still reported that its service was enabled.  Let me explain what happened</p>
-
-
-
-<h2 id="h-why-this-became-an-intune-problem" class="wp-block-heading">Why this became an Intune problem</h2>
-
-
-
-<p class="wp-block-paragraph">When Intune checks the <strong>Antivirus</strong> requirement in a Windows compliance policy, it relies on Windows Security Center (WSC) to report whether a registered antivirus product is enabled and up to date.  If WSC reports that the antivirus is disabled or out of date, Intune can mark the device noncompliant even when Defender itself is still running and protecting it.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="2400" height="1232" src="https://patchmypc.com/app/uploads/2026/09/image_03.jpg" alt="" class="wp-image-194571" style="aspect-ratio:1.9444444444444444;width:665px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_03.jpg 2400w, https://patchmypc.com/app/uploads/2026/09/image_03-300x154.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_03-1024x526.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_03-768x394.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_03-1536x788.jpg 1536w, https://patchmypc.com/app/uploads/2026/09/image_03-2048x1051.jpg 2048w" sizes="(max-width: 2400px) 100vw, 2400px" /></figure>
-
-
-
-<p class="wp-block-paragraph">We saw a similar disconnect between the actual device state and the compliance result in <a href="https://patchmypc.com/blog/why-intune-devices-became-noncompliant-after-the-july-windows-update">Why Intune Devices Became Noncompliant After the July Update</a>. That was a different issue: a Device Health Attestation failure caused BitLocker, Secure Boot, and Code Integrity checks to report errors even when those features were enabled. The connection is not the cause, but the consequence: a problem with the information used to evaluate compliance can make a healthy device appear noncompliant.</p>
-
-
-
-<p class="wp-block-paragraph">That noncompliant state is then reported to Microsoft Entra. When an applicable Conditional Access policy requires the device to be marked as compliant, Entra uses that result to decide whether access is granted or blocked.</p>
-
-
-
-<p class="wp-block-paragraph">This is why the impact went beyond a warning in Windows Security. <strong>Defender could still be protecting the device while the wrong compliance signal prevented the user from accessing company resources.</strong> Calling it only a UI bug misses that consequence.</p>
-
-
-
-<h2 id="h-how-defender-and-wsc-normally-work" class="wp-block-heading">How Defender and WSC normally work</h2>
-
-
-
-<p class="wp-block-paragraph">Defender does the real protection work. It starts the services, loads the engine, and protects the device.</p>
-
-
-
-<p class="wp-block-paragraph">Windows Security Center is the status layer. WSC keeps track of which antivirus provider is registered and what state that provider reports.</p>
-
-
-
-<p class="wp-block-paragraph">Windows Security reads that WSC state. DeviceStatus uses that state. Intune then uses DeviceStatus for the general Antivirus compliance requirement.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="536" src="https://patchmypc.com/app/uploads/2026/09/defenderwsc-1024x536.jpg" alt="" class="wp-image-194600" srcset="https://patchmypc.com/app/uploads/2026/09/defenderwsc-1024x536.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/defenderwsc-300x157.jpg 300w, https://patchmypc.com/app/uploads/2026/09/defenderwsc-768x402.jpg 768w, https://patchmypc.com/app/uploads/2026/09/defenderwsc-1536x803.jpg 1536w, https://patchmypc.com/app/uploads/2026/09/defenderwsc.jpg 1734w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h2 id="h-where-the-defender-race-happened" class="wp-block-heading">Where the Defender race happened</h2>
-
-
-
-<p class="wp-block-paragraph">The problem was timing&#8230; A race Condition</p>
-
-
-
-<p class="wp-block-paragraph">WSC could ask for the antivirus state while Defender was still finishing initialization.</p>
-
-
-
-<p class="wp-block-paragraph">If that happened at the wrong moment, WSC could keep an empty or stale state even though Defender became fully healthy a moment later.</p>
-
-
-
-<p class="wp-block-paragraph">Once WSC had the wrong answer, everything downstream could believe it too: Windows Security, DeviceStatus, Intune compliance, and then Conditional Access.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1381" height="1133" src="https://patchmypc.com/app/uploads/2026/09/race.jpg" alt="The race condition. WSC can read Defender while Defender is still initializing, which can leave WSC with a stale antivirus state." class="wp-image-194588" style="width:965px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/race.jpg 1381w, https://patchmypc.com/app/uploads/2026/09/race-300x246.jpg 300w, https://patchmypc.com/app/uploads/2026/09/race-1024x840.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/race-768x630.jpg 768w" sizes="(max-width: 1381px) 100vw, 1381px" /></figure>
-
-
-
-<h2 id="h-trying-to-repair-the-wsc-state-ourselves" class="wp-block-heading">Trying to repair the WSC state ourselves</h2>
-
-
-
-<p class="wp-block-paragraph">At the time there was no official fix available, so we tried to get Defender and Windows Security Center back in sync ourselves.</p>
-
-
-
-<p class="wp-block-paragraph">Remember what happened during startup: Defender could finish loading, but WSC could still be holding the wrong answer. That was the part we wanted to repair, rather than immediately removing the Antivirus requirement from Intune.</p>
-
-
-
-<p class="wp-block-paragraph">The tool first checks whether Defender is actually running with protection enabled. It then checks what WSC is reporting. We are looking for that specific mismatch: Defender is working, but WSC says something is wrong. A Windows Security warning on its own is not enough.</p>
-
-
-
-<p class="wp-block-paragraph">When we run a repair, the first attempt uses Defender&#8217;s own repair command. The tool then waits a moment and checks both sides again. The goal is to give Defender another chance to update the status that WSC holds.</p>
-
-
-
-<p class="wp-block-paragraph">If that does not help, we can choose to return to the previous Defender platform or, as a last resort, reset it to the copy included with Windows. Those are separate options, not steps the tool runs automatically. The reset also needs extra confirmation.</p>
-
-
-
-<p class="wp-block-paragraph">After each attempt, the tool shows the result before and after. We want to see that Defender is still working and WSC is now reporting it correctly. Running a command without an error is not enough to call the repair successful.</p>
-
-
-
-<p class="wp-block-paragraph">So we were not telling Intune to ignore the failure. We were trying to correct the information it was using.</p>
-
-
-
-<p class="wp-block-paragraph">The catch was that this repaired the wrong status, not the startup race. Another reboot could still bring the problem back.</p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://call4cloud.nl/FixWSCDefender.ps1">FixWSCDefender.ps1</a></p>
-
-
-
-<p class="wp-block-paragraph">The workaround did give us one more useful clue though. When we forced Defender to register its state again, or moved back to an earlier platform, WSC recovered. That pointed us more and more toward the Defender platform and its startup timing, rather than Intune itself.</p>
-
-
-
-<p class="wp-block-paragraph">So when a new Defender platform build appeared, the next test was obvious: get that build onto one of the affected devices and run the same startup test again. That is where 4.18.26080.4 became interesting.</p>
-
-
-
-<h2 id="h-what-4-18-26080-4-actually-changed" class="wp-block-heading">What 4.18.26080.4 actually changed</h2>
-
-
-
-<p class="wp-block-paragraph">The workaround showed us that refreshing or changing the Defender platform could get WSC healthy again, but it still didn&#8217;t explain why the problem happened in the first place. 4.18.26080.4 finally gave us that missing piece.</p>
-
-
-
-<p class="wp-block-paragraph">The workaround repaired WSC after the state had gone wrong. Version 4.18.26080.4 changed the startup conversation itself.</p>
-
-
-
-<p class="wp-block-paragraph">First, Defender sets up its WSC integration earlier. When the WSC callback arrives, Defender checks whether its own initialization has finished. If Defender is already ready, it simply reads the real antivirus state and publishes that state to WSC.</p>
-
-
-
-<p class="wp-block-paragraph">If Defender is still starting, .4 doesn&#8217;t let that moment disappear. It queues a bounded wait and gives Defender up to 50 seconds to finish. If Defender becomes ready during that window, WSC gets the real state normally.</p>
-
-
-
-<p class="wp-block-paragraph">If Defender is still not ready after that wait, .4 reports a temporary AV ON state to WSC and remembers that the answer was temporary. That temporary state is only there to bridge the startup gap. It does not turn Defender on, and it does not replace the real protection state.</p>
-
-
-
-<p class="wp-block-paragraph">Once Defender finishes initializing, it comes back and reconciles WSC. It reads the actual antivirus state again and replaces the temporary answer with the truth. If Defender is really ON, WSC gets ON. If Defender is really OFF, WSC gets OFF.</p>
-
-
-
-<p class="wp-block-paragraph">It also has a retry path now. If the WSC update fails, or another state change happened while the update was in progress, Defender schedules another attempt. The important difference is that the status no longer depends on one perfectly timed update during startup.</p>
-
-
-
-<p class="wp-block-paragraph">Old behavior: miss the timing and WSC could stay wrong. New behavior: wait if needed, use a temporary state only when necessary, then come back with the real state and retry until WSC has caught up.</p>
-
-
-
-<p class="wp-block-paragraph">In the flow below, MDAV means Microsoft Defender Antivirus. The temporary ON state is a WSC reporting state only. The real Defender state is still read and published as soon as initialization finishes.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1662" height="2400" src="https://patchmypc.com/app/uploads/2026/09/image_06.jpg" alt="The 4.18.26080.4 defender startup flow: early WSC setup, a bounded wait, temporary ON only if needed, and reconciliation with retry." class="wp-image-194574" style="aspect-ratio:0.6923076923076923;width:702px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_06.jpg 1662w, https://patchmypc.com/app/uploads/2026/09/image_06-208x300.jpg 208w, https://patchmypc.com/app/uploads/2026/09/image_06-709x1024.jpg 709w, https://patchmypc.com/app/uploads/2026/09/image_06-768x1109.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_06-1064x1536.jpg 1064w, https://patchmypc.com/app/uploads/2026/09/image_06-1418x2048.jpg 1418w" sizes="(max-width: 1662px) 100vw, 1662px" /></figure>
-
-
-
-<h2 id="h-one-important-publication-note" class="wp-block-heading">One important publication note</h2>
-
-
-
-<p class="wp-block-paragraph">At the time of writing, Microsoft&#8217;s public Windows release health advisory still lists the issue as Confirmed and says a resolution will come in a future Defender update. The 4.18.26080.4 behavior described above is based on our testing and the platform changes we observed, not on a public Microsoft advisory that already names .4 as the resolved build.</p>
-
-
-
-<p class="wp-block-paragraph">Well&#8230; after some poking and people asking for an update on the issue. It seems Microsoft indeed updated the Health Message. It mentions that the .4 update will fix the &#8220;Incorrect Notification&#8221; issue.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="578" height="942" src="https://patchmypc.com/app/uploads/2026/09/defender.jpg" alt="" class="wp-image-195087" srcset="https://patchmypc.com/app/uploads/2026/09/defender.jpg 578w, https://patchmypc.com/app/uploads/2026/09/defender-184x300.jpg 184w" sizes="(max-width: 578px) 100vw, 578px" /></figure>
-
-
-
-<h2 id="h-getting-the-defender-4-18-26080-4-release-before-broad" class="wp-block-heading">Getting The Defender 4.18.26080.4 Release before Broad</h2>
-
-
-
-<p class="wp-block-paragraph">Once<strong> 4.18.26080.4 </strong>became available, we moved a test device to the Defender Beta platform update channel so we did not have to wait for the Broad rollout.</p>
-
-
-
-<p class="wp-block-paragraph">Microsoft documents the monthly rollout order as Beta first, then Preview, then the staged rollout, with Current Channel (Broad) receiving the update after the gradual rollout completes.</p>
-
-
-
-<p class="wp-block-paragraph">That lets us validate the fixed build on an affected device first.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Set-MpPreference -PlatformUpdatesChannel Beta<br><br>Get-MpPreference | Select-Object PlatformUpdatesChannel, EngineUpdatesChannel, DefinitionUpdatesChannel, DisableGradualRelease</strong></p>
-
-
-
-<p class="wp-block-paragraph">Once we validated the fix, we captured the Download itself and were able to deploy it to different devices to check if it fixed the issue&#8230;. which it did.</p>
-
-
-
-<p class="wp-block-paragraph">Microsoft support quoted September 17 for Broad availability of the fix. I could not verify that exact date in Microsoft&#8217;s public documentation, so I would word it as a reported support date rather than a public Microsoft release date.</p>
-
-
-
-<h2 id="h-check-the-defender-platform-version" class="wp-block-heading">Check the Defender platform version</h2>
-
-
-
-<p class="wp-block-paragraph">After installing the update, we checked the platform version. The output below shows AMProductVersion and AMServiceVersion at 4.18.26080.4.</p>
-
-
-
-<p class="wp-block-paragraph">Get-MpComputerStatus | Select-Object AMProductVersion, AMServiceVersion</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1860" height="411" src="https://patchmypc.com/app/uploads/2026/09/image_07.jpg" alt="" class="wp-image-194575" style="aspect-ratio:4.508620689655173;width:523px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_07.jpg 1860w, https://patchmypc.com/app/uploads/2026/09/image_07-300x66.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_07-1024x226.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_07-768x170.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_07-1536x339.jpg 1536w" sizes="(max-width: 1860px) 100vw, 1860px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Figure 6. The installed Defender platform is 4.18.26080.4. This confirms the platform version, not the WSC health or Intune compliance result.</p>
-
-
-
-<h2 id="h-after-the-fix" class="wp-block-heading">After the fix</h2>
-
-
-
-<p class="wp-block-paragraph">Once WSC and Defender agreed again, the false antivirus failure disappeared, and Intune could evaluate the Antivirus requirement correctly again.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="2400" height="1078" src="https://patchmypc.com/app/uploads/2026/09/image_08.jpg" alt="" class="wp-image-194576" style="aspect-ratio:2.2229965156794425;width:638px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/image_08.jpg 2400w, https://patchmypc.com/app/uploads/2026/09/image_08-300x135.jpg 300w, https://patchmypc.com/app/uploads/2026/09/image_08-1024x460.jpg 1024w, https://patchmypc.com/app/uploads/2026/09/image_08-768x345.jpg 768w, https://patchmypc.com/app/uploads/2026/09/image_08-1536x690.jpg 1536w, https://patchmypc.com/app/uploads/2026/09/image_08-2048x920.jpg 2048w" sizes="(max-width: 2400px) 100vw, 2400px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Figure 7. After the fix. The Antivirus-related compliance checks are back to Compliant, shown as Conform in the Dutch portal.</p>
-
-
-
-<h2 id="h-why-separating-compliance-checks-matters" class="wp-block-heading">Why separating compliance checks matters</h2>
-
-
-
-<p class="wp-block-paragraph">This incident is also a good example of why I prefer not to put every security check into one giant compliance policy.</p>
-
-
-
-<p class="wp-block-paragraph">If Antivirus, BitLocker, Secure Boot, password rules, and everything else are bundled together, one broken detector can force you to touch the whole policy while users are being blocked.</p>
-
-
-
-<p class="wp-block-paragraph">Putting the Antivirus requirement in its own compliance policy gives you a much cleaner escape hatch. If this one check starts returning bad data, you can temporarily change or unassign only that policy and keep the rest of your compliance controls in place.</p>
-
-
-
-<p class="wp-block-paragraph">It also means you can give that one policy a different grace period. Microsoft supports actions and grace periods per compliance policy. I would describe this as an operational design recommendation, not as an official Microsoft rule that every single setting must have its own policy.</p>
-
-
-
-<h2 id="h-the-short-version" class="wp-block-heading">The short version</h2>
-
-
-
-<p class="wp-block-paragraph">Defender itself could be healthy while WSC was wrong.</p>
-
-
-
-<p class="wp-block-paragraph">That wrong WSC state could make Intune mark the device noncompliant. With Conditional Access requiring a compliant device, the user could then be blocked from corporate resources.</p>
-
-
-
-<p class="wp-block-paragraph">The PowerShell tool checked both sides, tried to correct the wrong status, and checked the result again. That workaround also helped point us toward the Defender platform and its startup timing. Version 4.18.26080.4 then changed the startup behavior itself, and moving a test device to Beta let us validate the fix before Broad.</p>
-<p>The post <a href="https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/">Defender is On. Intune Says Noncompliant</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/blog/defender-is-on-intune-says-noncompliant/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-		<media:content url="https://patchmypc.com/app/uploads/2026/09/defender-turned-off-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/defender-turned-off-300x169.png" width="300" height="169" /></media:content>
-	</item>
 	</channel>
 </rss>
