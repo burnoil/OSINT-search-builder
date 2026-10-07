@@ -626,7 +626,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		<item>
 		<title>Manage system settings with Endpoint Privilege Management</title>
 		<link>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/#respond</comments>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Mon, 05 Oct 2026 06:02:58 +0000</pubDate>
@@ -969,8 +968,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/06/Intune-EPM-System-Settings-Network-and-Time-Sync-Elevation-e1781772466613-1-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/06/Intune-EPM-System-Settings-Network-and-Time-Sync-Elevation-e1781772466613-1-300x169.png" width="300" height="169" /></media:content>
@@ -978,7 +975,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		<item>
 		<title>Intune Can Now Bypass Windows Update Group Policy</title>
 		<link>https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/#respond</comments>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Sat, 03 Oct 2026 18:31:31 +0000</pubDate>
@@ -1313,8 +1309,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/">Intune Can Now Bypass Windows Update Group Policy</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/10/4a4e184f-608f-4b98-be3c-4fded2799c68-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/10/4a4e184f-608f-4b98-be3c-4fded2799c68-300x169.png" width="300" height="169" /></media:content>
@@ -1322,7 +1316,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		<item>
 		<title>Patch My PC Publisher Production Version 3.1.1.0 Released</title>
 		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/#respond</comments>
 		
 		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
 		<pubDate>Wed, 30 Sep 2026 12:35:32 +0000</pubDate>
@@ -1411,15 +1404,12 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/">Patch My PC Publisher Production Version 3.1.1.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
 		<title>Autopilot Device Preparation BitLocker 256 Bit Issue: The 128 Bit Race Is Finally Fixed</title>
 		<link>https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/#respond</comments>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Mon, 28 Sep 2026 14:16:24 +0000</pubDate>
@@ -1678,8 +1668,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/">Autopilot Device Preparation BitLocker 256 Bit Issue: The 128 Bit Race Is Finally Fixed</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/blog/autopilot-device-preparation-bitlocker-256-bit-issue/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/09/064e9b78-b402-4920-8a22-e330c4ee4e80-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/064e9b78-b402-4920-8a22-e330c4ee4e80-300x169.png" width="300" height="169" /></media:content>
@@ -1687,7 +1675,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		<item>
 		<title>Faster Win32 App Delivery in Intune with Push Notifications</title>
 		<link>https://patchmypc.com/blog/faster-win32-app-delivery-in-intune/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/faster-win32-app-delivery-in-intune/#respond</comments>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Sun, 27 Sep 2026 09:39:48 +0000</pubDate>
@@ -1982,8 +1969,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/blog/faster-win32-app-delivery-in-intune/">Faster Win32 App Delivery in Intune with Push Notifications</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/blog/faster-win32-app-delivery-in-intune/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/09/Faster-Win32App-Delivery-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/Faster-Win32App-Delivery-300x169.png" width="300" height="169" /></media:content>
@@ -1991,7 +1976,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		<item>
 		<title>Faster Required App Delivery After Autopilot</title>
 		<link>https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/#respond</comments>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Sat, 26 Sep 2026 13:47:41 +0000</pubDate>
@@ -2242,8 +2226,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/">Faster Required App Delivery After Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/07/Autopilot-Required-Apps-No-Longer-Need-to-Wait-60-Minutes-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/07/Autopilot-Required-Apps-No-Longer-Need-to-Wait-60-Minutes-300x169.png" width="300" height="169" /></media:content>
@@ -2251,7 +2233,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		<item>
 		<title>Patch My PC Publisher Preview Version 3.1.0.462 Released</title>
 		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/#respond</comments>
 		
 		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
 		<pubDate>Fri, 25 Sep 2026 20:05:07 +0000</pubDate>
@@ -2344,15 +2325,12 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/">Patch My PC Publisher Preview Version 3.1.0.462 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 			</item>
 		<item>
 		<title>Intune App Inventory From Four Hours to About Five Minutes</title>
 		<link>https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/#respond</comments>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Mon, 21 Sep 2026 15:18:51 +0000</pubDate>
@@ -2635,8 +2613,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/">Intune App Inventory From Four Hours to About Five Minutes</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/09/Intune-App-Inventory-5-minutes-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/Intune-App-Inventory-5-minutes-300x169.png" width="300" height="169" /></media:content>
@@ -2644,7 +2620,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		<item>
 		<title>Patch My PC Publisher Preview Version 3.1.0.286 Released</title>
 		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/#respond</comments>
 		
 		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
 		<pubDate>Wed, 16 Sep 2026 15:43:21 +0000</pubDate>
@@ -2807,8 +2782,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/">Patch My PC Publisher Preview Version 3.1.0.286 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 			</item>
