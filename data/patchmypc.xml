@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 05 Oct 2026 09:38:06 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 07 Oct 2026 12:29:43 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,601 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Inside Intune: Faster compliance updates for Windows devices</title>
+		<link>https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/?utm_term=rss</link>
+					<comments>https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/#respond</comments>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Wed, 07 Oct 2026 12:29:42 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=189500</guid>
+
+					<description><![CDATA[<p>Microsoft has introduced client-driven compliance evaluation for Windows devices. The idea is simple. Instead of waiting for the next scheduled check-in, the device notices a change and asks Intune to check again. So how does that work? The device has no new real-time compliance engine. A small part of the Intune Management Extension (IME) does ... <a href="https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/">Continue Reading  &#187;</a></p>
+<p>The post <a href="https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/">Inside Intune: Faster compliance updates for Windows devices</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Microsoft has introduced <strong><a href="https://learn.microsoft.com/en-us/intune/whats-new/">client-driven compliance evaluation for Windows devices</a></strong>. The idea is simple. Instead of waiting for the next scheduled check-in, the device notices a change and asks Intune to check again.</p>
+
+
+
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="212" src="https://patchmypc.com/app/uploads/2026/08/image-66-1024x212.png" alt="" class="wp-image-196482" srcset="https://patchmypc.com/app/uploads/2026/08/image-66-1024x212.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-66-300x62.png 300w, https://patchmypc.com/app/uploads/2026/08/image-66-764x158.png 764w, https://patchmypc.com/app/uploads/2026/08/image-66.png 1040w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">So how does that work? The device has no new real-time compliance engine. A small part of the Intune Management Extension (IME) does all of that work: the <strong>compliance monitor</strong>. It monitors a short list of Windows settings, remembers what it saw last time, and when something changes, it starts a normal check-in. Intune then does what it always does: it evaluates the compliance policy.</p>
+
+
+
+<p class="wp-block-paragraph">The nice part is that you can follow the whole thing on the device itself. The IME writes every step to its log files, and it keeps its settings and the last values it saw in the registry. In this blog, we walk through the flow in ten steps, using the log lines and registry keys you can check yourself.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>The short version:</strong> The device doesn&#8217;t decide whether it is compliant. It only decides <strong>when</strong> to ask for a check-in. Intune still does the evaluation. It notices changes in two ways: a <strong>timer</strong> (every 5 minutes by default) and <strong>event listeners</strong> for Windows Security Center, Defender, BitLocker, and a few registry values. Intune decides which compliance checks it monitors, and by default it asks for <strong>at most 2 check-ins per hour</strong>.  Fixing the compliance issue triggers a check-in, just like breaking something does.</td></tr></tbody></table></figure>
+
+
+
+<h2 id="h-why-the-device-needs-to-detect-the-compliance-state" class="wp-block-heading">Why the device needs to detect the Compliance State</h2>
+
+
+
+<p class="wp-block-paragraph">Most things in Intune start in the cloud. You change a policy, Intune sends a push, and the device checks in. Behind every push there is still a timer as a safety net, <strong><a href="https://patchmypc.com/blog/inside-intunes-new-sync-status-window/">like the 8-hour MDM schedule.</a></strong></p>
+
+
+
+<p class="wp-block-paragraph">Compliance doesn’t fit that model. When something changes on the device (Defender real-time protection is switched off, BitLocker is suspended, the firewall goes down), nothing can be pushed from the cloud. The cloud doesn’t know yet. Only the device knows.</p>
+
+
+
+<p class="wp-block-paragraph">Until the next scheduled check-in, Intune keeps showing the old compliance state, and Conditional Access keeps acting on it. It works the other way around too: a device that was fixed stays noncompliant until the schedule catches up. Client-driven compliance closes that gap by letting the device notice the change itself and ask for a check-in.</p>
+
+
+
+<h2 id="h-the-faster-compliance-updates-for-windows-devices-overview" class="wp-block-heading">The Faster compliance updates for Windows devices Overview</h2>
+
+
+
+<p class="wp-block-paragraph">This is the whole feature on one page. Intune sends the settings, the IME on the device notices, reads, compares, and decides, and the result is a normal check-in back to Intune. The numbers are the ten steps this blog walks through.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="545" src="https://patchmypc.com/app/uploads/2026/08/image-65-1024x545.png" alt="Figure 1 · Client-driven compliance: what lives in the cloud, what runs inside the IME, and how a change becomes a check-in." class="wp-image-196481" srcset="https://patchmypc.com/app/uploads/2026/08/image-65-1024x545.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-65-300x160.png 300w, https://patchmypc.com/app/uploads/2026/08/image-65-766x408.png 766w, https://patchmypc.com/app/uploads/2026/08/image-65-1536x818.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-65-2048x1090.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h2 id="h-what-you-will-see-in-the-compliance-monitor-log" class="wp-block-heading">What you will see in the Compliance Monitor log</h2>
+
+
+
+<p class="wp-block-paragraph">The compliance monitor writes to the IME log files in C:\ProgramData\Microsoft\IntuneManagementExtension\Logs. Every part of it uses its own prefix, so it is easy to follow:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Log prefix</strong></td><td><strong>What it does</strong></td></tr></thead><tbody><tr><td>[ComplianceMonitor]</td><td>Starts the monitor, runs the timer and reads its settings</td></tr><tr><td>[EventSourceListener] / [EventSource]</td><td>Starts and stops the event listeners and reports Event Log events</td></tr><tr><td>[ComplianceEventListener]</td><td>Reports Security Center and registry changes</td></tr><tr><td>[ComplianceEventProcessor]</td><td>Handles a batch of events and checks if something really changed</td></tr><tr><td>[ComplianceSettingHelper]</td><td>Reads the current value of a setting</td></tr><tr><td>[DciHelper]</td><td>The check-in gate: decides if the device asks for a check-in</td></tr><tr><td>[ComplianceMonitorStore]</td><td>Saves settings and counters in the registry</td></tr></tbody></table></figure>
+
+
+
+<h2 id="h-the-real-time-faster-compliance-flow-in-ten-steps" class="wp-block-heading">The Real-time Faster Compliance flow in ten steps</h2>
+
+
+
+<p class="wp-block-paragraph">Steps 1 to 3 happen when the monitor starts. Steps 4 to 10 repeat every time the timer runs or an event comes in. The numbers match the badges in the diagrams.</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>The device must qualify.</strong> Windows 10 1703 or later, enrolled in Intune, Defender as the active antivirus.</li>
+
+
+
+<li><strong>Intune sends the rules.</strong> One JSON value in the registry decides what is watched and how often.</li>
+
+
+
+<li><strong>The monitor starts.</strong> It starts a timer and, where available, the event listeners.</li>
+
+
+
+<li><strong>Something changes.</strong> An event comes in, or the timer runs.</li>
+
+
+
+<li><strong>Read the real value.</strong> The monitor reads the current value from Windows.</li>
+
+
+
+<li><strong>Compare with the last value.</strong> A different value is a change, in either direction.</li>
+
+
+
+<li><strong>The gate decides.</strong> Already handled, observe-only, hourly limit reached, or go.</li>
+
+
+
+<li><strong>The device asks for a check-in.</strong> A normal MDM session with one extra alert.</li>
+
+
+
+<li><strong>Intune evaluates.</strong> Intune checks what the device reports and updates the state.</li>
+
+
+
+<li><strong>Save and count.</strong> The new value is saved and the check-in is counted, only after success.</li>
+</ol>
+
+
+
+<h3 id="h-steps-1-3-getting-the-monitor-running" class="wp-block-heading">Steps 1–3: Getting the monitor running</h3>
+
+
+
+<p class="wp-block-paragraph">Before reading a single value, three things must be in place: a qualifying device, the settings from Intune, and a running monitor.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="506" src="https://patchmypc.com/app/uploads/2026/08/image-67-1024x506.png" alt="" class="wp-image-196483" srcset="https://patchmypc.com/app/uploads/2026/08/image-67-1024x506.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-67-300x148.png 300w, https://patchmypc.com/app/uploads/2026/08/image-67-767x379.png 767w, https://patchmypc.com/app/uploads/2026/08/image-67-1536x759.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-67-2048x1012.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h3 id="h-step-1-the-device-must-qualify" class="wp-block-heading">Step 1: The device must qualify</h3>
+
+
+
+<p class="wp-block-paragraph">Before the monitor does anything, it checks if this device is a candidate. Three things must be true. If one of them isn’t, the log tells you which one:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Check</strong></td><td><strong>What it means</strong></td><td><strong>Log line when it fails</strong></td></tr></thead><tbody><tr><td>Windows version</td><td>Windows 10 1703 (build 15063) or later</td><td>not applicable: OS build below Win10 1703.</td></tr><tr><td>MDM enrolled</td><td>The device is enrolled in Intune MDM</td><td>not applicable: device is not MDM-enrolled.</td></tr><tr><td>Defender active</td><td>Microsoft Defender is the active antivirus</td><td>not applicable: Microsoft Defender is not the active AV.</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">That last one is worth knowing. If you use another antivirus and Defender runs in passive mode, the monitor doesn’t start at all.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft is also rolling the feature out in phases, so on some tenants the monitor simply doesn’t start yet. The IME tries again every hour. When the feature is turned on for you, the device picks it up without a restart:</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="633" height="29" src="https://patchmypc.com/app/uploads/2026/08/image-53.jpg" alt="" class="wp-image-196464" style="aspect-ratio:21.82758620689655;width:633px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-53.jpg 633w, https://patchmypc.com/app/uploads/2026/08/image-53-300x14.png 300w" sizes="(max-width: 633px) 100vw, 633px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Every hour the IME tries again to start the monitor (no-op when it is already running).</em></p>
+
+
+
+<h3 id="h-step-2-intune-sends-the-compliance-rules" class="wp-block-heading">Step 2: Intune sends the Compliance rules</h3>
+
+
+
+<p class="wp-block-paragraph">The monitor doesn’t decide what to watch. Intune does. The settings come along with the normal IME check-in and end up in the registry as one JSON value:</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="239" src="https://patchmypc.com/app/uploads/2026/08/image-54-1024x239.png" alt="The monitor settings from Intune: ComplianceMonitorConfigJson under SessionSettings." class="wp-image-196465" style="aspect-ratio:4.279255319148936;width:1609px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-54-1024x239.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-54-300x70.png 300w, https://patchmypc.com/app/uploads/2026/08/image-54-766x179.png 766w, https://patchmypc.com/app/uploads/2026/08/image-54-1536x359.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-54.jpg 1609w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The monitor reads this value when it starts and again every round, so a change from Intune applies without a restart. It also keeps a copy under &#8230;\IntuneManagementExtension\ComplianceMonitor\Config. When the settings come in, you will see:</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="574" height="25" src="https://patchmypc.com/app/uploads/2026/08/image-52.jpg" alt="" class="wp-image-196463" style="aspect-ratio:22.96;width:574px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-52.jpg 574w, https://patchmypc.com/app/uploads/2026/08/image-52-300x13.png 300w" sizes="(max-width: 574px) 100vw, 574px" /></figure>
+
+
+
+<p class="wp-block-paragraph"><em><strong>The settings from Intune came in. Here, all 14 settings are turned on.</strong></em></p>
+
+
+
+<p class="wp-block-paragraph">The monitor’s own copy lives under &#8230;\ComplianceMonitor\Config, with the timer interval, the hourly limit, and one PerSetting key for every setting it watches:</p>
+
+
+
+<p class="wp-block-paragraph"><em><strong>The monitor’s own copy of its settings under ComplianceMonitor\Config</strong>.</em></p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="182" src="https://patchmypc.com/app/uploads/2026/08/image-55-1024x182.png" alt="" class="wp-image-196468" style="aspect-ratio:5.623853211009174;width:1226px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-55-1024x182.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-55-300x53.png 300w, https://patchmypc.com/app/uploads/2026/08/image-55-765x136.png 765w, https://patchmypc.com/app/uploads/2026/08/image-55.jpg 1226w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="394" src="https://patchmypc.com/app/uploads/2026/08/image-68-1024x394.png" alt="" class="wp-image-196486" srcset="https://patchmypc.com/app/uploads/2026/08/image-68-1024x394.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-68-300x115.png 300w, https://patchmypc.com/app/uploads/2026/08/image-68-767x295.png 767w, https://patchmypc.com/app/uploads/2026/08/image-68.png 1511w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">This is what the JSON looks like, with the knobs Intune can turn:</p>
+
+
+
+<pre class="wp-block-code"><code>{
+&nbsp; "Enabled": true,
+&nbsp; "PollIntervalSeconds": 300,
+&nbsp; "DciMaxCheckInsPerHourPerDevice": 2,
+&nbsp; "ComplianceEventProcessorBatchTimeSeconds": 10,
+&nbsp; "ComplianceEventProcessorDelayTimeSeconds": 300,
+&nbsp; "Settings": &#91; "ActiveFirewallRequired", "RtpEnabled", "OsBuildVersion" ],
+&nbsp; "PerSetting": { "ActiveFirewallRequired": { "Enabled": true }, ... },
+&nbsp; "EventPerSetting": { "RtpEnabled": { "Enabled": true }, ... }
+}</code></pre>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Setting</strong></td><td><strong>What it does</strong></td><td><strong>Range</strong></td><td><strong>Default</strong></td></tr></thead><tbody><tr><td>PollIntervalSeconds</td><td>How often the timer checks</td><td>1 min – 1 h</td><td>5 min</td></tr><tr><td>DciMaxCheckInsPerHourPerDevice</td><td>How many check-ins the device may ask for per hour</td><td>0 – 10</td><td>2</td></tr><tr><td>ComplianceEventProcessorBatchTimeSeconds</td><td>How long events are collected before they are handled</td><td>1 – 60 s</td><td>10 s</td></tr><tr><td>ComplianceEventProcessorDelayTimeSeconds</td><td>How long to wait between two event batches</td><td>1 s – 1 h</td><td>5 min</td></tr><tr><td>Settings + PerSetting</td><td>Which settings the timer checks</td><td>–</td><td>–</td></tr><tr><td>EventPerSetting</td><td>Which settings may be handled through events</td><td>–</td><td>–</td></tr><tr><td>Enabled</td><td>false turns the monitor off</td><td>–</td><td>–</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">If a value is outside its range, the monitor corrects it and logs it, for example:</p>
+
+
+
+<p class="wp-block-paragraph">[ComplianceMonitor] PollIntervalSeconds 10 clamped to 60 on read — possible registry tamper or stale write.</p>
+
+
+
+<h3 id="h-step-3-the-monitor-starts" class="wp-block-heading">Step 3: The monitor starts</h3>
+
+
+
+<p class="wp-block-paragraph">With a device that qualifies and its settings in place, the monitor starts. It starts a timer with a random first tick, so not every device checks at the same second. It also starts the event listeners:</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="437" height="35" src="https://patchmypc.com/app/uploads/2026/08/image-56.jpg" alt="The monitor starts." class="wp-image-196470" style="aspect-ratio:12.485714285714286;width:437px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-56.jpg 437w, https://patchmypc.com/app/uploads/2026/08/image-56-300x24.png 300w" sizes="(max-width: 437px) 100vw, 437px" /></figure>
+
+
+
+<p class="wp-block-paragraph">[EventSourceListener] Starting listener: sourceCount=7.</p>
+
+
+
+<p class="wp-block-paragraph">The event listeners are newer than the timer and are rolled out separately. If you don’t see the listener line, the device only uses the timer for now. That still works; it just reacts a bit slower.</p>
+
+
+
+<h3 id="h-steps-4-6-noticing-a-change" class="wp-block-heading">Steps 4–6: Noticing a change</h3>
+
+
+
+<p class="wp-block-paragraph">Two ways to notice, one way to confirm. The event listeners are the fast lane, the timer is the safety net, and both end with the same read and the same comparison.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="545" src="https://patchmypc.com/app/uploads/2026/08/image-69-1024x545.png" alt="Figure 3 · Steps 4–6: where the signals come from, how the monitor notices them, and how a change is confirmed." class="wp-image-196487" srcset="https://patchmypc.com/app/uploads/2026/08/image-69-1024x545.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-69-300x160.png 300w, https://patchmypc.com/app/uploads/2026/08/image-69-767x408.png 767w, https://patchmypc.com/app/uploads/2026/08/image-69-1536x818.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-69-2048x1090.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h3 id="h-step-4-something-changes" class="wp-block-heading">Step 4: Something changes</h3>
+
+
+
+<h4 id="h-the-timer" class="wp-block-heading">The timer</h4>
+
+
+
+<p class="wp-block-paragraph">Every 5 minutes (or whatever Intune set), the monitor runs one round. It reads its settings again and then reads every setting Intune turned on, up to 14. Only one round runs at a time. If a round is still busy when the next one is due, the new one is skipped:</p>
+
+
+
+<p class="wp-block-paragraph">[ComplianceMonitor] Cycle skipped — previous cycle still running.</p>
+
+
+
+<h4 id="h-the-event-listeners" class="wp-block-heading">The event listeners</h4>
+
+
+
+<p class="wp-block-paragraph">The timer is the safety net. The event listeners are the fast lane. They listen to seven sources, and each one shows up in the log with its own name when it starts:</p>
+
+
+
+<p class="wp-block-paragraph">[ComplianceEventListener] Windows Security Center listener started: source=wsc.general-change.</p>
+
+
+
+<p class="wp-block-paragraph">[EventSource] Event Log listener started: source=DefenderOperationalRtp,</p>
+
+
+
+<p class="wp-block-paragraph">&nbsp;&nbsp;&nbsp; channel=Microsoft-Windows-Windows Defender/Operational.</p>
+
+
+
+<p class="wp-block-paragraph">[ComplianceEventListener] Registry listener started: source=registry.os-version-change, &#8230;</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Source name in the log</strong></td><td><strong>What it listens to</strong></td><td><strong>Setting</strong></td></tr></thead><tbody><tr><td>wsc.general-change</td><td>Windows Security Center changes</td><td>ActiveFirewallRequired, AntivirusRequired</td></tr><tr><td>DefenderOperationalRtp</td><td>Defender Operational log, events 5000 and 5001 (real-time protection on/off)</td><td>RtpEnabled</td></tr><tr><td>BitLockerManagementEncryption</td><td>BitLocker Management log, events 768 and 770</td><td>BitLockerEnabled</td></tr><tr><td>SecurityCenterDefenderService</td><td>Application log, SecurityCenter events 15 and 16 for Windows Defender</td><td>DefenderEnabled</td></tr><tr><td>registry.defender-version-change</td><td>HKLM\SOFTWARE\Microsoft\Windows Defender · InstallLocation</td><td>DefenderVersion</td></tr><tr><td>registry.os-version-change</td><td>HKLM\&#8230;\Windows NT\CurrentVersion · CurrentBuild, UBR</td><td>OsBuildVersion</td></tr><tr><td>registry.secure-boot-change</td><td>HKLM\SYSTEM\&#8230;\SecureBoot\State · UEFISecureBootEnabled</td><td>SecureBootEnabled</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The other settings (TPM, code integrity, signatures and anti-spyware) don’t have an event. The timer picks those up.</p>
+
+
+
+<p class="wp-block-paragraph">Want to see it yourself? On a test device, change the UBR value under HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion. That is exactly the value the OsBuildVersion registry listener watches, so the monitor picks up the change right away.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="559" height="236" src="https://patchmypc.com/app/uploads/2026/08/image-58.jpg" alt="Changing UBR on a test device: an easy way to trigger an OsBuildVersion change." class="wp-image-196472" style="aspect-ratio:2.3686440677966103;width:559px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-58.jpg 559w, https://patchmypc.com/app/uploads/2026/08/image-58-300x127.png 300w" sizes="(max-width: 559px) 100vw, 559px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Events are not handled one by one. The monitor collects them for 10 seconds, handles them together, and then waits 5 minutes before it handles the next batch. Events that come in while it waits are kept for the next batch. That way, a burst of Defender events doesn’t turn into a burst of check-ins.</p>
+
+
+
+<p class="wp-block-paragraph">The most important thing to understand: <strong>an event is only a hint.</strong> It tells the monitor which settings to look at now. The monitor still reads the real value and compares it, just like the timer does. A Defender event that doesn’t really change anything ends like this:</p>
+
+
+
+<p class="wp-block-paragraph">[ComplianceEventProcessor] Event batch processed without drift: settings=RtpEnabled.</p>
+
+
+
+<h3 id="h-step-5-read-the-real-value" class="wp-block-heading">Step 5: Read the real value</h3>
+
+
+
+<p class="wp-block-paragraph">Whether it was the timer or an event, the monitor now reads the current value of each setting. Most values come from the MDM Bridge WMI provider, which is the same device status information Intune works with. So the monitor looks at roughly what Intune will look at.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Setting</strong></td><td><strong>Where the value comes from</strong></td></tr></thead><tbody><tr><td>ActiveFirewallRequired</td><td>Firewall status (MDM Bridge)</td></tr><tr><td>AntivirusRequired · AntivirusRequireCurrentSignature</td><td>Antivirus status and signature status (MDM Bridge)</td></tr><tr><td>AntiSpywareRequired · AntiSpywareRequireCurrentSignature</td><td>Anti-spyware status and signature status (MDM Bridge)</td></tr><tr><td>BitLockerEnabled</td><td>Encryption status (MDM Bridge)</td></tr><tr><td>SecureBootEnabled</td><td>Secure Boot state (MDM Bridge)</td></tr><tr><td>DefenderEnabled · DefenderVersion · SignatureOutOfDate</td><td>Defender status: service, product version and signature age</td></tr><tr><td>RtpEnabled</td><td>Defender real-time protection setting</td></tr><tr><td>CodeIntegrityEnabled</td><td>Device Guard code integrity status</td></tr><tr><td>TpmRequired</td><td>TPM enabled and activated</td></tr><tr><td>OsBuildVersion</td><td>CurrentBuild and UBR from the registry, for example 26100.4652</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">These are the same fourteen names you will find as keys under &#8230;\ComplianceMonitor\Config\PerSetting:</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="290" height="286" src="https://patchmypc.com/app/uploads/2026/08/image-60.jpg" alt="The fourteen settings the monitor can watch." class="wp-image-196474" style="aspect-ratio:1.013986013986014;width:290px;height:auto"/></figure>
+
+
+
+<p class="wp-block-paragraph">If one reading fails, that is logged for that setting, and the other settings carry on.</p>
+
+
+
+<h3 id="h-step-6-compare-with-the-last-value" class="wp-block-heading">Step 6: Compare with the last value</h3>
+
+
+
+<p class="wp-block-paragraph">For every setting, the monitor remembers the last value it accepted. You can find it in the registry:</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="285" src="https://patchmypc.com/app/uploads/2026/08/image-59-1024x285.png" alt="The last value the monitor accepted, per setting. Here: the Defender version." class="wp-image-196473" style="aspect-ratio:3.5948275862068964;width:1251px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-59-1024x285.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-59-300x84.png 300w, https://patchmypc.com/app/uploads/2026/08/image-59-766x213.png 766w, https://patchmypc.com/app/uploads/2026/08/image-59.jpg 1251w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Same value? Nothing happened. Different value? That is a change, which the log calls a <strong>drift</strong>, with the old and the new value. The direction doesn’t matter. Firewall off is a change. Firewall back on is a change too. That is what lets a device get back to compliant quickly, and not only fall out of it.</p>
+
+
+
+<p class="wp-block-paragraph">[ComplianceEventProcessor] Event batch confirmed drift: settings=RtpEnabled.</p>
+
+
+
+<h3 id="h-steps-7-10-from-change-to-compliance-state" class="wp-block-heading">Steps 7–10: From change to compliance state</h3>
+
+
+
+<p class="wp-block-paragraph">A change doesn’t go straight to Intune. It passes the check-in gate first. Only then does the device check in and save the new value.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="523" src="https://patchmypc.com/app/uploads/2026/08/image-70-1024x523.png" alt="Figure 4 · Steps 7–10: the gate, the check-in, the evaluation in Intune and the save on the device." class="wp-image-196488" srcset="https://patchmypc.com/app/uploads/2026/08/image-70-1024x523.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-70-300x153.png 300w, https://patchmypc.com/app/uploads/2026/08/image-70-767x392.png 767w, https://patchmypc.com/app/uploads/2026/08/image-70-1536x785.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-70-2048x1046.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h3 id="h-step-7-the-gate-decides" class="wp-block-heading">Step 7: The gate decides</h3>
+
+
+
+<p class="wp-block-paragraph">The check-in gate logs as [DciHelper]. Before it lets a change through, it asks four questions:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Already handled?</strong> The timer and an event can spot the same change. If the other one was faster, the change is simply ignored: “Ignoring stale drift snapshot because its baseline was already updated.”</li>
+
+
+
+<li><strong>Observe only?</strong> In the first phase of the rollout, the gate only logs the change and saves the new value, but doesn’t ask for a check-in. You will see decision=Simulated.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="572" height="36" src="https://patchmypc.com/app/uploads/2026/08/image-61.jpg" alt="Observe-only: the OsBuildVersion change is logged, but there is no check-in." class="wp-image-196475" style="aspect-ratio:15.88888888888889;width:572px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-61.jpg 572w, https://patchmypc.com/app/uploads/2026/08/image-61-300x19.png 300w" sizes="(max-width: 572px) 100vw, 572px" /></figure>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Hourly limit reached?</strong> By default, the device may ask for 2 check-ins per hour. When the limit is reached, the gate waits and doesn’t save the new value yet. The next round finds the same change again and tries again once the hour is over. You will see decision=DeviceCapReachedDeferred.</li>
+</ul>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="633" height="32" src="https://patchmypc.com/app/uploads/2026/08/image-62.jpg" alt="Hourly limit reached: the firewall change has to wait." class="wp-image-196477" style="aspect-ratio:19.78125;width:633px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-62.jpg 633w, https://patchmypc.com/app/uploads/2026/08/image-62-300x15.png 300w" sizes="(max-width: 633px) 100vw, 633px" /></figure>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Go.</strong> The device asks for a check-in (step 8).</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">One thing to keep in mind. The hourly counter is saved in the registry (&#8230;\ComplianceMonitor\Config\RateWindow), so it survives a restart. But when the IME starts and there is no recent counter, the gate plays it safe and starts the hour as if the limit was already reached. So right after an IME (re)start, the first hour can only wait:</p>
+
+
+
+<p class="wp-block-paragraph"><strong>[DciHelper] No persisted rate window found (first boot or registry missing); failing closed with cap=2</strong></p>
+
+
+
+<h3 id="h-step-8-the-device-asks-for-a-check-in" class="wp-block-heading">Step 8: The device asks for a check-in</h3>
+
+
+
+<p class="wp-block-paragraph">When the gate says go, the IME asks Windows to start a new MDM session, with one extra alert added to it:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Alert property</strong></td><td><strong>Value</strong></td></tr></thead><tbody><tr><td>Source</td><td>IntuneRealTimeCompliance</td></tr><tr><td>Type</td><td>DriftRetry</td></tr><tr><td>Target</td><td>LocalDevice</td></tr><tr><td>Data</td><td>RealTimeCompliance drift retry</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">From here, it is a normal check-in, with the same enrollment and the same kind of MDM session you get when you press Sync. If Windows doesn’t start the session within 30 seconds, the attempt counts as failed. Both outcomes are in the log:</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="633" height="26" src="https://patchmypc.com/app/uploads/2026/08/image-63.jpg" alt="The firewall change got through: the device asked for a check-in." class="wp-image-196478" style="aspect-ratio:24.346153846153847;width:633px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-63.jpg 633w, https://patchmypc.com/app/uploads/2026/08/image-63-300x12.png 300w" sizes="(max-width: 633px) 100vw, 633px" /></figure>
+
+
+
+<p class="wp-block-paragraph">When Windows doesn’t start the session, you will see decision=TriggerFailed with an error code instead.</p>
+
+
+
+<h3 id="h-step-9-intune-evaluates" class="wp-block-heading">Step 9: Intune evaluates</h3>
+
+
+
+<p class="wp-block-paragraph">This is why the monitor can stay so simple. It never tells Intune “compliant” or “not compliant”. It only makes sure the check-in happens now instead of later. During that check-in, the device reports its state, Intune checks it against the assigned compliance policies, and the admin center shows the result. Conditional Access follows from there.</p>
+
+
+
+<p class="wp-block-paragraph">When the setting changes back, the same thing happens the other way around.</p>
+
+
+
+<h3 id="h-step-10-save-and-count" class="wp-block-heading">Step 10: Save and count</h3>
+
+
+
+<p class="wp-block-paragraph">Only when the check-in started successfully does the gate save the new value as LastValue and count the check-in in the hourly counter. If the check-in failed or was held back, nothing is saved. The next round sees the same change again and tries again.</p>
+
+
+
+<p class="wp-block-paragraph">The hourly counter lives next to the settings. Count is the number of check-ins in the current hour, and WindowStartTicks is when that hour started, in UTC ticks. The PowerShell snippet at the end of this blog turns it into a readable time.</p>
+
+
+
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="159" src="https://patchmypc.com/app/uploads/2026/08/image-64-1024x159.png" alt="The hourly counter: one check-in so far in this hour." class="wp-image-196479" style="aspect-ratio:6.435555555555555;width:1448px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/08/image-64-1024x159.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-64-300x46.png 300w, https://patchmypc.com/app/uploads/2026/08/image-64-766x119.png 766w, https://patchmypc.com/app/uploads/2026/08/image-64.jpg 1448w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h2 id="h-what-faster-compliance-client-driven-does-not-do" class="wp-block-heading">What Faster Compliance (Client-Driven) does not do</h2>
+
+
+
+<ul class="wp-block-list">
+<li>It doesn’t decide compliance on the device or send a verdict. Intune still evaluates.</li>
+
+
+
+<li>It doesn’t watch every compliance setting. There are 14 settings, and 8 of them have an event.</li>
+
+
+
+<li>It doesn’t ignore the hourly limit. A setting that keeps flipping can’t cause endless check-ins.</li>
+
+
+
+<li>It doesn’t run when Defender isn’t the active antivirus, or when the device isn’t enrolled in Intune MDM.</li>
+
+
+
+<li>It doesn’t promise real time. The observe-only phase, the hourly limit, the first hour after an IME start, the timer interval and the event batch can all hold a check-in back.</li>
+</ul>
+
+
+
+<h2 id="h-before-and-after" class="wp-block-heading">Before and after</h2>
+
+
+
+<p class="wp-block-paragraph">Side by side, the difference is the gap between “the device changed” and “Intune knows”. Without client-driven compliance, that gap is the time until the next scheduled check-in. With it, the gap is the time to notice, a short batch and one check-in.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="212" src="https://patchmypc.com/app/uploads/2026/08/image-71-1024x212.png" alt="Figure 5 · How long Intune shows the old state, with and without client-driven compliance (not to scale)." class="wp-image-196489" srcset="https://patchmypc.com/app/uploads/2026/08/image-71-1024x212.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-71-300x62.png 300w, https://patchmypc.com/app/uploads/2026/08/image-71-765x158.png 765w, https://patchmypc.com/app/uploads/2026/08/image-71-1536x317.png 1536w, https://patchmypc.com/app/uploads/2026/08/image-71-2048x423-1.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h2 id="h-how-to-check-it-on-your-own-device" class="wp-block-heading">How to check it on your own device</h2>
+
+
+
+<p class="wp-block-paragraph">Run these from an elevated PowerShell session. If a read is denied, run it as SYSTEM.</p>
+
+
+
+<h3 id="h-the-settings-intune-sent" class="wp-block-heading">The settings Intune sent</h3>
+
+
+
+<pre class="wp-block-code"><code>Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\ComplianceMonitor\Config' |
+Select-Object Enabled, PollIntervalSeconds, DciMaxCheckInsPerHourPerDevice, ComplianceEventProcessorBatchTimeSeconds, ComplianceEventProcessorDelayTimeSeconds, Settings, EventSettings</code></pre>
+
+
+
+<h3 id="h-the-last-values-it-saw" class="wp-block-heading">The last values it saw</h3>
+
+
+
+<pre class="wp-block-code"><code>Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\ComplianceMonitor\Settings' |
+ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName LastValue = (Get-ItemProperty $_.PSPath).LastValue } }</code></pre>
+
+
+
+<h3 id="h-the-hourly-counter" class="wp-block-heading">The hourly counter</h3>
+
+
+
+<pre class="wp-block-code"><code>$rw = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\ComplianceMonitor\Config\RateWindow'
+&#91;pscustomobject]@{HourStartedUtc = &#91;datetime]::new(&#91;long]$rw.WindowStartTicks, 'Utc') CheckIns = $rw.Count }</code></pre>
+
+
+
+<h3 id="h-the-log-lines" class="wp-block-heading">The log lines</h3>
+
+
+
+<pre class="wp-block-code"><code>Select-String -Path "C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\*.log" `
+-Pattern '\&#91;(ComplianceMonitor|DciHelper|ComplianceEventProcessor|ComplianceEventListener|EventSourceListener)\]'</code></pre>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Log line contains</strong></td><td><strong>What it tells you</strong></td></tr></thead><tbody><tr><td>not applicable: &#8230;</td><td>Step 1: the device doesn’t qualify (Windows version, enrollment or Defender)</td></tr><tr><td>launcher armed (interval 60 min)</td><td>Step 1: the IME will try to start the monitor every hour</td></tr><tr><td>ingested server config; settings=N</td><td>Step 2: the settings from Intune came in</td></tr><tr><td>Poll interval changed Xs -&gt; Ys</td><td>Step 2: Intune changed the timer interval</td></tr><tr><td>Start entered.</td><td>Step 3: the monitor started</td></tr><tr><td>Starting listener: sourceCount=7</td><td>Step 3: the event listeners started</td></tr><tr><td>Cycle skipped — previous cycle still running</td><td>Step 4: the previous round was still busy</td></tr><tr><td>Event batch confirmed drift: settings=&#8230;</td><td>Step 6: an event led to a real change</td></tr><tr><td>Event batch processed without drift</td><td>Step 6: an event, but nothing really changed</td></tr><tr><td>Ignoring stale drift snapshot</td><td>Step 7: the change was already handled</td></tr><tr><td>decision=Simulated</td><td>Step 7: observe-only, no check-in</td></tr><tr><td>decision=DeviceCapReachedDeferred</td><td>Step 7: hourly limit reached, tried again later</td></tr><tr><td>decision=Invoked &#8230; corrId=&#8230;</td><td>Steps 8–10: check-in started, value saved</td></tr><tr><td>decision=TriggerFailed &#8230; errorCode=&#8230;</td><td>Step 8: check-in failed, tried again next round</td></tr></tbody></table></figure>
+
+
+
+<h2 id="h-wrapping-up" class="wp-block-heading">Wrapping up</h2>
+
+
+
+<p class="wp-block-paragraph">Faster compliance (Client-Driven) closes the gap where only the device knows that something changed. It does that without moving the compliance decision to the device. The IME watches a short list of settings, compares them with what it saw last time, and when something really changed, it asks for a normal check-in so Intune can do what it already does.</p>
+
+
+
+<p class="wp-block-paragraph">The event listeners make it fast: Security Center, Defender, BitLocker, and the registry. But an event is still only a hint. The value is always read again, always compared with the last value, and always passes the same gate with its hourly limit. Fast where it can be, careful where it has to be.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/">Inside Intune: Faster compliance updates for Windows devices</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		<media:content url="https://patchmypc.com/app/uploads/2026/07/65855d2f-a0b5-4a72-a741-c7b2b5e06a15-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/07/65855d2f-a0b5-4a72-a741-c7b2b5e06a15-300x169.png" width="300" height="169" /></media:content>
+	</item>
+		<item>
 		<title>Manage system settings with Endpoint Privilege Management</title>
 		<link>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/?utm_term=rss</link>
 					<comments>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/#respond</comments>
@@ -50,7 +645,7 @@
 
 
 
-<figure class="wp-block-image size-full"><a href="https://learn.microsoft.com/en-us/intune/epm/manage-system-settings"><img fetchpriority="high" decoding="async" width="785" height="138" src="https://patchmypc.com/app/uploads/2026/10/image-15.png" alt="" class="wp-image-196235" srcset="https://patchmypc.com/app/uploads/2026/10/image-15.png 785w, https://patchmypc.com/app/uploads/2026/10/image-15-300x53.png 300w, https://patchmypc.com/app/uploads/2026/10/image-15-768x135.png 768w" sizes="(max-width: 785px) 100vw, 785px" /></a></figure>
+<figure class="wp-block-image size-full"><a href="https://learn.microsoft.com/en-us/intune/epm/manage-system-settings"><img decoding="async" width="785" height="138" src="https://patchmypc.com/app/uploads/2026/10/image-15.png" alt="" class="wp-image-196235" srcset="https://patchmypc.com/app/uploads/2026/10/image-15.png 785w, https://patchmypc.com/app/uploads/2026/10/image-15-300x53.png 300w, https://patchmypc.com/app/uploads/2026/10/image-15-768x135.png 768w" sizes="(max-width: 785px) 100vw, 785px" /></a></figure>
 
 
 
@@ -2213,505 +2808,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>Using Patch My PC Win32 Apps with Autopilot</title>
-		<link>https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/?utm_term=rss</link>
-					<comments>https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/#respond</comments>
-		
-		<dc:creator><![CDATA[Ben Whitmore]]></dc:creator>
-		<pubDate>Sat, 12 Sep 2026 16:39:09 +0000</pubDate>
-				<category><![CDATA[Knowledge Base]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=194383</guid>
-
-					<description><![CDATA[<p>Windows Autopilot provisions Windows devices and prepares them for a user with minimal hands-on IT effort. For many organizations, that includes installing required applications during provisioning, before first sign-in, or shortly after the user reaches the desktop. Patch My PC creates Intune Win32 apps that can fit into these Autopilot scenarios. Some apps are part ... <a href="https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/">Continue Reading  &#187;</a></p>
-<p>The post <a href="https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/">Using Patch My PC Win32 Apps with Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Windows Autopilot provisions Windows devices and prepares them for a user with minimal hands-on IT effort. For many organizations, that includes installing required applications during provisioning, before first sign-in, or shortly after the user reaches the desktop.</p>
-
-
-
-<p class="wp-block-paragraph">Patch My PC creates Intune Win32 apps that can fit into these Autopilot scenarios. Some apps are part of the device baseline and should be installed during provisioning. Some are required before the user can start work. Others are better handled after provisioning, depending on how broadly they are assigned and whether they are likely to apply to a new device at all.</p>
-
-
-
-<p class="wp-block-paragraph">This article explains how to use apps created by Patch My PC with common Autopilot scenarios, how Enrollment Status Page (ESP) and pre-provisioning settings affect required apps, why the number of required Win32 apps assigned to a device matters, and what you can and cannot do about it in Intune.</p>
-
-
-
-<h2 id="h-key-points" class="wp-block-heading">Key Points</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Put only the apps a user needs before they can start work in the ESP blocking app list or the device preparation selected apps list, and keep that list small.</li>
-
-
-
-<li>Use Patch My PC base install apps for those, not update apps.</li>
-
-
-
-<li>Selecting an app in ESP or device preparation does not assign it. The app still needs a Required assignment to the devices or users being provisioned.</li>
-
-
-
-<li>Every required Win32 app assigned to a device is evaluated by IME during provisioning and first sign-in, even when it does not apply.</li>
-
-
-
-<li>For pre-provisioning, set Only fail selected blocking apps in technician phase to No.</li>
-
-
-
-<li>Intune has no setting that defers a required app until after Autopilot.</li>
-</ul>
-
-
-
-<h2 id="h-which-apps-belong-in-the-blocking-list" class="wp-block-heading">Which apps belong in the blocking list</h2>
-
-
-
-<p class="wp-block-paragraph">Start by deciding what the device must have at each stage of Autopilot.</p>
-
-
-
-<p class="wp-block-paragraph">Use ESP blocking apps (or the device preparation selected apps list) for software that must be present before the user can start work. Use targeting, filters, or device categories when an app only applies to a specific device type or population.</p>
-
-
-
-<p class="wp-block-paragraph">Everything else assigned as required still arrives, just later. Non-blocking required apps are processed after the user reaches the desktop. For most apps that is fine. A user does not need every application installed before they can sign in and read their email, and pushing more apps into the blocking list only makes provisioning longer without making the device more useful.</p>
-
-
-
-<p class="wp-block-paragraph">Also question whether an app needs to be required at all. Many apps that only some users need are better published as Available in the Company Portal, with the onboarding guidance telling users to install what they need from there. That takes the app out of the Autopilot flow completely, avoids the evaluation cost on devices that never wanted it, and lets the user pull it down when they are ready.</p>
-
-
-
-<p class="wp-block-paragraph">Common examples of apps that are often configured as blocking apps include:</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><th>App type</th><th>Autopilot guidance</th></tr><tr><td>Security tooling</td><td>Usually include if required before user access</td></tr><tr><td>VPN or network access</td><td>Include if needed for sign-in, access, or management</td></tr><tr><td>Identity or management agents</td><td>Include if required for baseline management</td></tr><tr><td>Core productivity apps</td><td>Include only if the user needs them before starting work</td></tr><tr><td>Large optional apps</td><td>Avoid blocking Autopilot unless required immediately</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">The goal is to use Patch My PC apps where they make sense in the Autopilot flow.</p>
-
-
-
-<h3 id="h-base-installs-and-updates-are-different" class="wp-block-heading">Base installs and updates are different </h3>
-
-
-
-<p class="wp-block-paragraph">Patch My PC can create two kinds of Win32 app for the same product:</p>
-
-
-
-<ul class="wp-block-list">
-<li>A <strong>base install</strong> app installs the product. It has a detection rule and no version-based requirement rule, so it installs wherever it is assigned.</li>
-
-
-
-<li>An <strong>update</strong> app updates the product if an older version is already present. It has a requirement rule that checks for an eligible older version, and a detection rule that checks for the target version. It will not install the product on a device where the product is missing.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">For Autopilot this distinction matters. If Chrome must be on the device before the user signs in, the blocking app should be the Chrome <strong>base install</strong>, not the Chrome update.</p>
-
-
-
-<h2 id="h-adding-patch-my-pc-apps-to-the-esp-profile" class="wp-block-heading">Adding Patch My PC apps to the ESP Profile</h2>
-
-
-
-<p class="wp-block-paragraph">The steps are the same whichever Autopilot scenario you use. Create the base install app, assign it as Required to the group the Autopilot devices belong to, then select it in the ESP profile. Both Patch My PC Publisher and Patch My PC Cloud can manage the ESP step for you and keep it current as the app is updated.</p>
-
-
-
-<h3 id="h-patch-my-pc-cloud" class="wp-block-heading">Patch My PC Cloud</h3>
-
-
-
-<p class="wp-block-paragraph">In the deployment wizard, add the <strong>ESP Profiles</strong> tool on the Configurations tab and select one or more profiles. When a new version of the app is created during a scheduled sync, the previous version is replaced in the ESP profile, so the blocking app is never left pointing at a version that potentially no longer exists.. </p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/ap6.png"><img decoding="async" width="1024" height="840" src="https://patchmypc.com/app/uploads/2026/09/ap6-1024x840.png" alt="" class="wp-image-194636" style="aspect-ratio:1.219074370326277;width:679px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap6-1024x840.png 1024w, https://patchmypc.com/app/uploads/2026/09/ap6-300x246.png 300w, https://patchmypc.com/app/uploads/2026/09/ap6-768x630.png 768w, https://patchmypc.com/app/uploads/2026/09/ap6.png 1201w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
-
-
-
-<p class="wp-block-paragraph">Important considerations:</p>
-
-
-
-<ul class="wp-block-list">
-<li>Adding the app to an ESP profile does not assign it. The app still needs a Required assignment to the devices or users being provisioned.</li>
-
-
-
-<li>Only ESP profiles with <code>Show app and profile configuration progress enabled</code> appear in the list.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">For more information, see <a href="https://docs.patchmypc.com/patch-my-pc-cloud/deployments/deploy-app/configurations-tab/additional-tools/esp-profiles">https://docs.patchmypc.com/patch-my-pc-cloud/deployments/deploy-app/configurations-tab/additional-tools/esp-profiles</a></p>
-
-
-
-<h3 id="h-patch-my-pc-publisher" class="wp-block-heading">Patch My PC Publisher</h3>
-
-
-
-<p class="wp-block-paragraph">On the Intune Apps tab, right-click a product, vendor, or product group and choose <strong>Manage Enrollment Status Page</strong>. Select the ESP profiles the app should be added to and click OK. The association is made at the next sync. When Publisher publishes a new version of the app, it removes the previous version it created from those ESP profiles and adds the new one, so the blocking app is never left pointing at a version that no longer exists. </p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/ap5.png"><img decoding="async" width="1024" height="612" src="https://patchmypc.com/app/uploads/2026/09/ap5-1024x612.png" alt="" class="wp-image-194634" style="aspect-ratio:1.6732625236174232;width:652px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap5-1024x612.png 1024w, https://patchmypc.com/app/uploads/2026/09/ap5-300x179.png 300w, https://patchmypc.com/app/uploads/2026/09/ap5-768x459.png 768w, https://patchmypc.com/app/uploads/2026/09/ap5.png 1249w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
-
-
-
-<p class="wp-block-paragraph">Important considerations:</p>
-
-
-
-<ul class="wp-block-list">
-<li>Adding the app to an ESP profile does not assign it. The app still needs a Required assignment to the devices or users being provisioned.</li>
-
-
-
-<li>Only ESP profiles with <code>Show app and profile configuration progress</code> enabled appear in the list. </li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">For more information, see <a href="https://docs.patchmypc.com/patch-my-pc-publisher/customizations/list-customizations/manage-enrollment-status-page">https://docs.patchmypc.com/patch-my-pc-publisher/customizations/list-customizations/manage-enrollment-status-page</a></p>
-
-
-
-<h3 id="h-windows-autopilot-device-preparation-support" class="wp-block-heading">Windows Autopilot device preparation support</h3>
-
-
-
-<p class="wp-block-paragraph">Neither Publisher nor Cloud can add an app to a device preparation policy. After the base install app has been created and assigned as Required to the device group used by the policy, select it in the policy&#8217;s blocking app list manually in Intune. There is an idea open to add this to the product at <a href="https://ideas.patchmypc.com/ideas/PATCHMYPC-I-4284">https://ideas.patchmypc.com/ideas/PATCHMYPC-I-4284</a>.</p>
-
-
-
-<p class="wp-block-paragraph">Because the app is not managed alongside the policy, there is a risk to be aware of. When Patch My PC publishes a new version of an app, the previous version it created can be deleted from Intune depending on your update and cleanup settings. If that version was selected in a device preparation policy, it disappears from the policy&#8217;s app list without warning, and the next device onboarding through Autopilot will not get it.</p>
-
-
-
-<p class="wp-block-paragraph">A workaround until the idea is delivered is to create a second, dedicated deployment of the app in Patch My PC Cloud, scoped to the Autopilot device group, with Updates Paused enabled. That deployment does not update itself out of existence, so the Intune app it creates can be relied on in the device preparation policy. The cost is that this copy does not stay current on its own, you need to update it manually from time to time, in the device preparation policy, so that devices are not provisioned with an old version. At this time, there is not a way to create a second copy of the same app in Patch My PC Publisher.</p>
-
-
-
-<h2 id="h-how-the-ime-processes-required-apps-during-autopilot" class="wp-block-heading">How the IME processes required apps during Autopilot</h2>
-
-
-
-<p class="wp-block-paragraph">Patch My PC update apps are often deployed broadly, for example to All Devices or to large device rings. Those required assignments are still processed during provisioning, pre-provisioning, first sign-in, or shortly after the user reaches the desktop, depending on the scenario.</p>
-
-
-
-<p class="wp-block-paragraph">This article does not recommend trying to avoid update processing during Autopilot. As noted earlier, Intune has no native way to do that. The aim here is to explain what the processing costs so you can decide which apps belong in the Autopilot baseline and which should be assigned more selectively.</p>
-
-
-
-<h3 id="h-what-the-ime-does-with-every-required-app" class="wp-block-heading">What the IME does with every required app</h3>
-
-
-
-<p class="wp-block-paragraph">When a required Win32 app is assigned to a device, IME does not just install it. It first has to decide whether the app applies. For Patch My PC update apps, IME evaluates requirement and detection logic to determine whether the update applies. The requirement rule checks whether an older eligible version is installed, and the detection rule checks whether the target version is already installed.</p>
-
-
-
-<p class="wp-block-paragraph">That is by design. An update app should never install a product that is not already present. A Chrome update should update Chrome where Chrome is installed and eligible, and do nothing on a device that was never built with Chrome.</p>
-
-
-
-<p class="wp-block-paragraph">When the IME evaluates these, if the outcome is to &#8220;do nothing&#8221;, that still costs time and processing power. For script-based requirement and detection rules, IME hands execution to AgentExecutor, which starts a PowerShell process to run the script. Even when the script itself is quick, there is process start-up, execution, output capture, log writing, state update, and reporting overhead each time. Each script costs roughly two seconds of overhead, so an update app that runs a requirement script and a detection script can cost around five seconds of IME time per evaluation, before any download or install happens.</p>
-
-
-
-<h3 id="h-example-workload-calculation" class="wp-block-heading">Example workload calculation</h3>
-
-
-
-<p class="wp-block-paragraph">The following table is only an illustration. It is not a guaranteed provisioning delay, and not every app will always run every script in every pass.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><th>Required Win32 apps used as updates</th><th>Example evaluation time per app</th><th>Simple evaluation total</th></tr><tr><td>100 updates</td><td>5 seconds</td><td>Around 8 minutes</td></tr><tr><td>300 updates</td><td>5 seconds</td><td>Around 25 minutes</td></tr><tr><td>600 updates</td><td>5 seconds</td><td>Around 50 minutes</td></tr><tr><td>1,000 updates</td><td>5 seconds</td><td>Around 83 minutes</td></tr><tr><td>1,500 updates</td><td>5 seconds</td><td>Around 125 minutes</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">The numbers are simplified, but they show why volume matters. Large required app estates create noticeable IME activity during provisioning and first sign-in, even when most of those updates ultimately do nothing because the product is not installed.</p>
-
-
-
-<h2 id="h-autopilot-scenarios" class="wp-block-heading">Autopilot scenarios</h2>
-
-
-
-<p class="wp-block-paragraph">The impact of required app processing depends on the Autopilot scenario. The same assignment behaves differently during user-driven Autopilot, pre-provisioning, device preparation, or reset and rebuild.</p>
-
-
-
-<h3 id="h-user-driven-autopilot" class="wp-block-heading">User-driven Autopilot</h3>
-
-
-
-<p class="wp-block-paragraph">For user-driven Autopilot, use the Enrollment Status Page to control which apps must complete before the user reaches the desktop. Under <strong>Block device use until required apps are installed</strong>, choose <strong>Selected</strong> rather than <strong>All</strong>.</p>
-
-
-
-<p class="wp-block-paragraph">Selecting an app in the ESP profile does not assign it. The ESP list only tells Intune which apps to track and wait for. Each selected app must also be assigned as <strong>Required</strong> to the device or user being provisioned, otherwise the app is never delivered to the device and ESP has nothing to track. If an app is selected in ESP but not assigned, ESP does not wait for it and the app is not installed.</p>
-
-
-
-<p class="wp-block-paragraph">Best practice:</p>
-
-
-
-<ul class="wp-block-list">
-<li>Keep the ESP blocking app list small. Fewer than five apps is ideal, fewer than 10 is recommended.</li>
-
-
-
-<li>Block only on apps required before the user starts work, and use base install apps for these.</li>
-
-
-
-<li>Avoid using ESP as a catch-all app installation phase.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">Selecting blocking apps stops ESP from waiting on every assigned required app: ESP tracks only the blocking apps. It does not mean the device is idle after ESP. Required Win32 apps that are not selected as blocking are still evaluated after first sign-in, and the user may notice the device is busy for a while after reaching the desktop.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/ap2.png"><img decoding="async" width="780" height="764" src="https://patchmypc.com/app/uploads/2026/09/ap2.png" alt="" class="wp-image-194480" style="aspect-ratio:1.020963288679824;width:564px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap2.png 780w, https://patchmypc.com/app/uploads/2026/09/ap2-300x294.png 300w, https://patchmypc.com/app/uploads/2026/09/ap2-768x752.png 768w" sizes="(max-width: 780px) 100vw, 780px" /></a></figure>
-
-
-
-<p class="wp-block-paragraph">For Patch My PC apps, separate the day-one baseline from the rest of the update apps. Apps required for security, access, management, or immediate productivity belong in the Autopilot baseline. Update apps do not.</p>
-
-
-
-<h3 id="h-autopilot-pre-provisioning" class="wp-block-heading">Autopilot pre-provisioning</h3>
-
-
-
-<p class="wp-block-paragraph">During the technician phase there is no user, so only <strong>device-targeted</strong> assignments are processed. User-targeted required apps wait until the user signs in.</p>
-
-
-
-<p class="wp-block-paragraph">Pre-provisioning has an additional ESP setting that controls technician phase behaviour:</p>
-
-
-
-<p class="wp-block-paragraph"><code>Only fail selected blocking apps in technician phase</code></p>
-
-
-
-<ul class="wp-block-list">
-<li><strong>No</strong> &#8211; the technician flow attempts only the selected blocking apps. Non-blocking apps are attempted later when the user signs in.</li>
-</ul>
-
-
-
-<ul class="wp-block-list">
-<li><strong>Yes</strong> &#8211; Intune attempts <em>all</em> device-targeted required apps during the technician flow, but only fails the deployment if one of the selected blocking apps fails. If the device is already targeted with hundreds of Patch My PC update apps, those apps can be evaluated during the technician flow, which can significantly extend it.</li>
-</ul>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="772" height="375" src="https://patchmypc.com/app/uploads/2026/09/ap3.png" alt="" class="wp-image-194483" style="aspect-ratio:2.058796566380532;width:654px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap3.png 772w, https://patchmypc.com/app/uploads/2026/09/ap3-300x146.png 300w, https://patchmypc.com/app/uploads/2026/09/ap3-768x373.png 768w" sizes="(max-width: 772px) 100vw, 772px" /></figure>
-
-
-
-<p class="wp-block-paragraph">For environments with a large Patch My PC Win32 estate, this setting matters. Setting it to <strong>No</strong> keeps the technician phase focused on the blocking apps. It does not remove the need to review broader required assignments, because those apps are still evaluated once the user signs in.</p>
-
-
-
-<p class="wp-block-paragraph">Best practice:</p>
-
-
-
-<ul class="wp-block-list">
-<li>Keep the technician phase focused on the required baseline.</li>
-
-
-
-<li>Use selected blocking apps for apps that must be installed before reseal.</li>
-
-
-
-<li>Set <strong>Only fail selected blocking apps in technician phase</strong> to <strong>No</strong>.</li>
-
-
-
-<li>Expect required update apps to be evaluated again in the user phase, and review broad required assignments accordingly.</li>
-</ul>
-
-
-
-<h3 id="h-windows-autopilot-device-preparation" class="wp-block-heading">Windows Autopilot device preparation</h3>
-
-
-
-<p class="wp-block-paragraph">For Windows Autopilot device preparation, use the selected apps list in the device preparation policy to control what must run during OOBE. Only device-targeted apps can be selected, and the policy caps the list at a small number of apps, so it can only ever hold the baseline.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="770" height="537" src="https://patchmypc.com/app/uploads/2026/09/ap4.png" alt="" class="wp-image-194615" style="aspect-ratio:1.433933715482876;width:676px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/ap4.png 770w, https://patchmypc.com/app/uploads/2026/09/ap4-300x209.png 300w, https://patchmypc.com/app/uploads/2026/09/ap4-768x536.png 768w" sizes="(max-width: 770px) 100vw, 770px" /></figure>
-
-
-
-<p class="wp-block-paragraph">As with ESP, selecting an app in the device preparation policy does not assign it. Each selected app must also be assigned as <strong>Required</strong> to the device group used by the device preparation policy. An app that is selected but not assigned to that group is not installed during OOBE.</p>
-
-
-
-<p class="wp-block-paragraph">Best practice:</p>
-
-
-
-<ul class="wp-block-list">
-<li>Keep the app list focused on the required baseline.</li>
-
-
-
-<li>Select only apps required before the user starts work.</li>
-
-
-
-<li>Do not use device preparation as a catch-all app installation phase.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">Device preparation is separate from classic Autopilot and ESP, but the app guidance is the same. Required apps assigned outside the selected apps list are still evaluated after the device preparation flow completes.</p>
-
-
-
-<h2 id="h-required-app-targeting-limitations" class="wp-block-heading">Required app targeting limitations</h2>
-
-
-
-<p class="wp-block-paragraph">If a required Win32 app is assigned to a user or device, Intune delivers that policy to the IME and the IME has to decide what to do with it. Requirement and detection logic prevents the wrong install, but the logic still has to run.</p>
-
-
-
-<p class="wp-block-paragraph">There is no native Intune option that says:</p>
-
-
-
-<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
-<p class="wp-block-paragraph">Make this required app apply to this broad population, but do not evaluate it during Autopilot or first sign-in.</p>
-</blockquote>
-
-
-
-<p class="wp-block-paragraph">There is no &#8220;defer until after provisioning&#8221;, no &#8220;evaluate only after day one&#8221;, and no way for a Win32 app to tell IME to skip it while ESP is running. ESP blocking app selection controls what the <em>user waits for</em>; it does not control what IME <em>evaluates</em>.</p>
-
-
-
-<p class="wp-block-paragraph">Because of that limitation, assignment scope is the only setting that changes the amount of work. The broader the required assignment, the more work the platform does to decide what applies.</p>
-
-
-
-<h3 id="h-order-of-installation" class="wp-block-heading">Order of installation</h3>
-
-
-
-<p class="wp-block-paragraph">It&#8217;s worth knowing that you cannot control the order in which IME works through the required apps. There is no priority setting. IME processes apps in alphabetical order of their app ID (GUID), so the app whose GUID sorts closest to <code>00000000-0000-...</code> is evaluated first and the one closest to <code>ffffffff-ffff-...</code> is evaluated last. The order has nothing to do with how important the app is or when it was assigned. If a blocking app happens to have a GUID that sorts late, it can sit behind hundreds of update app evaluations before IME reaches it. App dependencies are the only way to force one app to be processed before another.</p>
-
-
-
-<h2 id="h-targeting-considerations" class="wp-block-heading">Targeting considerations</h2>
-
-
-
-<p class="wp-block-paragraph">Because assignment scope is the only thing that changes how much policy the IME has to evaluate, it is worth reviewing how Patch My PC update apps are targeted. None of the points below are Autopilot features. They are ordinary targeting decisions that could reduce the work a new device does during provisioning and first sign-in.</p>
-
-
-
-<ul class="wp-block-list">
-<li><strong>Narrow the assignments</strong><br>Review why every update is assigned to All Devices in the first place. An update for a product that only exists on a subset of devices can be assigned to a group that represents that subset.</li>
-
-
-
-<li><strong>Use filters or device categories for known device types</strong><br>Where a product only belongs on a particular kind of device, such as a model, a department, or a role, an assignment filter or a device category can keep the update app off everything else. Filters are resolved in the service at check-in, so an app excluded by a filter is never delivered to the IME for evaluation.</li>
-
-
-
-<li><strong>Use your existing ring groups</strong><br>If you already run a phased ring strategy, and you already have a mechanism that guarantees every enrolled device ends up in at least one ring, such as Windows Autopatch groups or your own ring group automation, assign Patch My PC update apps to those ring groups rather than to All Devices. A device that has just enrolled is not in a ring yet, so it is not targeted with update policy while it is being provisioned, and it starts receiving updates once the ring mechanism places it, the same way it starts receiving Windows updates.<br><br>The work you have already done to get devices into rings is doing the targeting for you, and the &#8220;never patched&#8221; failure mode is covered by whatever monitoring you already have on ring membership. This only holds if the ring mechanism is reliable and every device is guaranteed to land in a ring. A device that falls through the gaps misses application updates as well as everything else assigned to the rings.</li>
-
-
-
-<li><strong>Filters and groups are not Autopilot phase detection aware</strong><br>There is no device property that says &#8220;this device is currently being provisioned&#8221;. Properties that identify Autopilot devices, such as the enrollment profile name, stay set for the life of the device record, so an exclusion built on them is permanent rather than temporary. Some organizations build automation that adds devices to an exclusion group during provisioning and removes them afterwards or changes a device category once provisioning completes. That is possible, but it is a custom solution with its own failure risks. If the exclusion is never removed, the device never receives updates and nothing natively in Intune flags app compliance. Weigh that against the cost it avoids.</li>
-</ul>
-
-
-
-<h3 id="h-before-you-exclude-updates" class="wp-block-heading">Before you exclude updates</h3>
-
-
-
-<p class="wp-block-paragraph">All four options above mean an update is temporarily or permanently not assigned to a device. Stop and consider that and think about what happens if the exclusion is not removed. If the automation that removes the exclusion breaks, if a dynamic group rule stops matching, or if a filter is written incorrectly, the result is a device that never receives updates and nobody notices until it starts to show up in your reports.</p>
-
-
-
-<p class="wp-block-paragraph">IME evaluation overhead is a legitimate performance hit when you are deploying hundreds of thousands of required Win32 apps as updates, but it has no security impact. A device that spends an extra 30 minutes evaluating updates after first sign-in is still fully patched at the end of it.</p>
-
-
-
-<p class="wp-block-paragraph">For most environments the recommendation is:</p>
-
-
-
-<ol class="wp-block-list">
-<li>Keep the ESP and device preparation baselines small and built from base install apps.</li>
-
-
-
-<li>Set <strong>Only fail selected blocking apps in technician phase</strong> to <strong>No</strong>.</li>
-
-
-
-<li>Narrow update assignments where the product clearly only exists on a subset of devices.</li>
-
-
-
-<li>Use group or filter exclusions only if the remaining overhead is still a problem, and only where the removal of the exclusion is monitored.</li>
-</ol>
-
-
-
-<h2 id="h-practical-checklist" class="wp-block-heading">Practical checklist</h2>
-
-
-
-<p class="wp-block-paragraph">Use this checklist when reviewing Patch My PC apps for Autopilot:</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Check</th><th>Guidance</th></tr></thead><tbody><tr><td>Is the app required before the user signs in?</td><td>Consider it for ESP blocking or device preparation selection, using the base install app</td></tr><tr><td>Is the app selected in ESP or the device preparation policy?</td><td>Confirm it is also assigned as Required to the devices or users being provisioned; selection alone does not install it</td></tr><tr><td>Is the app security, access, identity, or management related?</td><td>Usually keep it in the baseline if required early</td></tr><tr><td>Is the app large or slow to install?</td><td>Avoid blocking Autopilot unless required immediately</td></tr><tr><td>Is the app an update for software not present on new builds?</td><td>It will never install during Autopilot; review whether it needs broad required targeting</td></tr><tr><td>Is the app only relevant to certain device types?</td><td>Use groups, filters, or device categories</td></tr><tr><td>Is the app assigned broadly because the requirement script will prevent the wrong install?</td><td>The script prevents the install, not the evaluation; review the assignment scope</td></tr><tr><td>Is pre-provisioning in use?</td><td>Set <code>Only fail selected blocking apps in technician phase</code> to <strong>No</strong></td></tr><tr><td>Are update apps excluded during provisioning by a group or filter?</td><td>Confirm something removes the exclusion, and monitor it</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/">Using Patch My PC Win32 Apps with Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://patchmypc.com/kb/using-patch-my-pc-win32-apps-with-autopilot/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
