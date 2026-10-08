@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Wed, 07 Oct 2026 12:29:43 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 08 Oct 2026 13:37:59 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,9 +29,57 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Production Version 3.1.4.0 Released</title>
+		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Thu, 08 Oct 2026 13:37:57 +0000</pubDate>
+				<category><![CDATA[Production Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=196523</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Fixes</p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/">Patch My PC Publisher Production Version 3.1.4.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<p class="wp-block-paragraph">This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&nbsp;<strong><a href="https://patchmypc.com/publishing-service-setup-documentation">MSI installer</a></strong>.</p>
+
+
+
+<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
+
+
+
+<ul class="wp-block-list">
+<li>When the detection script signing failed, the Publisher could leave orphaned files or applications behind. A signing failure now terminates processing of the current application prior to any file or application operations. </li>
+
+
+
+<li>Fixed a bug causing signature validation to fail when downloading the catalog for some customers. </li>
+
+
+
+<li>Fixed a bug in WSUS RSAT asset detection. </li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/">Patch My PC Publisher Production Version 3.1.4.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Inside Intune: Faster compliance updates for Windows devices</title>
 		<link>https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/?utm_term=rss</link>
-					<comments>https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/#respond</comments>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Wed, 07 Oct 2026 12:29:42 +0000</pubDate>
@@ -617,8 +665,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 <p>The post <a href="https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/">Inside Intune: Faster compliance updates for Windows devices</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/blog/intune-faster-compliance-updates-for-windows-devices/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/07/65855d2f-a0b5-4a72-a741-c7b2b5e06a15-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/07/65855d2f-a0b5-4a72-a741-c7b2b5e06a15-300x169.png" width="300" height="169" /></media:content>
@@ -2617,173 +2663,5 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/09/Intune-App-Inventory-5-minutes-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/Intune-App-Inventory-5-minutes-300x169.png" width="300" height="169" /></media:content>
 	</item>
-		<item>
-		<title>Patch My PC Publisher Preview Version 3.1.0.286 Released</title>
-		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
-		<pubDate>Wed, 16 Sep 2026 15:43:21 +0000</pubDate>
-				<category><![CDATA[Preview Release]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=194944</guid>
-
-					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Improvements Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/">Patch My PC Publisher Preview Version 3.1.0.286 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
-
-
-
-<h2 id="h-improvements" class="wp-block-heading">Improvements</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Publisher UI updates. Cloud, WSUS Options, Sync Schedule, About &amp; Service Status, Notifications (SMTP/Webhooks), Advanced, ConfigMgr Base Install Options, and the Scan wizards have all been redesigned with a consistent, card-based layout.​</li>
-
-
-
-<li>Restored quick type-to-jump search on the product tree views.​</li>
-
-
-
-<li>Context menus no longer overflow the screen &#8211; they scroll instead.​</li>
-
-
-
-<li>Clearer validation errors now appear when saving or applying webhook settings.​</li>
-
-
-
-<li>Webhook settings can be copied inline instead of opening a separate editor.​</li>
-
-
-
-<li>Tenant icon uploads are now validated by actual file content, not just file extension.​</li>
-
-
-
-<li>Advanced settings tab layout fixed: correct rail width/height, no redundant page title, proper spacing.​</li>
-
-
-
-<li>Redesigned the &#8220;Conflicting Processes&#8221; preview notification to render in-process.​</li>
-
-
-
-<li>Enter key now activates NumberSelector and SpinTimePicker controls inside dialogs.​</li>
-
-
-
-<li>Add support for naming conventions on WSUS products</li>
-</ul>
-
-
-
-<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Ensure code-signing enforces timestamping and provide a clearer error when a certificate uses an unsupported legacy SHA-1 key.​</li>
-
-
-
-<li>Fixed &#8220;Exclude From Auto-Enrollment&#8221; not respecting product-level and vendor-override changes.​</li>
-
-
-
-<li>Fixed email reports listing products in reverse (Z-A) order.​</li>
-
-
-
-<li>Fixed oversized dialogs and truncated hostnames in heartbeat/message dialogs.​</li>
-
-
-
-<li>Fixed cursor stuck in a spinner state after disconnecting or closing the cloud sign-in browser.​</li>
-
-
-
-<li>Fixed misplaced dependency badges on grouped grid cards.​</li>
-
-
-
-<li>Fixed an extra empty column appearing in smart-resize and Intune/CVE import grids.​</li>
-
-
-
-<li>Fixed Copy Products ignoring an &#8220;All Vendors&#8221; install-override setting.​</li>
-
-
-
-<li>Added a warning and read-only mode when required WSUS admin tools are missing.​</li>
-
-
-
-<li>Blocked publishing or redeploying custom apps that are missing their cloud source files.​</li>
-
-
-
-<li>Fixed multiple Intune tenant management issues: stale names/results after rename, new tenants showing old data, deleting/favoriting unconfigured tenants, duplicate import messaging, and certificate-auth save validation.​</li>
-
-
-
-<li>Fixed Publisher freezing when refreshing after selecting many Catalog products.​</li>
-
-
-
-<li>Fixed a WSUS update re-signing failure.​</li>
-
-
-
-<li>Fixed a permissions issue causing the settings window to fail to open across user accounts.​</li>
-
-
-
-<li>Fixed duplicate &#8220;Cloud Connection Cleared&#8221; dialogs causing Publisher to hang.​</li>
-
-
-
-<li>Restored TreeView selection, scroll position, and expansion state after applying filters.​</li>
-
-
-
-<li>Fixed remote UI incorrectly showing service status as &#8220;Unknown&#8221; instead of &#8220;Running&#8221;.​</li>
-
-
-
-<li>Fixed the SMS Provider connection badge staying green after saving an invalid server name.​</li>
-
-
-
-<li>Fixed publishing alerts showing an internal title instead of the catalog name.​</li>
-
-
-
-<li>Fixed a crash in WSUS Options when the WSUS service and IIS were both offline.​</li>
-
-
-
-<li>Fixed recurring, unexplained &#8220;republish needed&#8221; warnings for WSUS updates.​</li>
-
-
-
-<li>Fixed a missing cloud-deployment indicator for custom apps coexisting with cloud-managed apps.​</li>
-
-
-
-<li>Fixed slow ConfigMgr cold sync caused by a per-app install-context check.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-286-released/">Patch My PC Publisher Preview Version 3.1.0.286 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-			</item>
 	</channel>
 </rss>
