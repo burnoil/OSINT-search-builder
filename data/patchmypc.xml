@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Thu, 08 Oct 2026 13:37:59 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 09 Oct 2026 15:45:40 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,9 +29,540 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Create an Offline Package for SQL Server Management Studio 22 as a Custom App</title>
+		<link>https://patchmypc.com/kb/create-an-offline-package-for-sql-server-management-studio-22-as-a-custom-app/?utm_term=rss</link>
+					<comments>https://patchmypc.com/kb/create-an-offline-package-for-sql-server-management-studio-22-as-a-custom-app/#respond</comments>
+		
+		<dc:creator><![CDATA[Nithin Kumar]]></dc:creator>
+		<pubDate>Fri, 09 Oct 2026 10:14:07 +0000</pubDate>
+				<category><![CDATA[Knowledge Base]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=196542</guid>
+
+					<description><![CDATA[<p>Learn how to prepare an offline package for SQL Server Management Studio (SSMS) 22 and deploy it as a Custom App using Patch My PC Cloud or publish it as a Custom App using Patch My PC Publisher.</p>
+<p>The post <a href="https://patchmypc.com/kb/create-an-offline-package-for-sql-server-management-studio-22-as-a-custom-app/">Create an Offline Package for SQL Server Management Studio 22 as a Custom App</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">In this article, we will show you how to prepare an offline package for SQL Server Management Studio (SSMS) 22 and deploy it as a Custom App using Patch My PC Cloud or publish it as a Custom App using Patch My PC Publisher.</p>
+
+
+
+<p class="wp-block-paragraph">Like many Microsoft applications, SSMS uses a bootstrapper that dynamically downloads the required installation files during setup. Creating an offline layout allows you to include these files in the application package, supporting deployment to devices without internet access and distribution through your existing content infrastructure.</p>
+
+
+
+<p class="wp-block-paragraph">The following guide creates an offline layout containing all supported SSMS 22 workloads, components, and language packs.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">This article serves as a guide to illustrate how SSMS can be packaged as a custom application. However, due to the variables involved in configuring components, languages, and installation settings, Patch My PC Support is unable to provide assistance with tailoring the package to meet specific customization needs.</p>
+
+
+
+<p class="wp-block-paragraph">For detailed guidance on customizing the offline layout and installation parameters, refer to the <a href="https://learn.microsoft.com/en-us/ssms/install/command-line-parameters">official Microsoft documentation</a>.</p>
+</blockquote>
+
+
+
+<h2 id="h-requirements" class="wp-block-heading">Requirements</h2>
+
+
+
+<p class="wp-block-paragraph">Before creating an offline package for SQL Server Management Studio (SSMS) 22, we need to build the package content sources on a system with the following prerequisites:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Windows 11 (minimum supported version) or later, or Windows Server 2019 Standard/Data center or later.</li>
+
+
+
+<li>A 64-bit (x64) processor with four or more CPU cores and a minimum of 4 GB of RAM.</li>
+
+
+
+<li>Microsoft Visual C++ v14 Redistributable (x86 and x64)</li>
+
+
+
+<li><a>NET Framework 4.7.2 or later to install SQL Server Management Studio 22.</a> <a href="#_msocom_1">[AC1]</a>&nbsp;<a href="#_msocom_2">[NK2]</a>&nbsp;</li>
+
+
+
+<li><a>The required Microsoft certificates must be installed on the device. If the certificates are missing or outdated, the installer may fail silently.</a> <a href="#_msocom_3">[AC3]</a>&nbsp;<a href="#_msocom_4">[NK4]</a>&nbsp;https://learn.microsoft.com/en-us/ssms/install/install-certificates</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">For the complete and most up-to-date list of requirements, refer to the Microsoft documentation: <a href="https://learn.microsoft.com/en-us/ssms/system-requirements">https://learn.microsoft.com/en-us/ssms/system-requirements</a><a id="_msocom_1"></a></p>
+
+
+
+<h2 id="h-create-the-offline-package-for-ssms-22" class="wp-block-heading"><strong>Create the Offline package for SSMS 22</strong></h2>
+
+
+
+<h3 id="h-step-1-download-the-bootstrapper" class="wp-block-heading">Step 1: Download the Bootstrapper</h3>
+
+
+
+<ol class="wp-block-list">
+<li>Download the latest SQL Server Management Studio (SSMS) bootstrapper from Microsoft: https://learn.microsoft.com/en-us/ssms/install/install</li>
+
+
+
+<li>Save the bootstrapper to a packaging device with Internet access and meets the above requirements.</li>
+</ol>
+
+
+
+<h3 id="h-step-2-create-a-local-layout" class="wp-block-heading">Step 2: Create a Local Layout</h3>
+
+
+
+<p class="wp-block-paragraph">Open a Command Prompt window with administrative privileges, navigate to the directory containing the bootstrapper, and run the following command to create a local layout:</p>
+
+
+
+<p class="wp-block-paragraph"><code>vs_SSMS.exe --layout C:\SSMS_Layout --all</code></p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-16.png"><img fetchpriority="high" decoding="async" width="602" height="257" src="https://patchmypc.com/app/uploads/2026/10/image-16.png" alt="" class="wp-image-196543" style="aspect-ratio:1.7449275362318841;width:852px;height:auto"/></a></figure>
+
+
+
+<p class="wp-block-paragraph">This command creates the C:\SSMS_Layout directory and downloads all required installation files, workloads, components, and language packs for SSMS 22.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-16.png"><img decoding="async" width="602" height="257" src="https://patchmypc.com/app/uploads/2026/10/image-16.png" alt="" class="wp-image-196544" style="width:867px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-16.png 602w, https://patchmypc.com/app/uploads/2026/10/image-16-300x128.png 300w" sizes="(max-width: 602px) 100vw, 602px" /></a></figure>
+
+
+
+<p class="wp-block-paragraph">In this guide, we use the <strong>&#8211;all</strong> parameter to download all supported workloads, components, and language packs. If you only need specific components, you can create a smaller layout using the following example:</p>
+
+
+
+<p class="wp-block-paragraph"><code>vs_SSMS.exe --layout C:\SSMS_Layout --add Microsoft.SSMS.Component.IS --add Microsoft.SSMS.Component.RS</code></p>
+
+
+
+<p class="wp-block-paragraph">A complete list of supported workload and component IDs is available in the Microsoft documentation: <a href="https://learn.microsoft.com/en-us/ssms/install/workload-component-ids">https://learn.microsoft.com/en-us/ssms/install/workload-component-ids</a></p>
+
+
+
+<h3 id="h-step-3-prepare-the-ssms-package" class="wp-block-heading">Step 3: Prepare the SSMS Package</h3>
+
+
+
+<p class="wp-block-paragraph">In this step, we will prepare the package using two files: the primary installer (<strong>vs_SSMS.exe</strong>) and a ZIP archive containing the remaining layout content.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Navigate to the <strong>C:\SSMS_Layout</strong> directory</li>
+
+
+
+<li>Select all files and folders except <strong>vs_SSMS.exe</strong></li>
+
+
+
+<li>Right-click and select Compress to ZIP file, or use a compression tool such as 7-Zip</li>
+
+
+
+<li>Name the archive <strong>SSMS_Layout.zip</strong></li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-18.png"><img decoding="async" width="468" height="285" src="https://patchmypc.com/app/uploads/2026/10/image-18.png" alt="" class="wp-image-196546" style="width:725px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-18.png 468w, https://patchmypc.com/app/uploads/2026/10/image-18-300x183.png 300w" sizes="(max-width: 468px) 100vw, 468px" /></a></figure>
+
+
+
+<ul class="wp-block-list">
+<li>After creating the ZIP file, remove all remaining files and folders except:</li>
+
+
+
+<li>vs_SSMS.exe</li>
+
+
+
+<li>SSMS_Layout.zip</li>
+</ul>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-17.png"><img decoding="async" width="469" height="114" src="https://patchmypc.com/app/uploads/2026/10/image-17.png" alt="" class="wp-image-196545" style="width:735px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-17.png 469w, https://patchmypc.com/app/uploads/2026/10/image-17-300x73.png 300w" sizes="(max-width: 469px) 100vw, 469px" /></a></figure>
+
+
+
+<h3 id="h-step-4-create-the-ssms-22-custom-app-in-patch-my-pc-cloud" class="wp-block-heading">Step 4: Create the SSMS 22 Custom App in Patch My PC Cloud</h3>
+
+
+
+<p class="wp-block-paragraph">Now, let’s create the Custom App using the packaged content.</p>
+
+
+
+<ol class="wp-block-list">
+<li>Sign in to the Patch My PC Cloud Portal: https://portal.patchmypc.com</li>
+
+
+
+<li>On the App Catalogue page, select <strong>Add App</strong></li>
+
+
+
+<li>Upload the primary installer <strong>vs_SSMS.exe</strong> and the additional file <strong>SSMS_Layout.zip</strong></li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-19.png"><img decoding="async" width="601" height="311" src="https://patchmypc.com/app/uploads/2026/10/image-19.png" alt="" class="wp-image-196547" style="width:751px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-19.png 601w, https://patchmypc.com/app/uploads/2026/10/image-19-300x155.png 300w" sizes="(max-width: 601px) 100vw, 601px" /></a></figure>
+
+
+
+<ul class="wp-block-list">
+<li>Click <strong>Next</strong> and complete the General information about the app:
+<ul class="wp-block-list">
+<li><strong>AppName:</strong> SQL Server Management Studio 22</li>
+
+
+
+<li><strong>App icon:</strong> https://msicons.com/sql-server-management-studio</li>
+
+
+
+<li><strong>Vendor: </strong>Microsoft Corporation</li>
+
+
+
+<li><strong>Description:</strong> SQL Server Management Studio (SSMS) is an integrated environment for managing any SQL infrastructure, from SQL Server to Azure SQL Database. SSMS provides tools to configure, monitor, and administer instances of SQL Server and databases.<br></li>
+</ul>
+</li>
+
+
+
+<li>Click <strong>Next</strong> and enter the app configuration details
+<ul class="wp-block-list">
+<li><strong>Install Context:</strong> System</li>
+
+
+
+<li><strong>Architecture:</strong> 64-bit</li>
+
+
+
+<li><strong>Version:</strong> 22.8.1</li>
+
+
+
+<li><strong>Language:</strong> English</li>
+
+
+
+<li><strong>Installed Apps Name:</strong> SQL Server Management Studio 22</li>
+
+
+
+<li><strong>Silent install Parameters:</strong> <code>--noWeb --quiet --norestart --wait</code></li>
+
+
+
+<li><strong>Uninstall Command (Custom):</strong> C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe &#8211;quiet &#8211;norestart&nbsp; uninstall &#8211;installPath &#8220;C:\Program Files\Microsoft SQL Server Management Studio 22\Release&#8221;</li>
+</ul>
+</li>
+</ul>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Note: The uninstall command is applicable to Patch My PC Cloud deployments only. At this time, Patch My PC Publisher for Configuration Manager does not support uninstall commands for EXE-based Custom Apps. You can track and upvote the feature request here: <a href="https://ideas.patchmypc.com/ideas/PATCHMYPC-I-8648">https://ideas.patchmypc.com/ideas/PATCHMYPC-I-8648</a></p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">The <strong>Installed Apps Name</strong> and <strong>Version</strong> values may change between SSMS releases. Therefore, we recommend validating these values by installing the application manually on a test device before creating the Custom App. To simplify this process, you can use the Custom Apps Helper script to identify the application&#8217;s installed name and version: <a href="https://github.com/PatchMyPCTeam/Community-Scripts/tree/main/Other/CustomAppsHelper">https://github.com/PatchMyPCTeam/Community-Scripts/tree/main/Other/CustomAppsHelper</a></p>
+
+
+
+<ul class="wp-block-list">
+<li>Click <strong>Next</strong> and select the default detection method</li>
+
+
+
+<li>Click on <strong>Create</strong></li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">&nbsp;The application requires a pre-install script to extract the contents of the ZIP file before the installation can begin.</p>
+
+
+
+<p class="wp-block-paragraph">&nbsp;Please save the PowerShell script below as a .ps1 file and include it as a Pre-Install Script in your deployment configuration.</p>
+
+
+
+<pre class="wp-block-code"><code><code>  </code>try {
+    $zipFile = Get-ChildItem -Path $PSScriptRoot -Filter "*.zip" -File | Select-Object -First 1
+
+    if (-not $zipFile) {
+        throw "No ZIP file found in $PSScriptRoot"
+    }
+
+    Write-Host "Extracting $($zipFile.Name)..."
+
+    Expand-Archive -LiteralPath $zipFile.FullName -DestinationPath $PSScriptRoot -Force -ErrorAction Stop
+
+    Write-Host "ZIP extraction completed successfully."
+    exit 0
+}
+catch {
+    Write-Host "Extraction failed: $($_.Exception.Message)"
+    exit 1
+}<a id="_msocom_1"></a></code></pre>
+
+
+
+<h2 id="h-publish-sql-server-management-studio-22-with-patch-my-pc-publisher" class="wp-block-heading"><strong>Publish SQL Server Management Studio 22 with Patch My PC Publisher</strong></h2>
+
+
+
+<p class="wp-block-paragraph">After creating the Custom App in the Patch My PC Cloud Portal, the application will be synchronized to Publisher and listed under the ConfigMgr Apps tab. If the application does not appear immediately, <a href="https://docs.patchmypc.com/patch-my-pc-publisher/manage/configmgr-apps-tab/form-controls/refresh-cloud-product-list">click Refresh to retrieve the latest Custom App changes</a>.</p>
+
+
+
+<ol class="wp-block-list">
+<li><a>Open Patch My PC Publisher, expand <strong>All Custom Products</strong>, and locate the <strong>SQL Server Management Studio 22</strong> application</a></li>
+
+
+
+<li>Enable the application, then right-click it and select <a href="https://docs.patchmypc.com/patch-my-pc-publisher/customizations/list-customizations/add-pre-post-scripts"><strong>Add Custom Pre/Post Scripts</strong></a></li>
+
+
+
+<li>Import <strong>PreScript.ps1</strong> as a pre-script</li>
+
+
+
+<li>Right click on the App and select “Add Pre/Post scripts”.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-large is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-25.png"><img decoding="async" width="1024" height="693" src="https://patchmypc.com/app/uploads/2026/10/image-25-1024x693.png" alt="" class="wp-image-196556" style="aspect-ratio:1.4776442470293794;width:754px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-25-1024x693.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-25-300x203.png 300w, https://patchmypc.com/app/uploads/2026/10/image-25-767x519.png 767w, https://patchmypc.com/app/uploads/2026/10/image-25.png 1337w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
+
+
+
+<ol start="5" class="wp-block-list">
+<li>Browse and import the Script saved locally on the device. Select the check box name Don’t attempt software update if the pre script returns an exit code other than 0 or 3010.</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-26.png"><img decoding="async" width="1018" height="1010" src="https://patchmypc.com/app/uploads/2026/10/image-26.png" alt="" class="wp-image-196557" style="aspect-ratio:1.007936507936508;width:753px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-26.png 1018w, https://patchmypc.com/app/uploads/2026/10/image-26-300x298.png 300w, https://patchmypc.com/app/uploads/2026/10/image-26-150x150.png 150w, https://patchmypc.com/app/uploads/2026/10/image-26-767x761.png 767w" sizes="(max-width: 1018px) 100vw, 1018px" /></a></figure>
+
+
+
+<ol start="6" class="wp-block-list">
+<li>Click Ok and run a Selective Sync to Publish the App to Configmgr<a id="_msocom_1"></a></li>
+</ol>
+
+
+
+<h2 id="h-publish-sql-server-management-studio-22-with-patch-my-pc-cloud" class="wp-block-heading"><strong>Publish SQL server management studio 22 with Patch My PC Cloud</strong></h2>
+
+
+
+<ol class="wp-block-list">
+<li>Within the App Catalogue, navigate to the Custom App and then select <strong>Deploy</strong></li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-27.png"><img decoding="async" width="592" height="150" src="https://patchmypc.com/app/uploads/2026/10/image-27.png" alt="" class="wp-image-196558" style="width:758px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-27.png 592w, https://patchmypc.com/app/uploads/2026/10/image-27-300x76.png 300w" sizes="(max-width: 592px) 100vw, 592px" /></a></figure>
+
+
+
+<ol start="2" class="wp-block-list">
+<li>Import the <strong>Pre-Script.ps1</strong> in the Configuration page</li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-29.png"><img decoding="async" width="564" height="353" src="https://patchmypc.com/app/uploads/2026/10/image-29.png" alt="" class="wp-image-196560" style="width:761px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-29.png 564w, https://patchmypc.com/app/uploads/2026/10/image-29-300x188.png 300w" sizes="(max-width: 564px) 100vw, 564px" /></a></figure>
+
+
+
+<ol start="3" class="wp-block-list">
+<li>Enable “<em>Do not attempt to update this app if the Pre-Install Script returns an exit code other than 0 or 3010</em>” and hit <strong>Save</strong></li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-28.png"><img decoding="async" width="601" height="285" src="https://patchmypc.com/app/uploads/2026/10/image-28.png" alt="" class="wp-image-196559" style="width:755px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-28.png 601w, https://patchmypc.com/app/uploads/2026/10/image-28-300x142.png 300w" sizes="(max-width: 601px) 100vw, 601px" /></a></figure>
+
+
+
+<ol start="4" class="wp-block-list">
+<li>Choose your assignments and finally, click <strong>Deploy</strong></li>
+</ol>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="940" height="455" src="https://patchmypc.com/app/uploads/2026/10/image-30.png" alt="" class="wp-image-196561" style="width:801px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-30.png 940w, https://patchmypc.com/app/uploads/2026/10/image-30-300x145.png 300w, https://patchmypc.com/app/uploads/2026/10/image-30-766x371.png 766w" sizes="(max-width: 940px) 100vw, 940px" /></figure>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>Note:</strong> &nbsp;The steps above will help you create the base application. However, the base application is intended for new installations and will not update an existing SQL Server Management Studio (SSMS) 22 installation.The install commands used for the Base App and Update-Only package are different, which is why a separate update package is required.</p>
+
+
+
+<p class="wp-block-paragraph">To create an offline Update-Only package for SQL Server Management Studio 22, follow the same process outlined above to create the offline layout and package the installation files. When configuring the application, use the following install command to perform an offline update of an existing SSMS installation: </p>
+
+
+
+<p class="wp-block-paragraph"><code>update --quiet --noWeb --norestart --wait</code></p>
+</blockquote>
+
+
+
+<h2 id="h-known-error-codes-and-troubleshooting" class="wp-block-heading"><strong>Known Error Codes and Troubleshooting:</strong></h2>
+
+
+
+<p class="wp-block-paragraph">When the SSMS bootstrapper begins the installation, log files are generated in the %TEMP% directory. Common log files include:</p>
+
+
+
+<ul class="wp-block-list">
+<li>ssms_client.log</li>
+
+
+
+<li>dd_setup_errors.log</li>
+
+
+
+<li>dd_setup.log</li>
+
+
+
+<li>dd_bootstrapper.log</li>
+</ul>
+
+
+
+<h3 id="h-error-0x80131509-unable-to-verify-the-certificate-invalid-certificate" class="wp-block-heading"><strong>Error 0x80131509: Unable to Verify the Certificate (Invalid Certificate)</strong></h3>
+
+
+
+<p class="wp-block-paragraph">In offline deployment scenarios, devices must have up-to-date Microsoft root and intermediate certificates installed. During installation, the SSMS setup engine validates the digital signatures of all installation files. Because offline devices cannot retrieve certificate updates from Windows Update or the internet, certificate validation may fail if the required certificates are missing or outdated.</p>
+
+
+
+<p class="wp-block-paragraph">To resolve this issue, consider one of the following options:</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Option 1: Distribute Trusted Root Certificates Enterprise-Wide</strong></p>
+
+
+
+<p class="wp-block-paragraph">For environments with offline devices that do not have the latest Microsoft root certificates, administrators can update trusted root certificates using Microsoft&#8217;s guidance on configuring trusted and disallowed certificates.</p>
+
+
+
+<p class="wp-block-paragraph"><a></a><a><strong>Option 2: Import Certificates During Installation</strong></a></p>
+
+
+
+<p class="wp-block-paragraph">You can use a pre-installation script to verify and import the required certificates automatically before the application installation begins. The necessary certificate files are included in the SSMS offline layout and can be imported as part of the deployment process.</p>
+
+
+
+<pre class="wp-block-code"><code>function Import-RequiredCertificates {
+    param(&#91;Parameter(Mandatory)]&#91;string]$CertificatesPath)
+
+    Get-ChildItem -Path $CertificatesPath -Filter "*.cer" -File | ForEach-Object {
+        Write-Host "Importing certificate: $($_.Name)"
+        certutil.exe -addstore -f Root $_.FullName *> $null
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Failed to import certificate: $($_.Name)"
+        }
+    }
+}
+try {
+    $ZipFile = Get-ChildItem -Path $PSScriptRoot -Filter "*.zip" -File |
+               Select-Object -First 1
+
+    if (-not $ZipFile) { throw "No ZIP file found in $PSScriptRoot" }
+
+    Write-Host "Extracting $($ZipFile.Name)..."
+    Expand-Archive -LiteralPath $ZipFile.FullName -DestinationPath $PSScriptRoot -Force -ErrorAction Stop
+
+    $CertificatesPath = Join-Path $PSScriptRoot "Certificates"
+    Import-RequiredCertificates -CertificatesPath $CertificatesPath
+
+    Write-Host "PreScript completed successfully."
+    exit 0
+}
+catch {
+    Write-Host "PreScript failed: $($_.Exception.Message)"
+    exit 1
+}</code></pre>
+
+
+
+<h3 id="h-error-codes-1001-1003-8006-ssms-or-visual-studio-installer-processes-are-running" class="wp-block-heading"><strong>Error Codes 1001, 1003, 8006: SSMS or Visual Studio Installer Processes Are Running</strong></h3>
+
+
+
+<p class="wp-block-paragraph">These error codes may occur when SQL Server Management Studio, or a related Visual Studio Installer process, is already running on the device.</p>
+
+
+
+<p class="wp-block-paragraph">To resolve this issue, configure Conflicting Processes within Patch My PC to close the affected processes before the installation starts. (ex:SSMS.exe):</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://docs.patchmypc.com/patch-my-pc-cloud/deployments/deploy-app/configurations-tab/standard-tools/conflicting-process">Configure Conflicting Process in a Patch My PC Cloud Deployment | Patch My PC documentation</a></li>
+
+
+
+<li><a href="https://docs.patchmypc.com/patch-my-pc-publisher/customizations/list-customizations/manage-conflicting-processes">Manage Conflicting Processes in Patch My PC Publisher | Patch My PC documentation</a></li>
+</ul>
+
+
+
+<h3 id="h-error-codes-5003-8002-1073720687-bootstrapper-failed-to-download-installation-files" class="wp-block-heading"><strong>Error Codes 5003, 8002, -1073720687: Bootstrapper Failed to Download Installation Files</strong></h3>
+
+
+
+<p class="wp-block-paragraph">These errors can occur when the bootstrapper attempts to download content that is not available in the offline package.</p>
+
+
+
+<p class="wp-block-paragraph">Verify that all required workloads, components, and language packs were successfully downloaded when creating the offline layout. If any content is missing, recreate the layout using the appropriate bootstrapper parameters and republish the package.<a id="_msocom_1"></a></p>
+<p>The post <a href="https://patchmypc.com/kb/create-an-offline-package-for-sql-server-management-studio-22-as-a-custom-app/">Create an Offline Package for SQL Server Management Studio 22 as a Custom App</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/kb/create-an-offline-package-for-sql-server-management-studio-22-as-a-custom-app/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Patch My PC Publisher Production Version 3.1.4.0 Released</title>
 		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/#respond</comments>
 		
 		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
 		<pubDate>Thu, 08 Oct 2026 13:37:57 +0000</pubDate>
@@ -72,8 +603,6 @@
 <p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/">Patch My PC Publisher Production Version 3.1.4.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-4-0-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 			</item>
@@ -94,7 +623,7 @@
 
 
 
-<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="212" src="https://patchmypc.com/app/uploads/2026/08/image-66-1024x212.png" alt="" class="wp-image-196482" srcset="https://patchmypc.com/app/uploads/2026/08/image-66-1024x212.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-66-300x62.png 300w, https://patchmypc.com/app/uploads/2026/08/image-66-764x158.png 764w, https://patchmypc.com/app/uploads/2026/08/image-66.png 1040w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="212" src="https://patchmypc.com/app/uploads/2026/08/image-66-1024x212.png" alt="" class="wp-image-196482" srcset="https://patchmypc.com/app/uploads/2026/08/image-66-1024x212.png 1024w, https://patchmypc.com/app/uploads/2026/08/image-66-300x62.png 300w, https://patchmypc.com/app/uploads/2026/08/image-66-764x158.png 764w, https://patchmypc.com/app/uploads/2026/08/image-66.png 1040w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
 
 
 
@@ -2374,294 +2903,5 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		
 		
 			</item>
-		<item>
-		<title>Intune App Inventory From Four Hours to About Five Minutes</title>
-		<link>https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Mon, 21 Sep 2026 15:18:51 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=195168</guid>
-
-					<description><![CDATA[<p>Intune App Inventory no longer has to wait for the regular four hour collection cycle. A new app install can now trigger detection, validation, a fresh inventory run, and a small delta upload within about five minutes.</p>
-<p>The post <a href="https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/">Intune App Inventory From Four Hours to About Five Minutes</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This blog will show how the Device App Inventory Agent now reacts to application changes instead of waiting for the normal collection 4-hour harvest cycle</p>
-
-
-
-<h2 id="h-introduction-to-app-inventory" class="wp-block-heading">Introduction to App Inventory</h2>
-
-
-
-<p class="wp-block-paragraph">App Inventory was already one of the more important recent changes to Intune inventory. It replaced a very limited application view (Discovered Apps) with richer data collected by the Microsoft Device Inventory Agent. What interested me most, though, wasn&#8217;t just the extra columns. It was the architecture behind it.</p>
-
-
-
-<p class="wp-block-paragraph">Device Inventory is turning into an extensible framework. Device Hardware properties were first. Application inventory came next. Registry inventory followed. Each new workload can reuse the same policy model, local storage, harvesting pipeline and upload foundation instead of Microsoft building another standalone Windows agent for every new inventory type.</p>
-
-
-
-<p class="wp-block-paragraph">That architecture now matters for another reason. In the current Device Inventory Agent build I tested, App Inventory no longer has to wait for the normal four-hour collection before it notices a new application. The agent can detect an application change, queue it, validate that something really changed, and start a targeted App Inventory collection on the next five-minute scheduler pass.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>In this lab capture, Firefox was detected at 02:14:48 and the App Inventory upload completed at 02:19:48. That is five minutes from change detection to successful upload.</strong></td></tr></tbody></table></figure>
-
-
-
-<h2 id="h-device-inventory-is-becoming-an-extensible-platform" class="wp-block-heading">Device Inventory is becoming an extensible platform</h2>
-
-
-
-<p class="wp-block-paragraph">When Device Inventory first appeared, it was easy to think of it as Resource Explorer with a newer backend. You selected hardware properties such as BIOS, CPU, storage, TPM, battery or operating system information, and the Device Inventory Agent collected those values.</p>
-
-
-
-<p class="wp-block-paragraph">The newer additions make the bigger design much easier to see. App Inventory added a completely different data source without introducing a separate inventory service. Registry Inventory then did the same thing again. As we described in the Patch My PC registry inventory deep dive, the useful pattern is one extensible agent, multiple collection providers, and one shared transformation and upload foundation.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Related:</strong> <a href="https://patchmypc.com/blog/windows-registry-data-is-coming-to-intune-device-inventory/">Windows Registry Data Is Coming to Intune Device Inventory</a>.</p>
-
-
-
-<p class="wp-block-paragraph">This is why adding application data or registry data is much simpler than it would be in a collection model where every feature owns its own agent. The policy tells the Device Inventory Agent which category to collect. The agent selects the right source, turns the result into inventory entities, stores it locally, and hands it to the same uploader.</p>
-
-
-
-<h2 id="h-app-inventory-was-the-first-big-proof-of-that-model" class="wp-block-heading">App Inventory was the first big proof of that model</h2>
-
-
-
-<p class="wp-block-paragraph">Microsoft App Inventory expands the existing Device Inventory Agent to collect installed application data. Microsoft documents two main sources on Windows. Traditional Win32 applications come from the Windows uninstall registry locations, including per-user installs. Store and MSIX applications come from the Windows package manager.</p>
-
-
-
-<p class="wp-block-paragraph">It collects and merges those two sources into one application inventory. The result is much richer than Discovered Apps. Depending on the properties you select in the Properties Catalog, App Inventory can include architecture, install scope, install location, install date, size, uninstall information, user information, and the platform-specific application identifier.</p>
-
-
-
-<p class="wp-block-paragraph">The other important part is the upload model. The first sync can establish the full state, but later uploads are delta-based. A fresh local collection can contain hundreds of applications while the device only sends the application records that are new, changed, or removed.</p>
-
-
-
-<p class="wp-block-paragraph">For the full deep dive … check <a href="https://www.youtube.com/watch?v=7E1AfcQkH3Q">Microsoft Intune App Inventory Deep Dive Webinar | Better Than Discover Apps?</a></p>
-
-
-
-<h2 id="h-the-remaining-problem-was-freshness" class="wp-block-heading">The remaining problem was freshness</h2>
-
-
-
-<p class="wp-block-paragraph">The original App Inventory experience was already dramatically better than waiting days for Discovered Apps, but it was still fundamentally periodic. On the tested agent, the normal refresh is 240 minutes. The log confirms the same cadence after a scheduled run: a collection finishing at 02:25 schedules the next normal collection for 06:25.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>02:25:33&nbsp; Next collection occurs at 06:25:33<br><br>Normal collection cadence: 4 hours</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">That means timing mattered. If an application appeared just after a normal inventory run, the device could know nothing about it until the next periodic refresh. Microsoft public documentation currently describes App Inventory as running multiple times per day with the MMP C check-in cycle. That still describes the normal path, but the current client now has another path for application changes.</p>
-
-
-
-<h2 id="h-what-changed-the-agent-can-react-to-an-application-install" class="wp-block-heading">What changed: the agent can react to an application install</h2>
-
-
-
-<p class="wp-block-paragraph">The new behavior is event-driven. The agent continuously monitors Windows locations that change when traditional or packaged applications are installed or removed. When Windows signals a change, the agent records an application event and puts it into a pending queue.</p>
-
-
-
-<p class="wp-block-paragraph">It does not immediately trust that signal. Installers are noisy, and one installation can cause several registry changes. The agent first filters rapid duplicate notifications, then waits for the next scheduler pass. On this build, that scheduler checks pending work every five minutes.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1672" height="941" src="https://patchmypc.com/app/uploads/2026/09/1-1.png" alt="Figure 1. Simplified flow from application change to delta upload." class="wp-image-195174" style="aspect-ratio:1.77831715210356;width:1099px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1-1.png 1672w, https://patchmypc.com/app/uploads/2026/09/1-1-300x169.png 300w, https://patchmypc.com/app/uploads/2026/09/1-1-1024x576.png 1024w, https://patchmypc.com/app/uploads/2026/09/1-1-768x432.png 768w, https://patchmypc.com/app/uploads/2026/09/1-1-1536x864.png 1536w" sizes="(max-width: 1672px) 100vw, 1672px" /></figure>
-
-
-
-<h2 id="h-firefox-at-02-14-the-log-tells-the-whole-story" class="wp-block-heading">Firefox at 02:14: the log tells the whole story</h2>
-
-
-
-<p class="wp-block-paragraph">For the test, Firefox was installed at around 02:14. This was the packaged Firefox build, so Windows updated the per user AppX/MSIX package repository. The Device Inventory Agent noticed that change almost immediately.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Time</strong></td><td><strong>What happened</strong></td><td><strong>Why it matters</strong></td></tr></thead><tbody><tr><td><strong>02:14:48</strong></td><td>Application change detected and queued.</td><td>Detection is immediate. The agent does not wait four hours before noticing the change.</td></tr><tr><td><strong>02:19:11</strong></td><td>Firefox is validated as a real addition.</td><td>The next scheduler pass compares the old and current application state before collecting.</td></tr><tr><td><strong>02:19:11</strong></td><td>Application Inventory collection starts.</td><td>Only the App Inventory workload is targeted and its cached inventory is invalidated.</td></tr><tr><td><strong>02:19:46</strong></td><td>A fresh merged application inventory is ready.</td><td>The device rebuilds the local inventory from registry and package sources.</td></tr><tr><td><strong>02:19:47</strong></td><td>One App Inventory upload request is built.</td><td>The full local harvest is reduced to the delta that actually needs to be sent.</td></tr><tr><td><strong>02:19:48</strong></td><td>App Inventory upload succeeds.</td><td>Five minutes after detection, the changed application state is uploaded.</td></tr></tbody></table></figure>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>02:14:48&nbsp; Application change detected via AppX/MSIX<br>02:14:48&nbsp; Enqueued collection event: ApplicationEvent<br>02:19:11&nbsp; Validated changes for AppX/MSIX: Added: Mozilla Firefox<br>02:19:11&nbsp; Starting collection run due to trigger event(s): ApplicationEvent<br>02:19:47&nbsp; Returning 1 upload data requests<br>02:19:48&nbsp; Data successfully uploaded for App Inventory</td></tr></tbody></table></figure>
-
-
-
-<h3 id="h-step-1-detect-first-collect-later" class="wp-block-heading">Step 1: detect first, collect later</h3>
-
-
-
-<p class="wp-block-paragraph">The first part of the design is deliberately cheap. The agent watches the application registration locations instead of repeatedly rebuilding the entire app inventory just to see whether something changed. For Win32 applications, that means the uninstall locations. For AppX and MSIX it means the package registration locations.</p>
-
-
-
-<p class="wp-block-paragraph">When Windows reports a change, the agent logs it and queues an application event. Rapid follow-up changes are suppressed for a short period, so one noisy installer does not create a storm of collection runs. The important point is that detection and collection are separate. Detecting a registry or package change only says something might have happened.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1672" height="941" src="https://patchmypc.com/app/uploads/2026/09/2-1.png" alt="" class="wp-image-195175" style="aspect-ratio:1.777120315581854;width:901px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/2-1.png 1672w, https://patchmypc.com/app/uploads/2026/09/2-1-300x169.png 300w, https://patchmypc.com/app/uploads/2026/09/2-1-1024x576.png 1024w, https://patchmypc.com/app/uploads/2026/09/2-1-768x432.png 768w, https://patchmypc.com/app/uploads/2026/09/2-1-1536x864.png 1536w" sizes="(max-width: 1672px) 100vw, 1672px" /></figure>
-
-
-
-<p class="wp-block-paragraph"><em>Figure 2. Application changes are detected quickly, but the event is queued for later validation.</em></p>
-
-
-
-<h3 id="h-step-2-validate-that-an-application-really-changed" class="wp-block-heading">Step 2: validate that an application really changed</h3>
-
-
-
-<p class="wp-block-paragraph">On the next scheduler pass, the pending event is validated against the application state the agent previously stored. This prevents a registry notification from automatically becoming an inventory upload. The device compares the previous snapshot with what is present now and continues only if it can prove that an application was added or removed.</p>
-
-
-
-<p class="wp-block-paragraph">That is exactly what happened with Firefox. At 02:19:11, the log moves from a generic AppX/MSIX change to a concrete result: Mozilla Firefox was added. Only then does the agent allow the App Inventory collection to proceed.</p>
-
-
-
-<p class="wp-block-paragraph">There is also a cooldown around triggered collections. In the same log, another application change was validated five minutes later, but the agent reported that only five minutes had elapsed and ten minutes were required at the current cooldown level. The event was not thrown away. It remained pending for retry.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>02:24:48&nbsp; Trigger &#8230; validated changes, collection will proceed<br>02:24:48&nbsp; Cooldown active: 5.0 min elapsed, need 10 min<br>02:24:48&nbsp; Events remain pending for retry</td></tr></tbody></table></figure>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1672" height="941" src="https://patchmypc.com/app/uploads/2026/09/3-1.png" alt="Figure 3. The pending event is validated before the agent starts another application inventory collection. The numeric counts shown are from this lab run, not fixed product limits." class="wp-image-195176" style="aspect-ratio:1.7767527675276753;width:963px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/3-1.png 1672w, https://patchmypc.com/app/uploads/2026/09/3-1-300x169.png 300w, https://patchmypc.com/app/uploads/2026/09/3-1-1024x576.png 1024w, https://patchmypc.com/app/uploads/2026/09/3-1-768x432.png 768w, https://patchmypc.com/app/uploads/2026/09/3-1-1536x864.png 1536w" sizes="(max-width: 1672px) 100vw, 1672px" /></figure>
-
-
-
-<h3 id="h-step-3-refresh-app-inventory-without-moving-the-normal-timer" class="wp-block-heading">Step 3: refresh App Inventory without moving the normal timer</h3>
-
-
-
-<p class="wp-block-paragraph">Once the trigger is accepted, the agent no longer runs for every Device Inventory category. The collection is filtered to Application Inventory. It also invalidates the existing merged application cache first, which is the key to freshness. The next App Inventory pass must rebuild the local application state instead of reusing the older cached result.</p>
-
-
-
-<p class="wp-block-paragraph">The normal scheduled inventory timer is left alone. After the Firefox-triggered run, the log explicitly says the timer was not reset, and the already scheduled collection remained in place. This gives the agent two paths at the same time: the normal periodic collection and a targeted application change path.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>02:19:11&nbsp; Starting collection run due to trigger event(s): ApplicationEvent (filtered=True)<br>02:19:11&nbsp; Invalidated app inventory cache for pending ApplicationEvent trigger<br>02:19:48&nbsp; Trigger collection recorded: 1/30 today, backoff level 0<br>02:19:48&nbsp; Timer NOT reset &#8211; next scheduled collection remains at 02:24:10</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">The fresh App Inventory pass then does what App Inventory already did before this trigger existed. It collects Win32 application data from registry-based sources, collects packaged applications through the Windows Package Manager, merges the results, and writes the current state to the shared inventory database.</p>
-
-
-
-<h3 id="h-step-4-a-full-local-harvest-can-still-become-a-tiny-upload" class="wp-block-heading">Step 4: a full local harvest can still become a tiny upload</h3>
-
-
-
-<p class="wp-block-paragraph">The best part of the design is what happens after the fresh collection. Triggered collection does not mean the device uploads its entire application list every five minutes. The uploader compares the current application entities with the state it already knows about and builds only the requests needed for the delta.</p>
-
-
-
-<p class="wp-block-paragraph">In this Firefox test, the fresh local harvest contained 502 application entities while the uploader had 501 existing application states. The result was one App Inventory upload request. The log never prints the application name in that request, so I wouldn&#8217;t claim the request payload line alone proves the entity is Firefox. But the sequence is very strong: Firefox is the validated addition, the local application count increases by one, and one changed entity is uploaded immediately afterward.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>02:19:47&nbsp; Known application states: 501<br>02:19:47&nbsp; Current application entities: 502<br>02:19:47&nbsp; Returning 1 upload data requests<br>02:19:47&nbsp; Sending 1 app inventory requests to service<br>02:19:48&nbsp; Data successfully uploaded for App Inventory</td></tr></tbody></table></figure>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1672" height="941" src="https://patchmypc.com/app/uploads/2026/09/4-1.png" alt="Figure 4. The local collection can be large while the network upload contains only the changed application data. Counts in the diagram are from this specific lab capture." class="wp-image-195177" style="aspect-ratio:1.7766143106457242;width:1018px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/4-1.png 1672w, https://patchmypc.com/app/uploads/2026/09/4-1-300x169.png 300w, https://patchmypc.com/app/uploads/2026/09/4-1-1024x576.png 1024w, https://patchmypc.com/app/uploads/2026/09/4-1-768x432.png 768w, https://patchmypc.com/app/uploads/2026/09/4-1-1536x864.png 1536w" sizes="(max-width: 1672px) 100vw, 1672px" /></figure>
-
-
-
-<h2 id="h-this-is-not-simply-a-five-minute-full-app-inventory-poll" class="wp-block-heading">This is not simply a five-minute full App inventory poll</h2>
-
-
-
-<p class="wp-block-paragraph">That distinction matters. A five-minute full application scan and upload loop would be wasteful. What we are seeing is much more controlled. Change detection is lightweight. Validation happens before collection. Triggered collections are throttled. The collection is limited to App Inventory. The cache is refreshed only when necessary. The uploader then sends a delta instead of the whole local state.</p>
-
-
-
-<p class="wp-block-paragraph">The agent also keeps safety rails around the trigger. Rapid duplicate events are suppressed. Triggered collections have a cooldown. The log shows a daily trigger counter and backoff level, and a triggered run does not reset the normal scheduled collection. Those controls are what make an event-driven inventory path practical on a managed Windows fleet.</p>
-
-
-
-<h2 id="h-what-this-means-for-app-inventory" class="wp-block-heading">What this means for App Inventory</h2>
-
-
-
-<p class="wp-block-paragraph">The change solves one of the most visible gaps in App Inventory: data freshness after an application install or removal. The normal four-hour path can remain as the safety net, but an application change no longer has to wait for that timer. In the lab capture, the application was detected immediately, validated on the next five-minute scheduler pass, and uploaded a few seconds later.</p>
-
-
-
-<p class="wp-block-paragraph">It also reinforces the larger Device Inventory story. Application inventory, hardware inventory, and registry inventory are not isolated features. They run as workloads on the same extensible client foundation. Once that foundation can react to events, Microsoft can improve freshness for a specific workload without redesigning the complete inventory stack.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>The important wording is “about five minutes”, not “exactly five minutes”. The event is processed on the next scheduler pass, so the actual delay depends on when the application change occurs relative to that cycle.</strong></td></tr></tbody></table></figure>
-
-
-
-<h2 id="h-one-important-caveat-this-is-ahead-of-the-public-documentation" class="wp-block-heading">One important caveat: this is ahead of the public documentation</h2>
-
-
-
-<p class="wp-block-paragraph">Microsoft documentation currently says App Inventory collection runs multiple times per day and is triggered with the MMP C sync and check-in cycle. It does not currently document this application change trigger or the five-minute scheduler behavior.</p>
-
-
-
-<p class="wp-block-paragraph">The behavior described here comes from the current Device Inventory Agent package and the matching Harvester log captured during a real Firefox install. The client also uses flighting, so I would treat this as current client behavior that Microsoft can still control or roll out, rather than assume every tenant and every device already behaves identically.</p>
-
-
-
-<p class="wp-block-paragraph">That is also why I would not replace “multiple times per day” in operational documentation with a hard five-minute SLA. What we can say from this test is more useful anyway: the agent now has an event-driven application change path that can get new App Inventory data uploaded on the next five-minute scheduler pass instead of relying only on the normal four-hour collection.</p>
-
-
-
-<h2 id="h-the-log-lines-that-tell-you-where-the-flow-stopped" class="wp-block-heading">The log lines that tell you where the flow stopped</h2>
-
-
-
-<p class="wp-block-paragraph">If you want to validate the same behavior on a device, the Harvester log gives you a clean set of breadcrumbs. Start with the application change line. Then look for the queued event, validation, the triggered Application Inventory run, cache invalidation, and finally the App Inventory upload result.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>Application change detected via &#8230;<br>Enqueued collection event: ApplicationEvent &#8230;<br>Validated changes &#8230; Added / Removed &#8230;<br>Starting collection run due to trigger event(s): ApplicationEvent<br>Invalidated app inventory cache &#8230;<br>Returning &#8230; upload data requests<br>Data successfully uploaded for App Inventory</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">If validation succeeds but the collection does not start, check for the cooldown message. If the collection runs but nothing is uploaded, that can simply mean the fresh inventory matches the state already known to the uploader.</p>
-
-
-
-<h2 id="h-final-thoughts" class="wp-block-heading">Final thoughts</h2>
-
-
-
-<p class="wp-block-paragraph">App Inventory already showed why the Device Inventory Agent is more interesting than its name suggests. Registry Inventory made the extensibility even clearer. This application change trigger is the next logical step: keep the shared inventory foundation, but stop making every data source depend only on a periodic timer.</p>
-
-
-
-<p class="wp-block-paragraph">For application inventory, that turns a four-hour freshness window into something that can react in minutes without turning every five-minute cycle into a full upload. Detect the change, prove it is real, refresh only what is needed and send only the delta. That is a much better fit for the kind of application visibility Intune is trying to become.</p>
-
-
-
-<p class="wp-block-paragraph">Please Note: This behavior is currently controlled through service flighting <strong><a href="https://patchmypc.com/blog/how-controlled-feature-rollout-actually-works/">(Controlled Feature Rollout)</a></strong>, so it may not yet be enabled for every tenant.</p>
-<p>The post <a href="https://patchmypc.com/blog/intune-app-inventory-from-four-hours-to-about-five-minutes/">Intune App Inventory From Four Hours to About Five Minutes</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-		<media:content url="https://patchmypc.com/app/uploads/2026/09/Intune-App-Inventory-5-minutes-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/Intune-App-Inventory-5-minutes-300x169.png" width="300" height="169" /></media:content>
-	</item>
 	</channel>
 </rss>
