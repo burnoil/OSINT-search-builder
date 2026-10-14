@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Fri, 09 Oct 2026 15:45:40 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 14 Oct 2026 18:55:47 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,47 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Production Version 3.1.10.0 Released</title>
+		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Wed, 14 Oct 2026 18:54:26 +0000</pubDate>
+				<category><![CDATA[Production Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=196860</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Fixes</p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/">Patch My PC Publisher Production Version 3.1.10.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<p class="wp-block-paragraph">This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&nbsp;<strong><a href="https://patchmypc.com/publishing-service-setup-documentation">MSI installer</a></strong>.</p>
+
+
+
+<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Ensure the Publisher respects the &#8216;Enforce Timestamping&#8217; option when publishing updates to WSUS.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/">Patch My PC Publisher Production Version 3.1.10.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Create an Offline Package for SQL Server Management Studio 22 as a Custom App</title>
 		<link>https://patchmypc.com/kb/create-an-offline-package-for-sql-server-management-studio-22-as-a-custom-app/?utm_term=rss</link>
 		
@@ -2802,103 +2843,5 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/07/Autopilot-Required-Apps-No-Longer-Need-to-Wait-60-Minutes-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/07/Autopilot-Required-Apps-No-Longer-Need-to-Wait-60-Minutes-300x169.png" width="300" height="169" /></media:content>
 	</item>
-		<item>
-		<title>Patch My PC Publisher Preview Version 3.1.0.462 Released</title>
-		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
-		<pubDate>Fri, 25 Sep 2026 20:05:07 +0000</pubDate>
-				<category><![CDATA[Preview Release]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=195546</guid>
-
-					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Features Improvements Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/">Patch My PC Publisher Preview Version 3.1.0.462 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
-
-
-
-<h1 id="h-features" class="wp-block-heading">Features</h1>
-
-
-
-<ul class="wp-block-list">
-<li>Allow content distribution overrides by vendor and product.</li>
-</ul>
-
-
-
-<h1 id="h-improvements" class="wp-block-heading">Improvements</h1>
-
-
-
-<ul class="wp-block-list">
-<li>Ongoing improvements to accessibility.</li>
-
-
-
-<li>Warn administrators when All Vendors assignment changes will overwrite product-level assignments</li>
-
-
-
-<li>Custom applications now update their name and appropriate metadata when the name is changed in the cloud portal. </li>
-
-
-
-<li>Add version column to package info view.</li>
-
-
-
-<li>Add filter in the publisher to show apps that have dependencies.</li>
-
-
-
-<li>Prevent deployment and redeployment of Custom Apps with missing files in Publisher.</li>
-</ul>
-
-
-
-<h1 id="h-fixes" class="wp-block-heading">Fixes</h1>
-
-
-
-<ul class="wp-block-list">
-<li>WSUS Options page throwing false negative errors after auto upgrade.</li>
-
-
-
-<li>Fixed a bug causing Publisher to fail to sign updates after new certificate added in Publisher UI.</li>
-
-
-
-<li>The Slack logo did not display clearly in Webhook tab in dark theme.</li>
-
-
-
-<li>All Vendors checkbox incorrectly displays indeterminate state in Publisher when no apps are selected.</li>
-
-
-
-<li>Vendor checkbox did not reflect selected child product after enabling dependencies that apply a filter.</li>
-
-
-
-<li>Test Email fails with &#8220;Sequence contains no matching element&#8221; when Use existing app registration is checked.</li>
-
-
-
-<li>Cloud deployment indicator for coexistence were not displayed for public apps on Publisher.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-1-0-462-released/">Patch My PC Publisher Preview Version 3.1.0.462 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-			</item>
 	</channel>
 </rss>
