@@ -10,9 +10,17 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Thu, 15 Oct 2026 08:16:54 -0500</pubDate>
+    <pubDate>Thu, 15 Oct 2026 13:09:40 -0500</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-26-757: (0Day) Telegram rlottie Numeric Truncation Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30207</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-757/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Telegram. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.0. The following CVEs are assigned: CVE-2026-111105.]]></description>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 -0500</pubDate>
+    </item>
     
     <item>
       <title><![CDATA[ZDI-26-756: (0Day) Genesis World load_checkpoint Deserialization of Untrusted Data Remote Code Execution Vulnerability]]></title>
@@ -1603,14 +1611,6 @@
       <guid isPermaLink="false">ZDI-CAN-28460</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-558/</link>
       <description><![CDATA[This vulnerability allows network-adjacent attackers to bypass certificate validation for OTA updates on affected installations of Amazon Smart Plug. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.8.]]></description>
-      <pubDate>Wed, 12 Aug 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-557: (Pwn2Own) Amazon Smart Plug Insecure Fallback Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28367</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-557/</link>
-      <description><![CDATA[This vulnerability allows network-adjacent attackers to disclose sensitive information on affected installations of Amazon Smart Plug. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 4.3.]]></description>
       <pubDate>Wed, 12 Aug 2026 00:00:00 -0500</pubDate>
     </item>
     
