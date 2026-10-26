@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Wed, 14 Oct 2026 18:55:47 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 26 Oct 2026 20:22:05 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,383 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Intune STIG Audit: What Happens After You Click Create</title>
+		<link>https://patchmypc.com/blog/intune-stig-audit-what-happens-after-you-click-create/?utm_term=rss</link>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Mon, 26 Oct 2026 20:22:04 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=198997</guid>
+
+					<description><![CDATA[<p>What happens after you create a STIG audit policy in Intune? Follow the policy to Windows, see how the Device Inventory Agent runs the checks, and trace the results back to Intune.</p>
+<p>The post <a href="https://patchmypc.com/blog/intune-stig-audit-what-happens-after-you-click-create/">Intune STIG Audit: What Happens After You Click Create</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">A security baseline normally tells Windows how it should be configured. The STIG Audit baseline asks a different question: how is this device configured right now?</p>
+
+
+
+<p class="wp-block-paragraph">It compares the device against the DISA benchmark and reports the results in Intune. It does not change the settings it checks. That makes it an assessment, not another hardening policy. </p>
+
+
+
+<p class="wp-block-paragraph">The feature is now showing up in commercial tenants too, including mine. Creating the profile is straightforward. I wanted to see what happened afterwards: how the audit reaches Windows, which component runs the checks, and how the results make their way back to Intune.</p>
+
+
+
+<h2 id="h-what-is-stig" class="wp-block-heading">What is STIG?</h2>
+
+
+
+<p class="wp-block-paragraph">STIG stands for Security Technical Implementation Guide. DISA, the Defense Information Systems Agency, publishes these guides to define security requirements for products such as Windows. The Windows 11 STIG covers areas including account policies, encryption, audit logging, services, user rights and security options.</p>
+
+
+
+<p class="wp-block-paragraph">Think of it as a set of checks against a defined security standard. Does the device meet the required configuration? If it does not, which requirement is missing? Rules have reference IDs and severity categories. CAT I is high severity, CAT II is medium and CAT III is low. Those references let you connect a finding in the report to the requirement it represents.</p>
+
+
+
+<p class="wp-block-paragraph">The automated assessment uses a SCAP benchmark, the machine readable content used to run the checks. Not every STIG requirement can be assessed automatically. Manual requirements still need a separate review. </p>
+
+
+
+<h2 id="h-what-the-intune-stig-baseline-actually-does" class="wp-block-heading">What the Intune Stig baseline actually does</h2>
+
+
+
+<p class="wp-block-paragraph">The baseline compares the expected configuration in the benchmark with the configuration found on the device. Windows performs the local evaluation, and Intune provides the resulting report.</p>
+
+
+
+<p class="wp-block-paragraph">DISA benchmark + Current Windows configuration<br>↓<br>Local STIG evaluation<br>↓<br>Intune Audit report</p>
+
+
+
+<p class="wp-block-paragraph">For example, a rule can check whether a required security setting is enabled. If the setting does not meet the requirement, the audit reports a finding. It does not enable the setting for you. Configuration changes still belong in Settings Catalog or another suitable management policy. </p>
+
+
+
+<p class="wp-block-paragraph">That is the distinction to keep in mind throughout this process: <strong>the audit checks Windows; it does not harden Windows.</strong></p>
+
+
+
+<h2 id="h-creating-the-stig-audit-profile" class="wp-block-heading">Creating the STIG audit profile</h2>
+
+
+
+<p class="wp-block-paragraph">In the Intune admin center, open <strong>Endpoint security → Security baselines</strong> and select <strong>Microsoft Windows 11 STIG SCAP Benchmark</strong>. Choose <strong>Create profile</strong> and give it a useful name, such as Windows 11 STIG audit. </p>
+
+
+
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="194" src="https://patchmypc.com/app/uploads/2026/10/image-36-1024x194.png" alt="" class="wp-image-199005" srcset="https://patchmypc.com/app/uploads/2026/10/image-36-1024x194.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-36-300x57.png 300w, https://patchmypc.com/app/uploads/2026/10/image-36-766x145.png 766w, https://patchmypc.com/app/uploads/2026/10/image-36.png 1336w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The Configuration settings page is different from a normal baseline. There are no individual rules to choose or expected values to change. The profile enables auditing of the settings included in the baseline. </p>
+
+
+
+<p class="wp-block-paragraph">Add scope tags where needed, select the device groups under Assignments, and finish with Review + create. I would start with a small group so there are fewer devices and findings to follow during the first run. </p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="821" height="256" src="https://patchmypc.com/app/uploads/2026/10/image-7.jpg" alt="" class="wp-image-198998" style="aspect-ratio:3.204878048780488;width:657px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-7.jpg 821w, https://patchmypc.com/app/uploads/2026/10/image-7-300x94.png 300w, https://patchmypc.com/app/uploads/2026/10/image-7-766x239.png 766w" sizes="(max-width: 821px) 100vw, 821px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Create the profile, assign devices, then open the Audit report. There are no individual audit rules to configure. Once the profile exists, open <strong>Audit report</strong> and select <strong>Generate</strong>. That is the admin setup. It is not a sign that the device has already finished the assessment. </p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="865" height="307" src="https://patchmypc.com/app/uploads/2026/10/image-37.png" alt="" class="wp-image-199006" srcset="https://patchmypc.com/app/uploads/2026/10/image-37.png 865w, https://patchmypc.com/app/uploads/2026/10/image-37-300x106.png 300w, https://patchmypc.com/app/uploads/2026/10/image-37-766x272.png 766w" sizes="(max-width: 865px) 100vw, 865px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The next part happens on Windows.</p>
+
+
+
+<h2 id="h-what-happens-after-you-created-the-stig-audit" class="wp-block-heading">What happens after you created the Stig Audit?</h2>
+
+
+
+<p class="wp-block-paragraph">The flow I captured was: Intune delivers the audit definition, Windows hands it to the <strong><a href="https://patchmypc.com/blog/windows-registry-data-is-coming-to-intune-device-inventory/">Device Inventory Agent,</a></strong> the agent evaluates the rules, and Windows returns the status during a later management session. </p>
+
+
+
+<p class="wp-block-paragraph">The examples below come from separate lab captures. They show the same components and operations, but their timestamps should not be combined into one continuous run.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="828" height="733" src="https://patchmypc.com/app/uploads/2026/10/image-34.png" alt="" class="wp-image-199001" style="aspect-ratio:1.129692832764505;width:662px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-34.png 828w, https://patchmypc.com/app/uploads/2026/10/image-34-300x266.png 300w, https://patchmypc.com/app/uploads/2026/10/image-34-767x679.png 767w" sizes="(max-width: 828px) 100vw, 828px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The full flow from profile assignment to the Audit report. The numbered headings below follow the same nine steps. </p>
+
+
+
+<h3 id="h-steps-1-and-2-from-stig-assignment-to-notification" class="wp-block-heading">Steps 1 and 2: From STIG assignment to notification</h3>
+
+
+
+<p class="wp-block-paragraph">In the delivery trace, Windows received a WNS notification. The DeviceManagement event log recorded the notification being parsed, followed by the start of an OMA DM management session with PushRouterOrigin 0x7. This was the MMP C path used in the capture.</p>
+
+
+
+<p class="wp-block-paragraph">The notification did not contain the STIG benchmark. It prompted Windows to contact Intune. The management session then retrieved the work waiting for the device. </p>
+
+
+
+<p class="wp-block-paragraph">That is the first separation: notifying the device is not the same as running the audit.</p>
+
+
+
+<h3 id="h-step-3-windc-accepts-the-audit-stig-documents" class="wp-block-heading">Step 3: WinDC accepts the audit  STIG documents</h3>
+
+
+
+<p class="wp-block-paragraph">The commands targeted <a href="https://learn.microsoft.com/en-us/windows/client-management/declared-configuration"><strong>Windows Declared Configuration</strong>, or <strong>WinDC</strong></a>. Two document paths were involved: one for the complete configuration and one for the inventory request. </p>
+
+
+
+<p class="wp-block-paragraph">./Device/Vendor/MSFT/DeclaredConfiguration/Host/Complete/Documents/&lt;DocId&gt;/Document<br>./Device/Vendor/MSFT/DeclaredConfiguration/Host/Inventory/Documents/&lt;DocId&gt;/Document</p>
+
+
+
+<p class="wp-block-paragraph">In this audit, the Complete document carried the signed audit definition. The Inventory document identified the setting reports Intune wanted Windows to return.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft documents that the Declared Configuration stack validates the document and processes it asynchronously. It can return control to the management session before the requested work has finished. So a successful response at this point means Windows accepted the document. <strong>It does not mean all STIG checks have completed.</strong></p>
+
+
+
+<h3 id="h-step-4-the-device-inventory-agent-takes-over" class="wp-block-heading">Step 4: The Device Inventory Agent takes over</h3>
+
+
+
+<p class="wp-block-paragraph">The next useful evidence was in <strong>InventoryAdaptor.log</strong>. The adaptor parsed the settings, connected to the Inventory Service and called NotifyPolicyChange. The captured operation completed successfully. </p>
+
+
+
+<p class="wp-block-paragraph">Parsed 216 Settings<br>Connecting to InventoryService pipe<br>NotifyPolicyChange call succeeded<br>Operation=SET&nbsp; Result=0x00000000&nbsp; MIResult=0x00000000</p>
+
+
+
+<p class="wp-block-paragraph">The component evaluating the rules was the <strong>Microsoft Device Inventory Agent</strong>. WinDC delivered the audit work to it; the agent performed the collection and validation. [5]</p>
+
+
+
+<p class="wp-block-paragraph">That also explains why the name Inventory appears throughout the trace. This is not an app installation. The agent is collecting security configuration and comparing it with the audit definition.</p>
+
+
+
+<h3 id="h-step-5-the-local-stig-collection-runs-separately" class="wp-block-heading">Step 5: The local STIG collection runs separately</h3>
+
+
+
+<p class="wp-block-paragraph">In one collection trace, about four minutes passed between the completed management command and the start of the collection. The harvester then recorded a PolicyChange trigger. [5]</p>
+
+
+
+<p class="wp-block-paragraph">Starting collection run due to trigger event PolicyChange</p>
+
+
+
+<p class="wp-block-paragraph">A request for results before that collection had finished could still read the previous cached state. Receiving the policy and evaluating it were separate operations. [5]</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="828" height="630" src="https://patchmypc.com/app/uploads/2026/10/image-33.png" alt="" class="wp-image-199000" style="aspect-ratio:1.3134920634920635;width:662px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-33.png 828w, https://patchmypc.com/app/uploads/2026/10/image-33-300x228.png 300w, https://patchmypc.com/app/uploads/2026/10/image-33-768x584.png 768w" sizes="(max-width: 828px) 100vw, 828px" /></figure>
+
+
+
+<p class="wp-block-paragraph">A separate device trace: policy acceptance, local collection and result retrieval happen at different times. These are capture timestamps, not fixed service intervals.</p>
+
+
+
+<p class="wp-block-paragraph">In that trace, pressing Sync did not immediately rerun secedit and auditpol. The management session read the cached result, while the Inventory Agent handled the collection separately. That is what the capture showed, rather than a promise about every possible trigger or agent version. </p>
+
+
+
+<h3 id="h-step-5-continued-what-the-agent-reads-on-windows" class="wp-block-heading">Step 5 continued: What the agent reads on Windows</h3>
+
+
+
+<p class="wp-block-paragraph">The audit definition describes how each setting should be collected and validated. In the captured run, the agent used registry reads, WMI, a local security policy export and an audit policy query. </p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="828" height="451" src="https://patchmypc.com/app/uploads/2026/10/image-32.png" alt="" class="wp-image-198999" style="aspect-ratio:1.8337950138504155;width:662px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-32.png 828w, https://patchmypc.com/app/uploads/2026/10/image-32-300x163.png 300w, https://patchmypc.com/app/uploads/2026/10/image-32-767x418.png 767w" sizes="(max-width: 828px) 100vw, 828px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The four collection sources and the local status cache. The 36 fail / 20 error split is a local interpretation of the 56 validation failures in this capture, not a separate Intune report count. </p>
+
+
+
+<p class="wp-block-paragraph">Registry reads and WMI supplied Windows settings and device state. For local security policy, the agent invoked secedit. For advanced audit policy, it invoked auditpol: </p>
+
+
+
+<p class="wp-block-paragraph">secedit /export /cfg &lt;temporary file&gt;<br>auditpol /get /category:*</p>
+
+
+
+<p class="wp-block-paragraph">It did not start a new process for every rule that needed the same information. In this run, the agent reused cached command output. One secedit export and one auditpol query supplied the command based checks. </p>
+
+
+
+<p class="wp-block-paragraph">At the end, the audit portion of the log reported: </p>
+
+
+
+<p class="wp-block-paragraph">Audit: 150 Success, 56 Validation Failure, 10 Not Applicable</p>
+
+
+
+<p class="wp-block-paragraph">Those are the harvester’s categories for 216 processed settings. They are not a count of compliant devices. The Validation Failure entries included both failed comparisons and problems parsing or evaluating collected data. That distinction matters when troubleshooting. A rule finding a value that does not meet the benchmark is different from a rule that could not be evaluated reliably.</p>
+
+
+
+<h3 id="h-step-6-windows-keeps-the-result-until-intune-asks-for-it" class="wp-block-heading">Step 6: Windows keeps the result until Intune asks for it</h3>
+
+
+
+<p class="wp-block-paragraph">The device stores the status locally before it is returned to Intune. In this lab, the local report entries were under: HKLM\SOFTWARE\Microsoft\DeviceInventory\Reports</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="807" height="326" src="https://patchmypc.com/app/uploads/2026/10/image-38.png" alt="" class="wp-image-199011" srcset="https://patchmypc.com/app/uploads/2026/10/image-38.png 807w, https://patchmypc.com/app/uploads/2026/10/image-38-300x121.png 300w, https://patchmypc.com/app/uploads/2026/10/image-38-767x310.png 767w" sizes="(max-width: 807px) 100vw, 807px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The STIG entries used the same setting identifiers seen in Graph, with status information for the adaptor, harvester and uploader. This is an observed implementation detail, not something administrators need to export or modify to use the baseline.  The important part is that the result already exists on Windows. Intune can retrieve that cached status during a later management session.</p>
+
+
+
+<h3 id="h-steps-7-and-8-the-status-returns-through-windc" class="wp-block-heading">Steps 7 and 8: The status returns through WinDC</h3>
+
+
+
+<p class="wp-block-paragraph">The STIG return path in the capture was different from the agent’s normal hardware and application inventory upload. Intune requested the Declared Configuration inventory result document through the management channel. </p>
+
+
+
+<p class="wp-block-paragraph">GET ./Device/Vendor/MSFT/DeclaredConfiguration/Host/Inventory/Results/&lt;DocId&gt;/Document</p>
+
+
+
+<p class="wp-block-paragraph">The device returned a successful SyncML response and a payload containing the setting identifiers together with AdapterStatus, HarvesterStatus and UploaderStatus. </p>
+
+
+
+<p class="wp-block-paragraph">This is why I would not troubleshoot an empty STIG report solely by looking at the ordinary inventory upload. In the captured flow, the audit status came back through the WinDC result document. The device has now returned its result. There is still one more stage before it becomes useful in the portal.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="828" height="258" src="https://patchmypc.com/app/uploads/2026/10/image-31.png" alt="" class="wp-image-199002" style="aspect-ratio:3.2135922330097086;width:662px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-31.png 828w, https://patchmypc.com/app/uploads/2026/10/image-31-300x93.png 300w, https://patchmypc.com/app/uploads/2026/10/image-31-767x239.png 767w" sizes="(max-width: 828px) 100vw, 828px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Local status returns through the management channel. Intune reporting can make the data visible later. </p>
+
+
+
+<h3 id="h-step-9-give-intune-reporting-time" class="wp-block-heading">Step 9: Give Intune reporting time</h3>
+
+
+
+<p class="wp-block-paragraph"><strong>Returned to Intune does not mean immediately visible in the Audit report.</strong> The result still has to become available to the reporting service. Microsoft allows up to 24 hours for initial results; later updates can lag by one or two device checkin cycles. </p>
+
+
+
+<p class="wp-block-paragraph">In my portal test, I created the profile at 12:30 UTC on 13 October 2026. The report was still empty at 18:52 UTC. When I checked again the following morning, at 08:48 CEST on 14 October, it showed 216 items. </p>
+
+
+
+<p class="wp-block-paragraph">That is roughly 18 hours from profile creation to my populated report check, not proof of an 18 hour processing delay. I did not observe the exact moment the data became available. It appeared between the last empty check and the next morning’s check.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="822" height="561" src="https://patchmypc.com/app/uploads/2026/10/image-35.png" alt="" class="wp-image-199003" style="aspect-ratio:1.465478841870824;width:658px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-35.png 822w, https://patchmypc.com/app/uploads/2026/10/image-35-300x205.png 300w, https://patchmypc.com/app/uploads/2026/10/image-35-768x524.png 768w" sizes="(max-width: 822px) 100vw, 822px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The Intune Audit report on 14 October 2026, showing 216 items. This screenshot establishes that the rule table populated; it does not show the device result details.</p>
+
+
+
+<p class="wp-block-paragraph">Generate again refreshes the report from the latest available reporting data. It does not start a new local audit or make a recent device result appear instantly. The practical point is simple: after Windows has returned the audit status, allow time for the data to become visible and accessible in Intune. An initially empty report is not, by itself, evidence that the device failed to run the audit.</p>
+
+
+
+<h2 id="h-reading-the-audit-report" class="wp-block-heading">Reading the Audit report</h2>
+
+
+
+<p class="wp-block-paragraph">The summary lists each rule, its reference ID, severity and Success devices count. That count is for the individual check, not the whole baseline. Open a rule’s device count to inspect device results. Pass, Fail, Not applicable and Error have different meanings; Unknown means no result has been reported yet. The report does not display the underlying device value.</p>
+
+
+
+<p class="wp-block-paragraph">Use the findings to decide which configuration needs attention. The assessment tells you where to investigate; applying the appropriate configuration is a separate task. </p>
+
+
+
+<p class="wp-block-paragraph">One detail from this tenant is worth keeping separate from the setup instructions. Its active template exposed 216 settings and the report showed 216 items. Microsoft Learn still lists 197. The captured setting IDs reference Win11STIGV2R7, but I do not have a verified explanation for the count difference.</p>
+
+
+
+<h2 id="h-where-to-look-when-the-report-is-empty" class="wp-block-heading">Where to look when the report is empty</h2>
+
+
+
+<p class="wp-block-paragraph">Start with the profile’s <strong>Device assignment status</strong>. Then follow the device evidence: did Windows receive the work, did the adaptor hand it to the Inventory Service, and did the harvester run the checks? </p>
+
+
+
+<p class="wp-block-paragraph">The useful sources in this investigation were the <strong>DeviceManagement Enterprise Diagnostics Provider</strong> event logs, <strong>InventoryAdaptor.log</strong>, and <strong>IntuneInventoryHarvesterLog</strong>. The adaptor log showed the policy handoff. </p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="731" height="283" src="https://patchmypc.com/app/uploads/2026/10/image-39.png" alt="" class="wp-image-199012" srcset="https://patchmypc.com/app/uploads/2026/10/image-39.png 731w, https://patchmypc.com/app/uploads/2026/10/image-39-300x116.png 300w" sizes="(max-width: 731px) 100vw, 731px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The harvester log showed the collection and validation. The later management trace showed the result being returned. </p>
+
+
+
+<p class="wp-block-paragraph">Keep the policy ID with the evidence. Recreating a profile gives it a new ID, while a local snapshot can still contain status from an earlier evaluation. Do not assume an old cached result belongs to the profile currently open in the portal.</p>
+
+
+
+<p class="wp-block-paragraph">Once the device has returned a result for the policy you are checking, reporting latency is a separate consideration. Repeatedly pressing Generate cannot replace the device evaluation or the processing that follows it.</p>
+
+
+
+<h2 id="h-create-is-the-start-not-the-finish" class="wp-block-heading">Create is the start, not the finish</h2>
+
+
+
+<p class="wp-block-paragraph">The visible setup is short: create the STIG audit profile, assign devices and open the report. Underneath that, Windows receives the work, WinDC passes the audit definition to the Device Inventory Agent, and the agent checks the current configuration. A later management session returns the cached status. </p>
+
+
+
+<p class="wp-block-paragraph">The report comes afterwards. Keeping those stages separate makes it much easier to understand an empty table and to find the right logs when something genuinely goes wrong.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>STIG Audit tells you how Windows compares with the benchmark. It does not change Windows, and finishing the local audit does not make the report appear immediately.</strong></p>
+<p>The post <a href="https://patchmypc.com/blog/intune-stig-audit-what-happens-after-you-click-create/">Intune STIG Audit: What Happens After You Click Create</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+		
+		
+		<media:content url="https://patchmypc.com/app/uploads/2026/10/07133327-b407-43a7-8151-43ac76d44b89-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/10/07133327-b407-43a7-8151-43ac76d44b89-300x169.png" width="300" height="169" /></media:content>
+	</item>
+		<item>
 		<title>Patch My PC Publisher Production Version 3.1.10.0 Released</title>
 		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/?utm_term=rss</link>
 		
@@ -165,7 +542,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-16.png"><img fetchpriority="high" decoding="async" width="602" height="257" src="https://patchmypc.com/app/uploads/2026/10/image-16.png" alt="" class="wp-image-196543" style="aspect-ratio:1.7449275362318841;width:852px;height:auto"/></a></figure>
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/10/image-16.png"><img decoding="async" width="602" height="257" src="https://patchmypc.com/app/uploads/2026/10/image-16.png" alt="" class="wp-image-196543" style="aspect-ratio:1.7449275362318841;width:852px;height:auto"/></a></figure>
 
 
 
@@ -2582,263 +2959,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/09/Faster-Win32App-Delivery-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/09/Faster-Win32App-Delivery-300x169.png" width="300" height="169" /></media:content>
-	</item>
-		<item>
-		<title>Faster Required App Delivery After Autopilot</title>
-		<link>https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Sat, 26 Sep 2026 13:47:41 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=187865</guid>
-
-					<description><![CDATA[<p>Required Win32 apps sometimes waited 60 minutes after Autopilot ESP completed. IME 1.103.101.0 introduces a FirstSync registry watcher that detects ESP completion and immediately triggers another app workload check in.</p>
-<p>The post <a href="https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/">Faster Required App Delivery After Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Windows Autopilot can finish while required Win32 apps are still waiting to be installed. This blog explains which apps ESP waits for, why the remaining apps could face a 60-minute delay, and how the IME now picks them up sooner.</p>
-
-
-
-<h2 id="h-the-desktop-is-ready-but-the-required-apps-are-missing" class="wp-block-heading">The desktop is ready, but the required apps are missing</h2>
-
-
-
-<p class="wp-block-paragraph">Autopilot finishes. The Enrollment Status Page (ESP) completes. The user reaches the desktop, but some required Win32 apps haven&#8217;t even started installing. Then, about an hour later, those applications suddenly begin to arrive.</p>
-
-
-
-<p class="wp-block-paragraph">That was the frustrating behavior we described in <strong><a href="https://patchmypc.com/blog/why-do-required-apps-wait-60-minutes-after-autopilot-enrollment/">the earlier blog. </a></strong>The blocking apps that you configured in the ESP  profile had completed, so Windows let the user continue. The remaining required apps still needed the Microsoft Intune Management Extension, or the IME, to pick them up through normal app processing.</p>
-
-
-
-<p class="wp-block-paragraph">For the user, that distinction does not help much. They have just finished setting up a new device, the desktop looks ready, and the application they need is missing. From their side, setup is done. In the affected deployments, the remaining required apps could sit idle until the next scheduled check (which was up to 60 minutes)</p>
-
-
-
-<h2 id="h-microsoft-has-now-officially-announced-the-improvement" class="wp-block-heading">Microsoft has now officially announced the improvement</h2>
-
-
-
-<p class="wp-block-paragraph">Microsoft now lists <strong>Faster Win32 app delivery after Windows enrollment</strong> in <a href="https://learn.microsoft.com/en-us/intune/whats-new/#faster-win32-app-delivery-after-windows-enrollment">What’s new in Microsoft Intune</a>, under service release 2609, week of 28 September 2026. The announcement describes an immediate app assignment check after ESP completes, reducing the delay before remaining required Win32 apps begin installing.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="836" height="273" src="https://patchmypc.com/app/uploads/2026/09/1-2.png" alt="Faster Win32 App Delivery After Windows Enrollment." class="wp-image-195574" style="aspect-ratio:3.0582959641255605;width:682px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/1-2.png 836w, https://patchmypc.com/app/uploads/2026/09/1-2-300x98.png 300w, https://patchmypc.com/app/uploads/2026/09/1-2-768x251.png 768w" sizes="(max-width: 836px) 100vw, 836px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The <a href="https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows">documentation for the Intune Management Extension</a> describes the improved handover too. To understand why it matters, we first need to return to the timing problem in the original flow. Then we can follow what the IME now does when enrollment finishes.</p>
-
-
-
-<h2 id="h-a-recap-of-the-original-required-app-delay" class="wp-block-heading">A recap of the original required app delay</h2>
-
-
-
-<p class="wp-block-paragraph">In our <a href="https://patchmypc.com/blog/why-do-required-apps-wait-60-minutes-after-autopilot-enrollment/">earlier blog about the required app delay</a>, we described a specific timing problem. At sign-in, the IME could check for apps while ESP was still active or before the real user session was ready. The available-app pass ran first. When that pass exited early, the required-app check didn&#8217;t run immediately.</p>
-
-
-
-<p class="wp-block-paragraph">ESP could then finish and the desktop could appear, while the remaining required apps waited roughly 60 minutes for another check. Restarting the device or the IME retried app processing once enrollment and the user session were ready. The new behavior addresses that missed transition.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="462" src="https://patchmypc.com/app/uploads/2026/09/image-1-1024x462.png" alt="" class="wp-image-196183" srcset="https://patchmypc.com/app/uploads/2026/09/image-1-1024x462.png 1024w, https://patchmypc.com/app/uploads/2026/09/image-1-300x135.png 300w, https://patchmypc.com/app/uploads/2026/09/image-1-766x346.png 766w, https://patchmypc.com/app/uploads/2026/09/image-1.png 1065w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h2 id="h-required-apps-and-esp-blocking-apps" class="wp-block-heading">Required apps and ESP blocking apps</h2>
-
-
-
-<p class="wp-block-paragraph">Adding an app to the <strong>ESP blocking list</strong> tells ESP to wait until that app has installed successfully before letting the user continue. The app must also be assigned as <strong>Required</strong> to the user or device.</p>
-
-
-
-<p class="wp-block-paragraph">What happens to the other required apps depends on the Autopilot scenario. During <strong>user-driven and self-deploying Autopilot</strong>, nonblocking Win32 apps wait until ESP completes, as described in <a href="https://learn.microsoft.com/en-us/intune/device-enrollment/windows/setup-status-page#block-access-to-a-device-until-a-specific-application-is-installed">Microsoft’s ESP documentation</a>.</p>
-
-
-
-<p class="wp-block-paragraph">During <strong>pre-provisioning</strong>, additional required apps can also install in the technician phase. With <strong>Only fail selected blocking apps in technician phase</strong> set to <strong>Yes</strong>, Intune attempts all required apps eligible for that phase, but a nonblocking app failure allows provisioning to continue. Setting it to <strong>No</strong> limits installation attempts during that phase to the blocking apps.</p>
-
-
-
-<p class="wp-block-paragraph">When this blog refers to <strong>remaining required apps</strong>, it means the apps still awaiting installation when ESP finishes. The new IME behavior triggers an earlier app check, reducing the wait before those apps can begin installing.</p>
-
-
-
-<h2 id="h-what-changed-in-the-required-apps-handover" class="wp-block-heading">What changed in the required apps handover</h2>
-
-
-
-<p class="wp-block-paragraph">The change gives the IME a way to react as enrollment progresses. While ESP is still active, the IME can monitor the enrollment state stored beneath FirstSync in the Windows registry. That gives it a signal when the state changes, including the transition we were missing in the earlier flow.</p>
-
-
-
-<p class="wp-block-paragraph">As that state changes, the IME receives a notification and checks the ESP phase again. A registry change is a reason to recheck; it doesn&#8217;t automatically mean enrollment has finished. Once the IME confirms that the device has left ESP, it queues another app workload check.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/09/3-2-scaled.png"><img decoding="async" width="2560" height="1760" src="https://patchmypc.com/app/uploads/2026/09/3-2-scaled.png" alt="" class="wp-image-195576" style="aspect-ratio:1.4541577825159915;width:682px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/3-2-scaled.png 2560w, https://patchmypc.com/app/uploads/2026/09/3-2-300x206.png 300w, https://patchmypc.com/app/uploads/2026/09/3-2-1024x704.png 1024w, https://patchmypc.com/app/uploads/2026/09/3-2-768x528.png 768w, https://patchmypc.com/app/uploads/2026/09/3-2-1536x1056.png 1536w, https://patchmypc.com/app/uploads/2026/09/3-2-2048x1408.png 2048w" sizes="(max-width: 2560px) 100vw, 2560px" /></a></figure>
-
-
-
-<p class="wp-block-paragraph">This supplies the missing connection between enrollment finishing and the next app evaluation. Scheduled checks continue to exist, but the end of ESP now provides an additional reason to run the app workload sooner.</p>
-
-
-
-<p class="wp-block-paragraph">The detailed sequence below describes the IME 1.106.102.0 build. Its timing includes a <strong>60-second delay</strong> before the queued app workload is invoked. Microsoft’s “immediate” description therefore means an early completion-triggered check here; it is not a promise that every app starts or finishes installing at the instant the desktop appears.</p>
-
-
-
-<h2 id="h-how-the-ime-follows-enrollment-step-by-step" class="wp-block-heading">How the IME follows enrollment step by step</h2>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1226" height="1283" src="https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after.jpg" alt="" class="wp-image-195665" style="aspect-ratio:1.0070844686648501;width:660px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after.jpg 1226w, https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after-287x300.jpg 287w, https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after-979x1024.jpg 979w, https://patchmypc.com/app/uploads/2026/09/faster-win32app-delivery-after-768x804.jpg 768w" sizes="(max-width: 1226px) 100vw, 1226px" /></figure>
-
-
-
-<h3 id="h-step-1-watch-the-state-that-changes-during-enrollment" class="wp-block-heading">Step 1: Watch the state that changes during enrollment</h3>
-
-
-
-<p class="wp-block-paragraph">The first part starts while the IME still sees the device in ESP. If the feature is enabled through its service-delivered configuration, the IME looks below the local machine enrollment registry location for an entry containing a FirstSync subtree. It then watches for value changes beneath that location, including its child keys.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="688" height="213" src="https://patchmypc.com/app/uploads/2026/09/7.png" alt="" class="wp-image-195581" srcset="https://patchmypc.com/app/uploads/2026/09/7.png 688w, https://patchmypc.com/app/uploads/2026/09/7-300x93.png 300w" sizes="(max-width: 688px) 100vw, 688px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Windows updates those values as enrollment progresses. The watcher gives the IME a notification when something changes, so it has a reason to look at the ESP phase again. If monitoring is already active, the existing watcher stays in place. Another app workload run does not create a second watcher.</p>
-
-
-
-<h3 id="h-step-2-cover-the-moment-when-monitoring-starts" class="wp-block-heading">Step 2: Cover the moment when monitoring starts</h3>
-
-
-
-<p class="wp-block-paragraph">The IME also accounts for a small timing gap when monitoring starts. The IME can check the ESP, find that it is active, and then start its watcher just as Windows finishes enrollment. If it simply waited for the next registry change, that final transition might already have happened.</p>
-
-
-
-<p class="wp-block-paragraph">To cover that gap, the IME checks the ESP phase once more immediately after monitoring starts. If the ESP has already finished, it proceeds through the completion path without needing a later notification. Otherwise, the watcher remains ready for the next change. That closes the gap between deciding to monitor enrollment and actually receiving its updates.</p>
-
-
-
-<h3 id="h-step-3-confirm-what-the-registry-change-means" class="wp-block-heading">Step 3: Confirm what the registry change means</h3>
-
-
-
-<p class="wp-block-paragraph">A FirstSync notification only tells the IME that something changed. Enrollment can update several values while setup is still in progress, so treating every notification as completion would start the handover too early again. The IME therefore checks the ESP phase after receiving the notification.</p>
-
-
-
-<p class="wp-block-paragraph">If the device is still in ESP, monitoring continues. When the phase check says the device is no longer in ESP, the IME can move forward. This separates the signal from the decision: the registry change gets its attention, and the ESP check determines whether enrollment has actually ended.</p>
-
-
-
-<h2 id="h-how-completion-becomes-another-app-check" class="wp-block-heading">How completion becomes another app check</h2>
-
-
-
-<h3 id="h-step-4-queue-the-handover-and-remove-the-watcher" class="wp-block-heading">Step 4: Queue the handover and remove the watcher</h3>
-
-
-
-<p class="wp-block-paragraph">Once completion is confirmed, the IME queues a background app check with a reason identifying it as after Autopilot. This gives the app workload another attempt after enrollment. The completion path invokes the normal workload directly; it does not first launch a separate available-app check and wait for that pass to succeed.</p>
-
-
-
-<p class="wp-block-paragraph">The IME then stops the temporary watcher and removes its safety timer. Its job was to catch the transition out of ESP, and that handover has now been queued. A watcher left running also has a 24-hour cleanup timeout. That timeout removes the watcher; it does not hold apps for a day or schedule an installation.</p>
-
-
-
-<h3 id="h-step-5-run-the-queued-check-after-a-short-delay" class="wp-block-heading">Step 5: Run the queued check after a short delay</h3>
-
-
-
-<p class="wp-block-paragraph">A useful timing detail: In the IME 1.106.102.0 build, the queued task waits 60 seconds before invoking the app workload. The completion message describes an immediate check-in, but the workload invocation follows that delay. The watcher can therefore stop before the next app check appears in the logs.</p>
-
-
-
-<p class="wp-block-paragraph">In practice, this attempt is tied to ESP completion. The device can process its apps early without depending on the old one-hour wait. Sixty seconds is the delay before the attempt in this build, not a guarantee that an app will be installed one minute after setup.</p>
-
-
-
-<h3 id="h-step-6-continue-through-the-normal-app-delivery-process" class="wp-block-heading">Step 6: Continue through the normal app delivery process</h3>
-
-
-
-<p class="wp-block-paragraph">From this point, the IME still has its usual work to do. It obtains the user and device context, retrieves assignments, checks detection and applicability, and processes the required apps that are eligible and due. Dependencies, content download, and the installer still take time. Existing workload coordination and throttling also still apply.</p>
-
-
-
-<p class="wp-block-paragraph">That is the user-visible benefit of the change: remaining apps get a useful evaluation sooner. It does not make an inapplicable app applicable or turn a failed installer into a success. If the check runs promptly but an app is still missing, the next question is where that particular app stopped.</p>
-
-
-
-<h2 id="h-following-the-same-sequence-in-the-logs" class="wp-block-heading">Following the same sequence in the logs</h2>
-
-
-
-<p class="wp-block-paragraph">The <a href="https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows#intune-management-extension-logs">IME logs</a> let you connect the monitoring start, ESP reassessment, completion trigger, and later app workload. Follow the same app ID into evaluation and installation, and use Windows enrollment events for context. A nearby installation timestamp alone does not prove which action triggered the check, especially if someone also restarted the service or initiated a sync.</p>
-
-
-
-<h2 id="h-putting-the-old-and-new-flows-together" class="wp-block-heading">Putting the old and new flows together</h2>
-
-
-
-<p class="wp-block-paragraph">Previously, an app check could run before enrollment, and the user session was ready. If that attempt exited early, the desktop could appear while the remaining required apps waited for the later scheduled check. The updated flow gives the IME another attempt tied to confirmed ESP completion.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="683" src="https://patchmypc.com/app/uploads/2026/09/image-1024x683.png" alt="" class="wp-image-196180" srcset="https://patchmypc.com/app/uploads/2026/09/image-1024x683.png 1024w, https://patchmypc.com/app/uploads/2026/09/image-300x200.png 300w, https://patchmypc.com/app/uploads/2026/09/image-768x512.png 768w, https://patchmypc.com/app/uploads/2026/09/image.png 1065w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h2 id="h-faster-win32-app-delivery-does-not-stop-at-autopilot" class="wp-block-heading">Faster Win32 app delivery does not stop at Autopilot</h2>
-
-
-
-<p class="wp-block-paragraph">This ESP completion change solves one specific timing gap after Autopilot. Microsoft has also announced a broader Faster Win32 app delivery improvement for normal Win32 app changes. Intune can now use push notifications when an administrator or the service changes a Win32 app, giving the IME a reason to check for app work sooner instead of waiting for its normal polling interval. In my testing, that push reached the IME through IC3, with intent 2 selecting Win32AppWorkload, after which the normal app check retrieved the current assignments. So these are two different triggers solving a similar problem: after Autopilot, ESP completion can start another app check; outside that flow, an app change can push the IME to check sooner. </p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="711" src="https://patchmypc.com/app/uploads/2026/09/11-1024x711.png" alt="" class="wp-image-195633" srcset="https://patchmypc.com/app/uploads/2026/09/11-1024x711.png 1024w, https://patchmypc.com/app/uploads/2026/09/11-300x208.png 300w, https://patchmypc.com/app/uploads/2026/09/11-768x533.png 768w, https://patchmypc.com/app/uploads/2026/09/11-1536x1067.png 1536w, https://patchmypc.com/app/uploads/2026/09/11-2048x1422.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph"><strong>Read the full deep dive:</strong><a href="https://patchmypc.com/blog/faster-win32-app-delivery-in-intune/">Faster Win32 app delivery in Intune: from pull to push</a></p>
-
-
-
-<h2 id="h-a-better-first-experience-for-the-user" class="wp-block-heading">A better first experience for the user</h2>
-
-
-
-<p class="wp-block-paragraph">That can make a substantial difference on a newly enrolled device. The user reaches the desktop, and the remaining eligible apps can start moving through installation much sooner, reducing the unexplained idle period and the need to restart the IME or sign out simply to prompt another attempt.</p>
-
-
-
-<p class="wp-block-paragraph">Apps still need time to download and install. Anything that must be present before desktop access should remain part of the ESP blocking requirements. For the remaining required apps, this change connects the end of setup to the next useful app check and makes the handover much smoother.</p>
-
-
-
-<p class="wp-block-paragraph">Microsoft <a href="https://learn.microsoft.com/en-us/intune/fundamentals/servicing-information">rolls out Intune updates in phases</a>. Verify the completion-triggered check on representative devices before retiring an existing workaround. For affected users, the benefit is clear: less waiting after setup, fewer interruptions, and earlier access to the applications they need.</p>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/blog/autopilot-required-apps-no-longer-need-to-wait-60-minutes/">Faster Required App Delivery After Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-		<media:content url="https://patchmypc.com/app/uploads/2026/07/Autopilot-Required-Apps-No-Longer-Need-to-Wait-60-Minutes-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/07/Autopilot-Required-Apps-No-Longer-Need-to-Wait-60-Minutes-300x169.png" width="300" height="169" /></media:content>
 	</item>
 	</channel>
 </rss>
