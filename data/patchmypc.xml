@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Wed, 28 Oct 2026 18:26:40 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 02 Nov 2026 08:24:38 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -121,7 +121,7 @@
 
 
 
-<p class="wp-block-paragraph">The feature is now showing up in commercial tenants too, including mine. Creating the profile is straightforward. I wanted to see what happened afterwards: how the audit reaches Windows, which component runs the checks, and how the results make their way back to Intune.</p>
+<p class="wp-block-paragraph">The feature is now showing up in commercial tenants too, including mine. Creating the profile is straightforward. I wanted to see what happened afterward: <strong>how the Stig audit reaches Windows, which component runs the checks, and how the results make their way back to Intune.</strong></p>
 
 
 
@@ -129,15 +129,15 @@
 
 
 
-<p class="wp-block-paragraph">STIG stands for Security Technical Implementation Guide. DISA, the Defense Information Systems Agency, publishes these guides to define security requirements for products such as Windows. The Windows 11 STIG covers areas including account policies, encryption, audit logging, services, user rights and security options.</p>
+<p class="wp-block-paragraph">STIG stands for Security Technical Implementation Guide. DISA, the Defense Information Systems Agency, publishes these guides to define security requirements for products such as Windows. The Windows 11 STIG covers areas including account policies, encryption, audit logging, services, user rights, and security options.</p>
 
 
 
-<p class="wp-block-paragraph">Think of it as a set of checks against a defined security standard. Does the device meet the required configuration? If it does not, which requirement is missing? Rules have reference IDs and severity categories. CAT I is high severity, CAT II is medium and CAT III is low. Those references let you connect a finding in the report to the requirement it represents.</p>
+<p class="wp-block-paragraph">Think of it as a set of checks against a defined security standard. Does the device meet the required configuration? If it does not, which requirement is missing? Rules have reference IDs and severity categories. CAT I is high severity, CAT II is medium, and CAT III is low. Those references let you connect a finding in the report to the requirement it represents.</p>
 
 
 
-<p class="wp-block-paragraph">The automated assessment uses a SCAP benchmark, the machine readable content used to run the checks. Not every STIG requirement can be assessed automatically. Manual requirements still need a separate review. </p>
+<p class="wp-block-paragraph">The automated assessment uses a SCAP benchmark, the machine-readable content used to run the checks. Not every STIG requirement can be assessed automatically. Manual requirements still need a separate review.</p>
 
 
 
@@ -149,15 +149,15 @@
 
 
 
-<p class="wp-block-paragraph">DISA benchmark + Current Windows configuration<br>↓<br>Local STIG evaluation<br>↓<br>Intune Audit report</p>
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="683" src="https://patchmypc.com/app/uploads/2026/10/image-40-1024x683.png" alt="" class="wp-image-199445" srcset="https://patchmypc.com/app/uploads/2026/10/image-40-1024x683.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-40-300x200.png 300w, https://patchmypc.com/app/uploads/2026/10/image-40-768x512.png 768w, https://patchmypc.com/app/uploads/2026/10/image-40.png 1536w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
 
 
 
-<p class="wp-block-paragraph">For example, a rule can check whether a required security setting is enabled. If the setting does not meet the requirement, the audit reports a finding. It does not enable the setting for you. Configuration changes still belong in Settings Catalog or another suitable management policy. </p>
+<p class="wp-block-paragraph">For example, a rule can check whether a required security setting is enabled. If the setting does not meet the requirement, the audit reports a finding. It does not enable the setting for you. Configuration changes still belong in Settings Catalog or another suitable management policy.</p>
 
 
 
-<p class="wp-block-paragraph">That is the distinction to keep in mind throughout this process: <strong>the audit checks Windows; it does not harden Windows.</strong></p>
+<p class="wp-block-paragraph">Keep this distinction in mind throughout this process: <strong>the audit checks Windows; it does not harden Windows.</strong></p>
 
 
 
@@ -169,7 +169,7 @@
 
 
 
-<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="194" src="https://patchmypc.com/app/uploads/2026/10/image-36-1024x194.png" alt="" class="wp-image-199005" srcset="https://patchmypc.com/app/uploads/2026/10/image-36-1024x194.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-36-300x57.png 300w, https://patchmypc.com/app/uploads/2026/10/image-36-766x145.png 766w, https://patchmypc.com/app/uploads/2026/10/image-36.png 1336w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="194" src="https://patchmypc.com/app/uploads/2026/10/image-36-1024x194.png" alt="" class="wp-image-199005" srcset="https://patchmypc.com/app/uploads/2026/10/image-36-1024x194.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-36-300x57.png 300w, https://patchmypc.com/app/uploads/2026/10/image-36-766x145.png 766w, https://patchmypc.com/app/uploads/2026/10/image-36.png 1336w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
 
 
 
@@ -185,7 +185,7 @@
 
 
 
-<p class="wp-block-paragraph">Create the profile, assign devices, then open the Audit report. There are no individual audit rules to configure. Once the profile exists, open <strong>Audit report</strong> and select <strong>Generate</strong>. That is the admin setup. It is not a sign that the device has already finished the assessment. </p>
+<p class="wp-block-paragraph">Create the profile, assign devices, then open the Audit report. You can&#8217;t configure individual audit rules. Once the profile exists, open <strong>Audit report</strong> and select <strong>Generate</strong>. That is the admin setup. This does not mean the device has already finished the assessment.</p>
 
 
 
@@ -197,7 +197,7 @@
 
 
 
-<h2 id="h-what-happens-after-you-created-the-stig-audit" class="wp-block-heading">What happens after you created the Stig Audit?</h2>
+<h2 id="h-what-happens-after-you-create-the-stig-audit" class="wp-block-heading">What happens after you create the Stig Audit?</h2>
 
 
 
@@ -257,7 +257,7 @@
 
 
 
-<p class="wp-block-paragraph">The next useful evidence was in <strong>InventoryAdaptor.log</strong>. The adaptor parsed the settings, connected to the Inventory Service and called NotifyPolicyChange. The captured operation completed successfully. </p>
+<p class="wp-block-paragraph">The next useful evidence was in <strong>InventoryAdaptor.log</strong>. The adaptor parsed the settings, connected to the Inventory Service, and called NotifyPolicyChange. The captured operation completed successfully.</p>
 
 
 
@@ -265,11 +265,11 @@
 
 
 
-<p class="wp-block-paragraph">The component evaluating the rules was the <strong>Microsoft Device Inventory Agent</strong>. WinDC delivered the audit work to it; the agent performed the collection and validation. [5]</p>
+<p class="wp-block-paragraph">The Microsoft Device Inventory Agent evaluated the rules. WinDC delivered the audit work to it; the agent collected and validated the data. [5]</p>
 
 
 
-<p class="wp-block-paragraph">That also explains why the name Inventory appears throughout the trace. This is not an app installation. The agent is collecting security configuration and comparing it with the audit definition.</p>
+<p class="wp-block-paragraph">That also explains why the name Inventory appears throughout the trace. This is not an app installation. The agent collects security configuration and compares it with the audit definition.</p>
 
 
 
@@ -293,7 +293,7 @@
 
 
 
-<p class="wp-block-paragraph">A separate device trace: policy acceptance, local collection and result retrieval happen at different times. These are capture timestamps, not fixed service intervals.</p>
+<p class="wp-block-paragraph">A separate device trace: policy acceptance, local collection, and result retrieval happen at different times. These are capture timestamps, not fixed service intervals.</p>
 
 
 
@@ -325,7 +325,7 @@
 
 
 
-<p class="wp-block-paragraph">It did not start a new process for every rule that needed the same information. In this run, the agent reused cached command output. One secedit export and one auditpol query supplied the command based checks. </p>
+<p class="wp-block-paragraph">It did not start a new process for every rule that needed the same information. In this run, the agent reused cached command output. One secedit export and one auditpol query supplied the command-based checks.</p>
 
 
 
@@ -353,7 +353,7 @@
 
 
 
-<p class="wp-block-paragraph">The STIG entries used the same setting identifiers seen in Graph, with status information for the adaptor, harvester and uploader. This is an observed implementation detail, not something administrators need to export or modify to use the baseline.  The important part is that the result already exists on Windows. Intune can retrieve that cached status during a later management session.</p>
+<p class="wp-block-paragraph">The STIG entries used the same setting identifiers seen in Graph, with status information for the adaptor, harvester, and uploader. This is an observed implementation detail, not something administrators need to export or modify to use the baseline. The important part is that the result already exists on Windows. Intune can retrieve that cached status during a later management session.</p>
 
 
 
@@ -373,7 +373,7 @@
 
 
 
-<p class="wp-block-paragraph">This is why I would not troubleshoot an empty STIG report solely by looking at the ordinary inventory upload. In the captured flow, the audit status came back through the WinDC result document. The device has now returned its result. There is still one more stage before it becomes useful in the portal.</p>
+<p class="wp-block-paragraph">That is why I wouldn&#8217;t troubleshoot an empty STIG report solely by looking at the standard inventory upload. In the captured flow, the audit status came back through the WinDC result document. The device has now returned its result. One more stage remains before it becomes useful in the portal.</p>
 
 
 
@@ -389,15 +389,15 @@
 
 
 
-<p class="wp-block-paragraph"><strong>Returned to Intune does not mean immediately visible in the Audit report.</strong> The result still has to become available to the reporting service. Microsoft allows up to 24 hours for initial results; later updates can lag by one or two device checkin cycles. </p>
+<p class="wp-block-paragraph"><strong>Returned to Intune does not mean immediately visible in the Audit report.</strong> The result still has to become available to the reporting service. Microsoft allows up to 24 hours for initial results; later updates can lag by one or two device check-in cycles.</p>
 
 
 
-<p class="wp-block-paragraph">In my portal test, I created the profile at 12:30 UTC on 13 October 2026. The report was still empty at 18:52 UTC. When I checked again the following morning, at 08:48 CEST on 14 October, it showed 216 items. </p>
+<p class="wp-block-paragraph">In my portal test, I created the profile at 12:30 UTC on 13 October 2026. The report was still empty at 18:52 UTC. When I checked the following morning again, at 08:48 CEST on 14 October, it showed 216 items.</p>
 
 
 
-<p class="wp-block-paragraph">That is roughly 18 hours from profile creation to my populated report check, not proof of an 18 hour processing delay. I did not observe the exact moment the data became available. It appeared between the last empty check and the next morning’s check.</p>
+<p class="wp-block-paragraph">That is roughly 18 hours from profile creation to my populated report check, not proof of an 18-hour processing delay. I did not observe the exact moment the data became available. It appeared between the last empty check and the next morning’s check.</p>
 
 
 
@@ -405,11 +405,11 @@
 
 
 
-<p class="wp-block-paragraph">The Intune Audit report on 14 October 2026, showing 216 items. This screenshot establishes that the rule table populated; it does not show the device result details.</p>
+<p class="wp-block-paragraph">The Intune Audit report on 14 October 2026, showing 216 items. This screenshot establishes that the rule table is populated; it does not show the device result details.</p>
 
 
 
-<p class="wp-block-paragraph">Generate again refreshes the report from the latest available reporting data. It does not start a new local audit or make a recent device result appear instantly. The practical point is simple: after Windows has returned the audit status, allow time for the data to become visible and accessible in Intune. An initially empty report is not, by itself, evidence that the device failed to run the audit.</p>
+<p class="wp-block-paragraph">Generating again refreshes the report from the latest available reporting data. It does not start a new local audit or make a recent device result appear instantly. The practical point is simple: after Windows has returned the audit status, allow time for the data to become visible and accessible in Intune. An initially empty report is not, by itself, evidence that the device failed to run the audit.</p>
 
 
 
@@ -417,7 +417,7 @@
 
 
 
-<p class="wp-block-paragraph">The summary lists each rule, its reference ID, severity and Success devices count. That count is for the individual check, not the whole baseline. Open a rule’s device count to inspect device results. Pass, Fail, Not applicable and Error have different meanings; Unknown means no result has been reported yet. The report does not display the underlying device value.</p>
+<p class="wp-block-paragraph">The summary lists each rule, its reference ID, severity, and Success device count. That count is for the individual check, not the whole baseline. Open a rule’s device count to inspect device results. Pass, Fail, Not applicable and Error have different meanings; Unknown means no result has been reported yet. The report does not display the underlying device value.</p>
 
 
 
@@ -425,7 +425,7 @@
 
 
 
-<p class="wp-block-paragraph">One detail from this tenant is worth keeping separate from the setup instructions. Its active template exposed 216 settings and the report showed 216 items. Microsoft Learn still lists 197. The captured setting IDs reference Win11STIGV2R7, but I do not have a verified explanation for the count difference.</p>
+<p class="wp-block-paragraph">One detail from this tenant is worth keeping separate from the setup instructions. Its active template exposed 216 settings, and the report showed 216 items. Microsoft Learn still lists 197. The captured setting IDs reference Win11STIGV2R7, but I do not have a verified explanation for the count difference.</p>
 
 
 
@@ -461,11 +461,11 @@
 
 
 
-<p class="wp-block-paragraph">The visible setup is short: create the STIG audit profile, assign devices and open the report. Underneath that, Windows receives the work, WinDC passes the audit definition to the Device Inventory Agent, and the agent checks the current configuration. A later management session returns the cached status. </p>
+<p class="wp-block-paragraph">The visible setup is short: create the STIG audit profile, assign devices, and open the report. Underneath that, Windows receives the work, WinDC passes the audit definition to the Device Inventory Agent, and the agent checks the current configuration. A later management session returns the cached status.</p>
 
 
 
-<p class="wp-block-paragraph">The report comes afterwards. Keeping those stages separate makes it much easier to understand an empty table and to find the right logs when something genuinely goes wrong.</p>
+<p class="wp-block-paragraph">The report comes afterward. Keeping those stages separate makes it much easier to understand an empty table and to find the right logs when something genuinely goes wrong.</p>
 
 
 
