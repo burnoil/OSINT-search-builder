@@ -10,9 +10,81 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Tue, 10 Nov 2026 02:11:00 -0600</pubDate>
+    <pubDate>Tue, 10 Nov 2026 10:55:46 -0600</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-26-906: X.Org Server libX11 XkbGetMap Reply Heap-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32061</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-906/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of X.Org Server. User interaction is required to exploit this vulnerability in that the target must connect to a malicious X11 server. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-88806.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-905: X.Org Server libXrender RenderQueryPictFormats Reply Heap-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32093</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-905/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of X.Org Server. User interaction is required to exploit this vulnerability in that the target must connect to a malicious X11 server. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-88807.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-904: NVIDIA Megatron-LM Checkpoint Deserialization of Untrusted Data Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-29291</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-904/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of NVIDIA Megatron-LM. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-65110.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-903: X.Org Server Font Alias Resolution Heap-based Buffer Overflow Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30444</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-903/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of X.Org Server. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-50256.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-902: X.Org Server XkbResizeKeySyms Integer Overflow Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30443</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-902/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of X.Org Server. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-50258.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-901: X.Org Server ProcDRI2GetBuffers Heap-based Buffer Overflow Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30557</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-901/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of X.Org Server. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-50264.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-900: Wireshark SMB Object Export Integer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-31676</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-900/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Wireshark. User interaction is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-899: Wireshark LBMC Fragment Reassembly Integer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32846</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-899/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Wireshark. Authentication is not required to exploit this vulnerability. However, only instances with LBMC fragment reassembly enabled are vulnerable. The ZDI has assigned a CVSS rating of 7.5.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-898: Wireshark LoRaWAN Decryption Numeric Truncation Error Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32851</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-898/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to execute arbitrary code on affected installations of Wireshark. Authentication is not required to exploit this vulnerability. However, only instances with LoRaWAN decryption enabled are vulnerable. The ZDI has assigned a CVSS rating of 7.1.]]></description>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
     
     <item>
       <title><![CDATA[ZDI-26-897: (Pwn2Own) Home Assistant Green aiohttp_client Server-Side Request Forgery Vulnerability]]></title>
@@ -1540,78 +1612,6 @@
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-707/</link>
       <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MindsDB. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-92207.]]></description>
       <pubDate>Wed, 16 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-706: (0Day) CrewAI crewAI Framework Agent Loading Unsafe Reflection Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28387</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-706/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of CrewAI crewAI. User interaction is required to exploit this vulnerability in that the target must load a malicious agent configuration from the repository. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-92206.]]></description>
-      <pubDate>Wed, 16 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-705: (0Day) BusyBox libarchive Symlink Directory Traversal Arbitrary File Creation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-27556</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-705/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to create arbitrary files on affected installations of BusyBox. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 6.1. The following CVEs are assigned: CVE-2026-92205.]]></description>
-      <pubDate>Wed, 16 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-704: (0Day) Airbyte OneDrive Connector _get_shared_drive_object Server-Side Request Forgery Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28216</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-704/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to initiate arbitrary server-side requests on affected installations of Airbyte. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.7. The following CVEs are assigned: CVE-2026-92204.]]></description>
-      <pubDate>Wed, 16 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-703: (0Day) Airbyte SharePoint Connector _get_shared_drive_object Server-Side Request Forgery Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28215</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-703/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to initiate arbitrary server-side requests on affected installations of Airbyte. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.7. The following CVEs are assigned: CVE-2026-92203.]]></description>
-      <pubDate>Wed, 16 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-702: Linux Kernel usbnet Driver Race Condition Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-22166</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-702/</link>
-      <description><![CDATA[This vulnerability allows physically present attackers to escalate privileges on affected installations of Linux Kernel. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.1. The following CVEs are assigned: CVE-2025-22050.]]></description>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-701: Linux Kernel TLS Protocol Out-Of-Bounds Read Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30511</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-701/</link>
-      <description><![CDATA[This vulnerability allows local attackers to disclose sensitive information on affected installations of Linux Kernel. An attacker must first obtain the ability to execute high-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.7. The following CVEs are assigned: CVE-2026-64046.]]></description>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-700: Linux Kernel QFQ Plus Scheduler Use-After-Free Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-26601</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-700/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-22999.]]></description>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-699: Linux Kernel NTFS3 Out-of-Bounds Read Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-31582</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-699/</link>
-      <description><![CDATA[This vulnerability allows local attackers to disclose sensitive information on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 5.2.]]></description>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-698: Linux Kernel NTFS3 Out-Of-Bounds Read Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-31573</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-698/</link>
-      <description><![CDATA[This vulnerability allows local attackers to disclose sensitive information on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 5.2.]]></description>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 -0500</pubDate>
     </item>
     
   </channel>

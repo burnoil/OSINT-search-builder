@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Wed, 04 Nov 2026 15:12:01 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 10 Nov 2026 13:02:36 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,563 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>How MDMWinsOverGP Caused a 30 Minute Autopilot App Delay</title>
+		<link>https://patchmypc.com/blog/how-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/?utm_term=rss</link>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Tue, 10 Nov 2026 12:59:08 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=200108</guid>
+
+					<description><![CDATA[<p>Imagine waiting 30 minutes during Autopilot before your Win32 apps even start installing. The Intune Management Extension was running, but nothing happened. By looking at the IME logs, Group Policy events, and a WPR trace, we discovered what was causing the delay and how an Autopatch policy was involved.</p>
+<p>The post <a href="https://patchmypc.com/blog/how-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/">How MDMWinsOverGP Caused a 30 Minute Autopilot App Delay</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Have you ever run into an issue where Autopilot Self-Deploying Mode had a major application installation delay? Jeroen Burgerhout reached out to me with a case like that. He was using Autopilot self-deploying mode, with a Shared PC configuration assigned through Intune. During the device phase of the Enrollment Status Page, the deployment spent roughly thirty minutes waiting before the required Win32 apps started installing.</p>
+
+
+
+<h2 id="h-introduction" class="wp-block-heading">Introduction</h2>
+
+
+
+<p class="wp-block-paragraph">During the AutoPilot enrollment, I noticed that the Intune Management Extension (IME) was already installed, and its service was running. Yet the apps still hadn&#8217;t started installing. Eventually, after exactly 30 minutes of pure silence, app processing moved forward, all six applicable apps completed, and the deployment finished. But that still left an uncomfortable question: where had that half hour gone?</p>
+
+
+
+<p class="wp-block-paragraph">Seeing IME running made the delay particularly confusing. There is still work to do between starting the service and launching an app installer, including preparing the tracking information Windows uses for ESP.</p>
+
+
+
+<p class="wp-block-paragraph">That was where I wanted to start. Before changing an app or increasing the ESP timeout, I wanted to find out what IME was actually doing during that gap.</p>
+
+
+
+<p class="wp-block-paragraph">The IME logs helped identify where the time was disappearing, but they could only tell us so much. To see what Windows was doing during that wait, we also captured a Windows Performance Recorder trace. That let us follow the calls behind the delay and find out what was holding them up.</p>
+
+
+
+<h2 id="h-finding-the-autopilot-self-deploying-mode-delay-in-the-ime-logs" class="wp-block-heading">Finding the Autopilot Self-Deploying Mode Delay in the IME Logs</h2>
+
+
+
+<p class="wp-block-paragraph">Before we start digging into what went wrong, we need to know WHEN it went wrong first. Without the exact timestamps, pinpointing a thirty-minute Autopilot Self-Deploying Mode app installation delay quickly becomes a guessing game.</p>
+
+
+
+<p class="wp-block-paragraph">So, let’s first build a timeline from the IME logs. We need to know when IME started waiting and when Win32 app processing continued. From there, we can line up the relevant Windows events.</p>
+
+
+
+<p class="wp-block-paragraph">The original deployment was recorded on October 29. All timestamps in this article are UTC, including the normalized log times. Local device time was one hour later.</p>
+
+
+
+<p class="wp-block-paragraph">In IntuneManagementExtension.log, the startup ESP provider query began at 09:15:33.781. The next relevant state message appeared at 09:24:39.121. Later provider updates did not finish logging until 09:34:39.341.</p>
+
+
+
+<p class="wp-block-paragraph">AppWorkload.log showed another provider-state query from 09:34:39.412 until 09:44:39.468. The content inbox appeared immediately afterward. The request for selected app policies then completed in about half a second.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Original deployment milestone</strong></td><td><strong>October 29 UTC</strong></td></tr></thead><tbody><tr><td>Startup ESP provider query begins</td><td>09:15:33.781</td></tr><tr><td>Provider-state message appears</td><td>09:24:39.121</td></tr><tr><td>Provider updates finish logging</td><td>09:34:39.341</td></tr><tr><td>Later AppWorkload provider query returns</td><td>09:44:39.468</td></tr><tr><td>Content inbox is created</td><td>09:44:39.617</td></tr><tr><td>Selected app-policy request and response</td><td>09:44:40.566 to 09:44:41.074</td></tr><tr><td>All six applicable device apps complete</td><td>09:51:03.859</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The request returned nine policy objects, of which six were applicable required apps tracked by ESP. Nine objects in the response did not mean nine blocking apps were installed. That put the delay before app content processing. With the later service request returning in about half a second, I wanted to see what IME had been waiting for inside Windows.</p>
+
+
+
+<h2 id="h-how-autopilot-self-deploying-mode-prepares-win32-apps" class="wp-block-heading">How Autopilot Self-Deploying Mode Prepares Win32 Apps</h2>
+
+
+
+<p class="wp-block-paragraph">During Autopilot self-deploying mode, Windows connects to the network, gets its Autopilot profile, joins Microsoft Entra ID, and enrolls into management (Intune) without a user signing in. It then receives device configuration, and the IME starts processing its workloads. Those activities can overlap. [9]</p>
+
+
+
+<p class="wp-block-paragraph">Before processing Win32 apps, IME prepares ESP tracking through Windows’ MDM interfaces. It reads provider state, registers the work it will track, and reports progress. This tracking data refers to the IME as Sidecar. [1]</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="650" height="379" src="https://patchmypc.com/app/uploads/2026/11/image-16.jpg" alt="The six-stage overview from the presentation, adapted for this article. Device policy work and IME app preparation can overlap; the flow does not imply a fixed duration." class="wp-image-200131" style="width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-16.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-16-300x175.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<h2 id="h-why-the-ime-calls-windows-before-installing-apps" class="wp-block-heading">Why the IME Calls Windows Before Installing Apps</h2>
+
+
+
+<p class="wp-block-paragraph">Those gaps surrounded WMI calls that read or update Sidecar’s ESP tracking state. WMI is the Windows interface IME uses to reach that information. The calls are synchronous: the calling IME thread cannot continue until Windows returns.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="345" src="https://patchmypc.com/app/uploads/2026/11/image-13.jpg" alt="The app path waits for a Windows ESP call before it can reach later app work. " class="wp-image-200127" style="aspect-ratio:1.8840579710144927;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-13.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-13-300x159.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The October 29 log places two provider updates inside one long gap. It does not show which update consumed the time. To follow the individual Windows calls, we needed the later WPR trace.</p>
+
+
+
+<h2 id="h-group-policy-event-1502-reveals-three-ten-minute-delay-in-autopilot-self-deploying-mode" class="wp-block-heading">Group Policy Event 1502 Reveals Three Ten Minute Delay in Autopilot Self-Deploying Mode</h2>
+
+
+
+<p class="wp-block-paragraph">This is where the System event log became interesting. It contained three Group Policy processing records, each lasting nearly ten minutes.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Group Policy event 1502 record</strong></td><td><strong>Processing time</strong></td></tr></thead><tbody><tr><td>562</td><td>600141 milliseconds</td></tr><tr><td>564</td><td>600172 milliseconds</td></tr><tr><td>566</td><td>600265 milliseconds</td></tr><tr><td>568</td><td>297 milliseconds<br></td></tr></tbody></table></figure>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="240" src="https://patchmypc.com/app/uploads/2026/11/image-26-1024x240.png" alt="" class="wp-image-200145" srcset="https://patchmypc.com/app/uploads/2026/11/image-26-1024x240.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-26-300x70.png 300w, https://patchmypc.com/app/uploads/2026/11/image-26-765x179.png 765w, https://patchmypc.com/app/uploads/2026/11/image-26-1536x359.png 1536w, https://patchmypc.com/app/uploads/2026/11/image-26-2048x479.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Three passes at almost exactly ten minutes each, followed by one that finished in less than a second. That gave us a much more specific pattern to investigate. The General message says the settings were processed successfully. The elapsed time is in Details. The Event Viewer capture above is from October 30 and shows the same ten-minute pattern in that separate run.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="224" src="https://patchmypc.com/app/uploads/2026/11/image-15.jpg" alt="Three measured ten-minute Group Policy passes in the October 29 deployment. The older evidence does not identify a specific Shared PC node for each pass." class="wp-image-200129" style="aspect-ratio:2.9017857142857144;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-15.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-15-300x103.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The SharedPCSetup.log supplied the next connection. In the October 30 deployment, its messages surrounded three ten-minute gaps, with <strong>LeaveCriticalPolicySection failures appearing after the waits</strong>. That file is normally at C:\Windows\SharedPCSetup.log. [2]</p>
+
+
+
+<p class="wp-block-paragraph">These are separate deployments. The October 29 records establish the original three slow Group Policy passes. The October 30 text log connects the same kind of delay to Shared PC work. The detailed WPR recording comes from a third run on November 6.</p>
+
+
+
+<h2 id="h-why-intune-shared-pc-settings-use-local-group-policy" class="wp-block-heading">Why Intune Shared PC Settings Use Local Group Policy</h2>
+
+
+
+<p class="wp-block-paragraph">Intune delivers the Shared PC configuration to Windows. The Shared PC Configuration Service Provider, or CSP, carries out the changes. Its implementation lives in <strong>SharedPCCSP.dll.</strong></p>
+
+
+
+<p class="wp-block-paragraph">Microsoft&#8217;s technical reference explicitly lists local Group Policy settings configured by Shared PC mode. The education, power, and sign-in options also configure local GPO settings. An Intune-managed device can therefore be doing local Group Policy work without receiving a domain GPO. [2]</p>
+
+
+
+<p class="wp-block-paragraph">Shared PC edits and saves local GPO storage, then requests a refresh. GPSVC, the Group Policy service, processes that configuration. Saving persists the settings and updates the GPO revision; processing them is a separate operation. [3]</p>
+
+
+
+<p class="wp-block-paragraph">So yes, the policy can already be in the registry. That tells us the value was saved. It does not tell us that the rest of Shared PC processing has finished.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="294" src="https://patchmypc.com/app/uploads/2026/11/image-14.jpg" alt="An Intune-delivered Shared PC setting can be implemented through local Group Policy. Saving that configuration and processing it are separate steps." class="wp-image-200130" style="aspect-ratio:2.2108843537414966;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-14.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-14-300x136.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<h2 id="h-the-leavecriticalpolicysection-error-comes-after-the-wait" class="wp-block-heading">The LeaveCriticalPolicySection Error Comes After the Wait</h2>
+
+
+
+<p class="wp-block-paragraph">LeaveCriticalPolicySection appeared in the Shared PC log after each ten-minute gap. The failure was logged when execution continued, and the code tried to clean up.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="634" height="28" src="https://patchmypc.com/app/uploads/2026/11/image-18.png" alt="" class="wp-image-200132" style="aspect-ratio:22.642857142857142;width:634px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-18.png 634w, https://patchmypc.com/app/uploads/2026/11/image-18-300x13.png 300w" sizes="(max-width: 634px) 100vw, 634px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The older logs also contained a 0x80070020 sharing-violation failure during an education-policy update. That is a real update error. Its message alone doesn&#8217;t identify the resource involved or explain what started the wait.</p>
+
+
+
+<p class="wp-block-paragraph">That was as far as the text logs could take us. To explain the wait, I needed the WPR trace to show who held the policy section and which request arrived next.</p>
+
+
+
+<h2 id="h-tracing-the-shared-pc-delay-with-wpr" class="wp-block-heading">Tracing the Shared PC Delay with WPR</h2>
+
+
+
+<p class="wp-block-paragraph">The November 6 trace captured two long Shared PC operations and a fast one between them. The SharedPCSetup.log excerpt below is from the earlier October 30 run.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>November 6 operation</strong></td><td><strong>Start UTC</strong></td><td><strong>End UTC</strong></td><td><strong>Elapsed</strong></td></tr></thead><tbody><tr><td>Shared PC with OneDrive sync</td><td>13:30:31.160</td><td>13:40:31.221</td><td>600.061 seconds</td></tr><tr><td>Education policy operation</td><td>13:40:31.371</td><td>13:40:31.413</td><td>0.042 seconds</td></tr><tr><td>Power policy operation</td><td>13:40:31.440</td><td>13:50:31.462</td><td>600.021 seconds</td></tr></tbody></table></figure>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="649" height="340" src="https://patchmypc.com/app/uploads/2026/11/image-20.png" alt="" class="wp-image-200136" style="aspect-ratio:1.9088235294117648;width:649px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-20.png 649w, https://patchmypc.com/app/uploads/2026/11/image-20-300x157.png 300w" sizes="(max-width: 649px) 100vw, 649px" /></figure>
+
+
+
+<p class="wp-block-paragraph">GPTrace recorded a reader held for about 600 seconds and named omadmclient.exe, the Windows MDM client, as its owner. The event header can belong to GPSVC; the owner named in the message identifies whose reader was being recovered.</p>
+
+
+
+<p class="wp-block-paragraph">The trace calls these policy sections readers and writers. A reader temporarily prevents Group Policy from starting its exclusive processing. GPSVC needs the writer side to do that processing. A reader here does not make registry access read-only. Shared PC can edit and save local GPO storage while holding it. The lock coordinates Group Policy processing.</p>
+
+
+
+<p class="wp-block-paragraph">Multiple readers can normally run together. However, once a writer is waiting, the inspected GPSVC code makes new readers wait behind it. This allows the writer to get a turn. Before following that queue, I needed to understand why the Windows MDM client was holding a reader in the first place.</p>
+
+
+
+<h2 id="h-how-mdmwinsovergp-changes-windows-policy-processing" class="wp-block-heading">How MDMWinsOverGP Changes Windows Policy Processing</h2>
+
+
+
+<p class="wp-block-paragraph">The MDM diagnostics resolved ControlPolicyConflict/MDMWinsOverGP to 1. Event 813 recorded that value at Information level: a policy being set, not a failed command. The registry exports also contained _ProviderSet and the winning enrollment provider. The flag was already set before the Shared PC work began.</p>
+
+
+
+<p class="wp-block-paragraph">In Event Viewer, these MDM records are under Applications and Services Logs, Microsoft, Windows, DeviceManagement-Enterprise-Diagnostics-Provider, Admin. The Group Policy 1502 records are under Windows Logs, System.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="666" src="https://patchmypc.com/app/uploads/2026/11/image-27-1024x666.png" alt="Original MDM Admin EVTX record 279, Event 813, at 09:14:36.6771320 UTC on October 29. The event level is Information. Its message and EventData record ControlPolicyConflict, MDMWinsOverGP and integer 0x1." class="wp-image-200147" srcset="https://patchmypc.com/app/uploads/2026/11/image-27-1024x666.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-27-300x195.png 300w, https://patchmypc.com/app/uploads/2026/11/image-27-767x499.png 767w, https://patchmypc.com/app/uploads/2026/11/image-27.png 1251w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">MDMWinsOverGP gives supported Policy CSP settings precedence over their equivalent Group Policy settings. Its documented precedence scope is Policy CSP. The connection to the separate Shared PC CSP in this case comes from the Windows configuration manager code around the transaction. [4]</p>
+
+
+
+<p class="wp-block-paragraph">Inside configmanager2.dll, MdmWinsOverGp_BlockGp calls MdmWinsOverGp_IsMdmOverrideSet. That helper reads ControlPolicyConflict/MDMWinsOverGP through PolicyManager_GetPolicy. The returned policy DWORD is separate from the API success or failure result.</p>
+
+
+
+<p class="wp-block-paragraph">After a successful read, a zero flag skips these policy-section acquisitions. With a nonzero flag and valid empty handles, BlockGp enters the user policy section and then the machine policy section. CConfigManager2::ExecuteBatch keeps those sections while executing the transaction, then runs the release path afterward.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="340" src="https://patchmypc.com/app/uploads/2026/11/image-18.jpg" alt=" Readable reconstruction of the flag check and enabled path in configmanager2.dll. The policy DWORD and the API HRESULT are separate values. This is a simplified success path, with error and handle checks omitted, rather than Microsoft source code." class="wp-image-200134" style="aspect-ratio:1.911764705882353;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-18.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-18-300x157.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The WPR acquisition stack matched that exact code path. The outer reader was acquired through MdmWinsOverGp_BlockGp. This tied the setting to the lock actually held in the reproduction. </p>
+
+
+
+<p class="wp-block-paragraph">Event 881 records a mapped GP operation being blocked under MDMWins. In the October 29 records, record 532 shares its ActivityID with System Event 1502 record 562, linking the OneDrive operation to the first slow pass. These events appeared as processing resumed; their count does not measure ten-minute waits.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="160" src="https://patchmypc.com/app/uploads/2026/11/image-28-1024x160.png" alt="" class="wp-image-200148" srcset="https://patchmypc.com/app/uploads/2026/11/image-28-1024x160.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-28-300x47.png 300w, https://patchmypc.com/app/uploads/2026/11/image-28-763x119.png 763w, https://patchmypc.com/app/uploads/2026/11/image-28-1536x240.png 1536w, https://patchmypc.com/app/uploads/2026/11/image-28-2048x319.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">For Windows Update specifically, there is now a better option. The new <a href="https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/">IgnoreWindowsUpdateGroupPolicies</a> setting allows Windows Update to ignore existing Group Policy settings entirely, without relying on MDMWinsOverGP.</p>
+
+
+
+<h2 id="h-why-the-shared-pc-worker-cannot-get-its-policy-reader" class="wp-block-heading">Why the Shared PC Worker Cannot Get Its Policy Reader</h2>
+
+
+
+<p class="wp-block-paragraph">Shared PC did its local GPO work on another thread in the same omadmclient.exe process. The main MDM thread waited for that specific worker to finish while holding its outer reader.</p>
+
+
+
+<p class="wp-block-paragraph">The first two worker batches acquired their own readers, edited and saved the local GPO, requested refresh, and released their readers. The refresh requests returned in milliseconds.</p>
+
+
+
+<p class="wp-block-paragraph">Then the timing changed. GPSVC queued a writer before the next Shared PC reader request arrived.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="390" src="https://patchmypc.com/app/uploads/2026/11/image-19.jpg" alt="The waiting diagram from the presentation, adapted to show the two MDM threads and the queued Group Policy writer. This is the order captured in the first November 6 wait." class="wp-image-200137" style="aspect-ratio:1.6666666666666667;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-19.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-19-300x180.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The WPR trace shows the order of those requests.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>November 6 UTC</strong></td><td><strong>What the trace records</strong></td></tr></thead><tbody><tr><td>13:30:31.156001</td><td>Main MDM thread holds its machine reader</td></tr><tr><td>13:30:31.195828</td><td>GPSVC queues a writer</td></tr><tr><td>13:30:31.195904</td><td>Previous Shared PC worker reader is released</td></tr><tr><td>13:30:31.196256</td><td>Shared PC requests its next machine reader</td></tr><tr><td>13:30:31.196595</td><td>GPSVC records that the new reader must wait</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The next Shared PC reader was behind the waiting writer. The writer needed the main MDM reader released. The main MDM thread was still waiting for Shared PC to finish.</p>
+
+
+
+<h2 id="h-following-shared-pc-through-the-windows-dlls" class="wp-block-heading">Following Shared PC Through the Windows DLLs</h2>
+
+
+
+<p class="wp-block-paragraph">I checked the compiled Windows instructions and Microsoft public symbols against the captured stack offsets. The flow below separates the main MDM thread from the Shared PC worker, so we can follow the handoff without reading assembly instructions.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="491" src="https://patchmypc.com/app/uploads/2026/11/image-20.jpg" alt="The DLL handoff in the captured first November 6 wait. The main thread retains its outer machine-policy reader while waiting for a separate Shared PC work item. The worker requests another reader before editing the local GPO." class="wp-image-200138" style="aspect-ratio:1.3238289205702647;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-20.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-20-300x227.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">SharedPCSettings::_ConfigurePolicies queues its worker through SHCore.dll’s SHTaskPoolQueueTask with option 0x20. That option waits for worker completion without a timeout. The completion event is signalled only after the worker returns.</p>
+
+
+
+<p class="wp-block-paragraph">The worker itself calls EnterCriticalPolicySection before opening and editing the local GPO. In the stalled OneDrive-specific batch, it had not yet reached the value write. TRUE selects machine policy; the trace identifies the request as a reader.</p>
+
+
+
+<p class="wp-block-paragraph">The Shared PC code also explains the enabled marker in the registry. In the OneDrive-enabled mode, it can write SharedPCMode=1 before finishing the common policy batch and the OneDrive-specific batch. That marker can already exist while later work is still waiting.</p>
+
+
+
+<p class="wp-block-paragraph">This did not require opposing OneDrive settings. Both collected assignments requested DisableOneDriveFileSync=0, consistent with the Shared PC override. Provider, NodeCache and diagnostic mapped-value records establish those assignments.</p>
+
+
+
+<p class="wp-block-paragraph">The code and trace point to a Windows locking bug involving the MDM configuration manager and Shared PC worker. The parent keeps its reader while waiting for a worker whose next reader can queue behind a writer. A Windows repair would need to break that dependency.</p>
+
+
+
+<h2 id="h-why-shared-pc-processing-resumes-after-ten-minutes" class="wp-block-heading">Why Shared PC Processing Resumes After Ten Minutes</h2>
+
+
+
+<p class="wp-block-paragraph">Microsoft documents a maximum ten-minute holding time for the policy section. The inspected API helper also supplies 600000 milliseconds as its timeout. [5]</p>
+
+
+
+<p class="wp-block-paragraph">Around 13:40:31.205, the trace recorded forced-reader recovery naming omadmclient.exe. At the same boundary, the worker&#8217;s request timed out and logged Timed Out Continuing. It continued with GPLOCK_TIMEOUT_HANDLE, a special timeout marker rather than a normally acquired reader.</p>
+
+
+
+<p class="wp-block-paragraph">The worker could proceed with its remaining work. Its later Leave call encountered that timeout marker. The inspected cleanup branch returns failure without setting a fresh last-error value, so an older thread error can appear in the Shared PC cleanup message. That explains why the Leave error alone cannot identify the initiating failure.</p>
+
+
+
+<p class="wp-block-paragraph">The next education-policy operation finished in 42 milliseconds. Its worker obtained a reader before GPSVC queued the next writer. The power operation got the opposite order and spent another ten minutes waiting.</p>
+
+
+
+<p class="wp-block-paragraph">The education setting was false in both diagnostic collections. Clearing its local policy entries still requires work. The fast reproduction was not caused by leaving that setting out.</p>
+
+
+
+<p class="wp-block-paragraph">The older deployment recorded three slow passes, while this trace recorded two. The reproduction shows exactly how the ordering allows one batch through and delays another. The older records do not contain enough thread detail to identify its precise extra occurrence.</p>
+
+
+
+<h2 id="h-why-win32-apps-got-a-delay-while-remediation-scripts-run" class="wp-block-heading">Why Win32 Apps Got A Delay While Remediation Scripts Run</h2>
+
+
+
+<p class="wp-block-paragraph">With that waiting order established, we could return to IME. Its first Windows call enumerated ESP policy-provider information. The later call updated tracked-resource information.</p>
+
+
+
+<p class="wp-block-paragraph">Both calls reached the MDM WMI provider, then configmanager2. Their user-policy acquisitions were quick; their machine-policy requests waited behind the queued writer.The IME had to wait for those Windows calls before continuing Win32 preparation.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="170" src="https://patchmypc.com/app/uploads/2026/11/image-21.jpg" alt="The IME handoff from the presentation, with the Windows-side request made explicit. The calling Win32 preparation thread waits in machine-policy coordination." class="wp-image-200139" style="aspect-ratio:3.823529411764706;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-21.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-21-300x78.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>IME operation on November 6</strong></td><td><strong>IME caller wait interval UTC</strong></td><td><strong>Elapsed</strong></td></tr></thead><tbody><tr><td>Read ESP provider information</td><td>13:31:03.443 to 13:40:31.305</td><td>567.862 seconds</td></tr><tr><td>Update tracked-resource information</td><td>13:40:31.469 to 13:50:31.578</td><td>600.109 seconds</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">IME joined the first wait after it was already underway. That is why its logged call lasted less than ten minutes.</p>
+
+
+
+<p class="wp-block-paragraph">The October 30 logs showed HealthScripts executing after the first wait had begun. Three packages produced five PowerShell executions, including detection, remediation and a post-remediation check; one detection script made real WinRE changes. The November 6 process records also show HealthScripts running during that run’s first wait. Its separate scheduler and execution path could continue while Win32 preparation waited.</p>
+
+
+
+<p class="wp-block-paragraph">The ordinary platform PowerShell workload received zero assigned policies in these logs. Microsoft documents that Sidecar ESP app tracking covers Win32 apps rather than PowerShell scripts; that does not mean every PowerShell workload bypasses ESP. [6]</p>
+
+
+
+<h2 id="h-when-win32-app-detection-and-installation-resume" class="wp-block-heading">When Win32 App Detection and Installation Resume</h2>
+
+
+
+<p class="wp-block-paragraph">The last long IME call in the November 6 trace returned at 13:50:31.578. Custom Win32 detection started at 13:50:33.477. The first captured IME Win32 installer after that release was VC_redist.x86.exe, launched by IME at 13:51:01.449. The x64 installer followed at 13:51:24.461.</p>
+
+
+
+<p class="wp-block-paragraph">Detection and installation are different milestones. The trace shows the app path moving forward once the blocked Windows calls return. It does not cover all six apps completing in that reproduction; the 09:51:03 completion belongs to the original October 29 run.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="368" src="https://patchmypc.com/app/uploads/2026/11/image-22.jpg" alt=" The November 6 waits and the return to app work. Edu is compressed to a marker. Final app milestones are not drawn to time scale; the HealthScripts bar shows the execution interval." class="wp-image-200140" style="aspect-ratio:1.766304347826087;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-22.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-22-300x170.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The October 30 logs also contained two later WMI queries that each reached a five-minute timeout. Those application-side query timers are separate from Group Policy’s ten-minute holding limit.</p>
+
+
+
+<h2 id="h-how-autopatch-edge-update-enabled-mdmwinsovergp" class="wp-block-heading">How Autopatch Edge Update Enabled MDMWinsOverGP</h2>
+
+
+
+<p class="wp-block-paragraph">That still left the source of MDMWinsOverGP to explain. Checking the assigned profiles confirmed it: the Autopatch Edge Update profile configured the flag to 1.</p>
+
+
+
+<p class="wp-block-paragraph">The screenshot below shows MDM Wins Over GP alongside Microsoft Edge Update. It shows Beta with Target Channel override enabled; the deployment logs recorded Stable.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="327" src="https://patchmypc.com/app/uploads/2026/11/image-21.png" alt="Supplied profile settings screenshot. MDM Wins Over GP is enabled alongside Microsoft Edge Update. This image shows the Beta channel." class="wp-image-200141" style="aspect-ratio:1.9877675840978593;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-21.png 650w, https://patchmypc.com/app/uploads/2026/11/image-21-300x151.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Autopatch generates Edge Update profiles for each group and deployment ring. [8] MDMWinsOverGP gives supported MDM policies precedence over equivalent Group Policy settings. [4] Protecting the managed update configuration from a conflicting GPO is therefore a plausible reason for including it. I could not find a published Microsoft explanation confirming that Autopatch design choice.</p>
+
+
+
+<p class="wp-block-paragraph">Another tenant investigation also found this setting in Autopatch Edge and Microsoft 365 Apps update profiles. [7]</p>
+
+
+
+<p class="wp-block-paragraph">The device logs also showed Edge ADMX processing immediately before MDMWinsOverGP was set, followed by the Stable channel configuration.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="229" src="https://patchmypc.com/app/uploads/2026/11/image-23.jpg" alt="The assigned Autopatch Edge Update profile was confirmed to set MDMWinsOverGP=1. The later locking behavior is established by the trace and code." class="wp-image-200142" style="aspect-ratio:2.8384279475982535;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-23.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-23-300x106.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The profile name makes the effect easy to miss. <strong>MDMWinsOverGP is a device-level setting</strong>. Once enabled,<strong> the configuration manager reads it for subsequent batches. In our trace, that protection covered the Shared PC transaction.</strong> With it causing a big delay during the Autopilot enrollment</p>
+
+
+
+<h2 id="h-the-autopilot-shared-pc-timeline-from-enrollment-to-apps" class="wp-block-heading">The Autopilot Shared PC Timeline from Enrollment to Apps</h2>
+
+
+
+<p class="wp-block-paragraph">Now we can put the whole sequence together, from enrollment to the first Win32 apps. The detailed waiting order and recovery steps below come from the November 6 trace.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="613" src="https://patchmypc.com/app/uploads/2026/11/image-24.jpg" alt="The complete flow part one. Initial provisioning is schematic; the retained reader, queued writer and waiting Shared PC and IME requests follow the November 6 evidence. The assigned Autopatch Edge Update profile was confirmed as a source of MDMWinsOverGP=1." class="wp-image-200143" style="aspect-ratio:1.0603588907014683;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-24.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-24-300x283.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">And the corrosponding Windows MDM &#8211;&gt; IME HANDOFF zoomed in</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="613" src="https://patchmypc.com/app/uploads/2026/11/image-25.jpg" alt="The complete flow part two. Recovery, the fast education-policy operation, the second policy wait and the app process milestones belong to November 6. The October 29 three-pass deployment is a separate run." class="wp-image-200144" style="aspect-ratio:1.0603588907014683;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-25.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-25-300x283.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<h2 id="h-excluding-the-autopatch-profile-resolved-the-delay" class="wp-block-heading">Excluding the Autopatch Profile Resolved the Delay</h2>
+
+
+
+<p class="wp-block-paragraph">After we found out what could cause the delay, we excluded the shared devices from the Autopatch Edge policy. Excluding the affected Shared PC devices from the Autopatch Edge Update profile containing MDMWinsOverGP removed the delay</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="344" height="105" src="https://patchmypc.com/app/uploads/2026/11/image-29.png" alt="" class="wp-image-200311" srcset="https://patchmypc.com/app/uploads/2026/11/image-29.png 344w, https://patchmypc.com/app/uploads/2026/11/image-29-300x92.png 300w" sizes="(max-width: 344px) 100vw, 344px" /></figure>
+
+
+
+<p class="wp-block-paragraph">As shown above&#8230; the device that first took more over then 35 minutes&#8230; was now enrolled withn 7 minutes That confirmed a workaround for this deployment. </p>
+
+
+
+<h2 id="h-troubleshooting-the-same-autopilot-shared-pc-delay" class="wp-block-heading">Troubleshooting the Same Autopilot Shared PC Delay</h2>
+
+
+
+<p class="wp-block-paragraph">If you are seeing the same Autopilot delay, start by lining up the ordinary logs and registry state. Those checks can tell you whether a WPR trace is the next useful step.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Check</strong></td><td><strong>What to look for</strong></td></tr></thead><tbody><tr><td>IME and AppWorkload</td><td>A long gap around ESP state calls before app content or installation work</td></tr><tr><td>System event 1502</td><td>Repeated ProcessingTimeInMilliseconds values close to 600000</td></tr><tr><td>Device configuration</td><td>Shared PC settings and an effective MDMWinsOverGP value of 1</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">This read-only query shows the device&#8217;s conflict setting and its provider metadata.</p>
+
+
+
+<p class="wp-block-paragraph">$base = &#8216;HKLM:\SOFTWARE\Microsoft\PolicyManager\current\device&#8217;<br>Get-ItemProperty -LiteralPath &#8220;$base\ControlPolicyConflict&#8221; |<br>&nbsp;&nbsp;&nbsp; Select-Object MDMWinsOverGP, MDMWinsOverGP_ProviderSet,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MDMWinsOverGP_WinningProvider</p>
+
+
+
+<p class="wp-block-paragraph">Matching those checks gives you a reason to record WPR. Confirm the owner of the outer reader, the queued writer, and the worker&#8217;s later reader request. The symptoms and registry value alone do not prove the same failure. Normalize UTC and local timestamps before lining up the evidence.</p>
+
+
+
+<h2 id="h-summary" class="wp-block-heading">Summary</h2>
+
+
+
+<p class="wp-block-paragraph">During Autopilot self-deployment, Windows stalled while applying Shared PC settings. The assigned Autopatch Edge Update profile enabled MDMWinsOverGP, causing MDM to retain a policy reader while waiting for its Shared PC worker.</p>
+
+
+
+<p class="wp-block-paragraph">Group Policy needed that reader released. The worker’s next reader request was waiting behind Group Policy. The tasks were waiting for each other.</p>
+
+
+
+<p class="wp-block-paragraph">Windows recovered after roughly ten minutes, but later batches could repeat the wait. The IME’s synchronous ESP calls joined the same wait, delaying Win32 app preparation. Remediation scripts could continue through a separate path.</p>
+
+
+
+<p class="wp-block-paragraph">The code and trace point to a Windows locking bug. Excluding the Autopatch profile containing MDMWinsOverGP resolved the delay in this deployment.</p>
+
+
+
+<h2 id="h-references-and-evidence" class="wp-block-heading">References and Evidence</h2>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/enrollmentstatustracking-csp">[1] Microsoft EnrollmentStatusTracking CSP</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/configuration/shared-pc/shared-pc-technical">[2] Microsoft Shared PC technical reference and troubleshooting</a>&nbsp; |&nbsp; <a href="https://learn.microsoft.com/en-us/windows/configuration/shared-pc/set-up-shared-or-guest-pc#troubleshooting-shared-pc">Shared PC troubleshooting</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/win32/api/gpedit/nf-gpedit-igrouppolicyobject-save">[3] Microsoft IGroupPolicyObject Save</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-controlpolicyconflict">[4] Microsoft ControlPolicyConflict Policy CSP</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/win32/api/userenv/nf-userenv-entercriticalpolicysection">[5] Microsoft EnterCriticalPolicySection</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp">[6] Microsoft Understanding and troubleshooting the Enrollment Status Page</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://sastu-insights.com/posts/How-Windows-Autopatch-Tattooed-My-Edge-Settings/#where-did-mdmwinsovergp-come-from">[7] Sastu Insights How Windows Autopatch Tattooed My Edge Settings</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-edge">[8] Microsoft Windows Autopatch Microsoft Edge updates</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/autopilot/self-deploying">[9] Microsoft Windows Autopilot self deploying mode</a></p>
+<p>The post <a href="https://patchmypc.com/blog/how-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/">How MDMWinsOverGP Caused a 30 Minute Autopilot App Delay</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+		
+		
+		<media:content url="https://patchmypc.com/app/uploads/2026/11/26e289d8-7a30-447a-825c-74cfdcf38672-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/11/26e289d8-7a30-447a-825c-74cfdcf38672-300x169.png" width="300" height="169" /></media:content>
+	</item>
+		<item>
 		<title>Patch My PC Publisher Production Version 3.26.10019 Released</title>
 		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-10019-released/?utm_term=rss</link>
 		
@@ -225,7 +782,7 @@
 
 
 
-<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="683" src="https://patchmypc.com/app/uploads/2026/10/image-40-1024x683.png" alt="" class="wp-image-199445" srcset="https://patchmypc.com/app/uploads/2026/10/image-40-1024x683.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-40-300x200.png 300w, https://patchmypc.com/app/uploads/2026/10/image-40-768x512.png 768w, https://patchmypc.com/app/uploads/2026/10/image-40.png 1536w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="683" src="https://patchmypc.com/app/uploads/2026/10/image-40-1024x683.png" alt="" class="wp-image-199445" srcset="https://patchmypc.com/app/uploads/2026/10/image-40-1024x683.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-40-300x200.png 300w, https://patchmypc.com/app/uploads/2026/10/image-40-768x512.png 768w, https://patchmypc.com/app/uploads/2026/10/image-40.png 1536w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
 
 
 
@@ -2448,99 +3005,5 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/10/4a4e184f-608f-4b98-be3c-4fded2799c68-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/10/4a4e184f-608f-4b98-be3c-4fded2799c68-300x169.png" width="300" height="169" /></media:content>
 	</item>
-		<item>
-		<title>Patch My PC Publisher Production Version 3.1.1.0 Released</title>
-		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
-		<pubDate>Wed, 30 Sep 2026 12:35:32 +0000</pubDate>
-				<category><![CDATA[Production Release]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=195900</guid>
-
-					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Features Improvements Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/">Patch My PC Publisher Production Version 3.1.1.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
-
-
-
-<p class="wp-block-paragraph">This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&nbsp;<strong><a href="https://patchmypc.com/publishing-service-setup-documentation">MSI installer</a></strong>.</p>
-
-
-
-<h2 id="h-features" class="wp-block-heading">Features</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Add support for content distribution overrides at the Product, Vendor, and All Vendors level. </li>
-
-
-
-<li>Adds full customization of the default command line.</li>
-</ul>
-
-
-
-<h3 id="h-improvements" class="wp-block-heading">Improvements</h3>
-
-
-
-<ul class="wp-block-list">
-<li>Adds republishing support for metadata-only WSUS products.</li>
-
-
-
-<li>Adds Version and Release Date columns in Show Package Info.</li>
-
-
-
-<li>Improves accessibility across Publisher with better screen reader support, keyboard navigation, tab order, visible focus, High Contrast support, and zoom/reflow behavior.</li>
-
-
-
-<li>Performance improvements throughout the service and UI.</li>
-
-
-
-<li>Accessibility improvements throughout the UI. </li>
-</ul>
-
-
-
-<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Fixes various bugs with settings save, backup, and restore.</li>
-
-
-
-<li>Restores coexistence indicator for public catalog apps.</li>
-
-
-
-<li>Fixes sync and publish issues, including missed catch-up syncs, double syncs, stalled saves, weekly syncs skipping after restart or upgrade, and republish problems.</li>
-
-
-
-<li>Fixes product tree, selection, filter, and right-click behavior, including filter resets, refreshes after auto-enrollment, expander handling, and vendor checkbox updates.</li>
-
-
-
-<li>Fixes service, startup, and logging issues, including invalid SMS Provider crashes, restart-service crashes, redundant connection warnings, and incorrect log file locations.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-1-0-released/">Patch My PC Publisher Production Version 3.1.1.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-			</item>
 	</channel>
 </rss>
