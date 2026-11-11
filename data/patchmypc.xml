@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Tue, 10 Nov 2026 13:02:36 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 11 Nov 2026 08:48:32 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,8 +29,8 @@
 	<height>32</height>
 </image> 
 	<item>
-		<title>How MDMWinsOverGP Caused a 30 Minute Autopilot App Delay</title>
-		<link>https://patchmypc.com/blog/how-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/?utm_term=rss</link>
+		<title>How Autopatch Caused a 30 Minute App Delay in Autopilot</title>
+		<link>https://patchmypc.com/blog/how-autopatch-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/?utm_term=rss</link>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Tue, 10 Nov 2026 12:59:08 +0000</pubDate>
@@ -38,7 +38,7 @@
 		<guid isPermaLink="false">https://patchmypc.com/?p=200108</guid>
 
 					<description><![CDATA[<p>Imagine waiting 30 minutes during Autopilot before your Win32 apps even start installing. The Intune Management Extension was running, but nothing happened. By looking at the IME logs, Group Policy events, and a WPR trace, we discovered what was causing the delay and how an Autopatch policy was involved.</p>
-<p>The post <a href="https://patchmypc.com/blog/how-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/">How MDMWinsOverGP Caused a 30 Minute Autopilot App Delay</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/blog/how-autopatch-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/">How Autopatch Caused a 30 Minute App Delay in Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></description>
 										<content:encoded><![CDATA[
 <p class="wp-block-paragraph">Have you ever run into an issue where Autopilot Self-Deploying Mode had a major application installation delay? Jeroen Burgerhout reached out to me with a case like that. He was using Autopilot self-deploying mode, with a Shared PC configuration assigned through Intune. During the device phase of the Enrollment Status Page, the deployment spent roughly thirty minutes waiting before the required Win32 apps started installing.</p>
@@ -437,7 +437,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="327" src="https://patchmypc.com/app/uploads/2026/11/image-21.png" alt="Supplied profile settings screenshot. MDM Wins Over GP is enabled alongside Microsoft Edge Update. This image shows the Beta channel." class="wp-image-200141" style="aspect-ratio:1.9877675840978593;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-21.png 650w, https://patchmypc.com/app/uploads/2026/11/image-21-300x151.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/11/image-21.png"><img decoding="async" width="650" height="327" src="https://patchmypc.com/app/uploads/2026/11/image-21.png" alt="Supplied profile settings screenshot. MDM Wins Over GP is enabled alongside Microsoft Edge Update. This image shows the Beta channel." class="wp-image-200141" style="aspect-ratio:1.9877675840978593;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-21.png 650w, https://patchmypc.com/app/uploads/2026/11/image-21-300x151.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></a></figure>
 
 
 
@@ -578,7 +578,7 @@
 
 
 <p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/autopilot/self-deploying">[9] Microsoft Windows Autopilot self deploying mode</a></p>
-<p>The post <a href="https://patchmypc.com/blog/how-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/">How MDMWinsOverGP Caused a 30 Minute Autopilot App Delay</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/blog/how-autopatch-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/">How Autopatch Caused a 30 Minute App Delay in Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
 		
