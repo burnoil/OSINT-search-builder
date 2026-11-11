@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Wed, 11 Nov 2026 08:48:32 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 11 Nov 2026 17:58:51 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,185 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Preview Version 3.26.11013.0 Released</title>
+		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Wed, 11 Nov 2026 17:58:49 +0000</pubDate>
+				<category><![CDATA[Preview Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=200508</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Improvements Fixes</p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/">Patch My PC Publisher Preview Version 3.26.11013.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<h2 id="h-improvements" class="wp-block-heading">Improvements</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Adds access to wsyncmgr.log in remote console sessions.</li>
+
+
+
+<li>Reuses cached Intune sign-in tokens to reduce repeated authentication requests during tenant syncs.</li>
+
+
+
+<li>Improves accessibility, keyboard navigation, and readability across the Publisher.</li>
+
+
+
+<li>Consolidates product configuration menus.</li>
+</ul>
+
+
+
+<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Fixes next-run calculations for Monthly and Custom schedules, including the Last weekday.</li>
+
+
+
+<li>Prevents Publisher from waiting indefinitely for feature checks behind TLS-inspecting proxies.</li>
+
+
+
+<li>Restores support for UNC Additional Content paths when copying pre-install and post-install scripts during sync.</li>
+
+
+
+<li>Refreshes schedule information in remote console sessions without restarting Publisher.</li>
+
+
+
+<li>Refreshes settings-save status in remote console sessions.</li>
+
+
+
+<li>Identifies products managed through Patch My PC Cloud for coexistence indicators and overlapping-deployment warnings.</li>
+
+
+
+<li>Expands folders containing the current console-folder selection after refresh.</li>
+
+
+
+<li>Fixes content-copy errors when users with Publisher Intune permissions apply settings.</li>
+
+
+
+<li>Preserves app selections from both administrators when separate sessions merge settings.</li>
+
+
+
+<li>Updates published Intune application descriptions during metadata sync to reflect changes made in Publisher.</li>
+
+
+
+<li>Preserves the default language when clearing the conflicting-process language filter.</li>
+
+
+
+<li>Clarifies custom application property validation messages, including missing icon files, before saving.</li>
+
+
+
+<li>Fixes settings saves rejecting unchanged Intune or SMTP OAuth secrets because saved sign-in address formats differ.</li>
+
+
+
+<li>Revises published WSUS EXE updates when installer return codes no longer match the expected configuration.</li>
+
+
+
+<li>Saves custom installer return codes in the Configuration Wizard only when they differ from defaults.</li>
+
+
+
+<li>Uses catalog-defined installer return codes by default for WSUS, Configuration Manager, and Intune publishing.</li>
+
+
+
+<li>Fixes Configuration Manager content-folder renaming for paths ending in a backslash.</li>
+
+
+
+<li>Renames existing Configuration Manager content folders before writing replacement content when enabled, avoiding access-denied errors during in-place updates.</li>
+
+
+
+<li>Limits concurrent Intune report requests during background reporting.</li>
+
+
+
+<li>Allows on-demand App Manager requests to proceed during background Intune reporting.</li>
+
+
+
+<li>Defers settings backups delayed by the frequency limit so recent settings changes reach a later backup.</li>
+
+
+
+<li>Preserves existing SMS Provider connection settings when configuration is canceled.</li>
+
+
+
+<li>Hides WSUS and Configuration Manager schedule targets when their publishing options are disabled.</li>
+
+
+
+<li>Requires priority-only schedules to meet every configured priority threshold.</li>
+
+
+
+<li>Preserves the disabled state of the install-behavior option instead of showing it as enabled.</li>
+
+
+
+<li>Retains Configuration Manager applications by supersedence order and creation time to prevent deleting newer applications when publish dates match.</li>
+
+
+
+<li>Hardens Publisher self-update installer staging.</li>
+
+
+
+<li>Removes the misleading open-folder instruction from Manage Scripts.</li>
+
+
+
+<li>Updates the tray &#8220;Configure External Access&#8221; option to match current feature availability in the Advanced tab.</li>
+
+
+
+<li>Saves Configuration Wizard quick options for newly selected publishing targets without reverting selections.</li>
+
+
+
+<li>Saves &#8220;Pause&#8221; settings for newly selected publishing targets without losing selections.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/">Patch My PC Publisher Preview Version 3.26.11013.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>How Autopatch Caused a 30 Minute App Delay in Autopilot</title>
 		<link>https://patchmypc.com/blog/how-autopatch-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/?utm_term=rss</link>
 		
@@ -2663,347 +2842,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/06/Intune-EPM-System-Settings-Network-and-Time-Sync-Elevation-e1781772466613-1-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/06/Intune-EPM-System-Settings-Network-and-Time-Sync-Elevation-e1781772466613-1-300x169.png" width="300" height="169" /></media:content>
-	</item>
-		<item>
-		<title>Intune Can Now Bypass Windows Update Group Policy</title>
-		<link>https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Sat, 03 Oct 2026 18:31:31 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=196085</guid>
-
-					<description><![CDATA[<p>Windows Update now has its own Group Policy bypass. On supported Windows 11 builds, IgnoreWindowsUpdateGroupPolicies can skip the Windows Update GPO reader and continue with eligible MDM and other supported sources.</p>
-<p>The post <a href="https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/">Intune Can Now Bypass Windows Update Group Policy</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This blog will show you how IgnoreWindowsUpdateGroupPolicies changes Windows Update source selection, why MDMWinsOverGP does not apply here, and how to use the policy when moving from GPO or WSUS to Intune.</p>
-
-
-
-<h2 id="h-introduction-to-ignorewindowsupdategrouppolicies" class="wp-block-heading">Introduction to IgnoreWindowsUpdateGroupPolicies</h2>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>What is actually new here?</strong> The policy itself is not brand new in October 2026. Microsoft was already listing IgnoreWindowsUpdateGroupPolicies in preview documentation by June 2026. The important change is production support: the current Policy CSP documentation now lists Windows 11 version 24H2 with KB5101684, build 26100.8973, and later. KB5101684 was released on July 28, 2026. The current English CSP page was last updated on September 10, 2026.</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">You move <strong><a href="https://patchmypc.com/blog/windows-update-registry-guide/">Windows Update</a></strong> management from Group Policy or WSUS to Intune. The update ring arrives, the MDM policy is present, and the device is enrolled correctly. Yet Windows Update can still read an old Group Policy value first. That can leave a device pointing at WSUS, following an old schedule, or behaving differently from the policy you are now sending through MDM.</p>
-
-
-
-<p class="wp-block-paragraph">For years, the obvious answer sounded like MDMWinsOverGP. The problem is that Microsoft explicitly documents that the ControlPolicyConflict setting does not apply to the Update Policy CSP. Windows Update needed its own answer.</p>
-
-
-
-<p class="wp-block-paragraph">That answer is IgnoreWindowsUpdateGroupPolicies. Microsoft describes it as a device policy that causes Windows Update Group Policy settings to be ignored so the MDM managed configuration can take over. I wanted to know what “ignored” actually means inside Windows. Does MDM simply win when two values conflict, or does Windows Update stop reading the Group Policy source entirely?</p>
-
-
-
-<p class="wp-block-paragraph">What matters is where Windows makes the decision. This setting does not wait until Group Policy and MDM have both produced a value and then pick a winner. On supported builds, Windows Update can decide not to use the Group Policy source at all. That also means the live Windows Update Group Policy values and the cached Group Policy fallback can both be left out of the read path.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="629" height="486" src="https://patchmypc.com/app/uploads/2026/10/image-10.png" alt="" class="wp-image-196166" style="aspect-ratio:1.294238683127572;width:629px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-10.png 629w, https://patchmypc.com/app/uploads/2026/10/image-10-300x232.png 300w" sizes="(max-width: 629px) 100vw, 629px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Microsoft now lists the policy for Windows 11 version 24H2 with KB5101684, build 26100.8973, and later.</p>
-
-
-
-<h2 id="h-microsoft-quietly-moved-ignorewindowsupdategrouppolicies-beyond-insider-preview" class="wp-block-heading">Microsoft quietly moved IgnoreWindowsUpdateGroupPolicies beyond Insider Preview</h2>
-
-
-
-<p class="wp-block-paragraph">First, the timing. This policy has been visible for a while. The earliest public Microsoft documentation I can verify already contains the policy in late June 2026, where it was treated as a Windows Insider Preview setting. That is why it may feel familiar if you were watching the Policy CSP pages during the summer.</p>
-
-
-
-<p class="wp-block-paragraph">The production support line is newer. The current English Update Policy CSP page places IgnoreWindowsUpdateGroupPolicies under Other policies and gives Windows 11 version 24H2 with KB5101684, build 26100.8973, as the minimum. Microsoft released that preview cumulative update on July 28, 2026.</p>
-
-
-
-<p class="wp-block-paragraph">I cannot prove the exact documentation commit that changed the entry from Insider Preview to the production build requirement because the Microsoft Learn Edit link for this generated CSP page currently points to a source location that is not publicly retrievable. We can verify the sequence: it existed in preview documentation by June, the required production build shipped on July 28, and the current English page was updated by September 10.</p>
-
-
-
-<h2 id="h-why-mdmwinsovergp-never-fixed-windows-update" class="wp-block-heading">Why MDMWinsOverGP never fixed Windows Update</h2>
-
-
-
-<p class="wp-block-paragraph"><strong><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-controlpolicyconflict">MDMWinsOverGP</a></strong> is often described as the switch that lets MDM win when Group Policy and Policy CSP configure the same setting. Windows Update is the exception that matters here. Microsoft explicitly documents that ControlPolicyConflict does not apply to the Update Policy CSP.</p>
-
-
-
-<p class="wp-block-paragraph">MDMWinsOverGP is still more than a simple last-minute winner. For Policy CSP settings that have a known Group Policy equivalent, Windows can identify the matching Group Policy setting, preserve its state, block that mapped Group Policy setting, and keep MDM authoritative while the managed policy is present.</p>
-
-
-
-<p class="wp-block-paragraph">That model is useful for ordinary Policy CSP settings because Windows knows which Group Policy setting belongs to which managed setting. Windows Update is different. Microsoft explicitly excludes the Update Policy CSP from that generic conflict mechanism, so Windows Update needed a control inside its own policy path.</p>
-
-
-
-<p class="wp-block-paragraph">That is where IgnoreWindowsUpdateGroupPolicies comes in. It does not need to find a matching MDM replacement before doing anything. It changes whether Windows Update can use Group Policy as a source for the setting it is currently trying to resolve.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="319" src="https://patchmypc.com/app/uploads/2026/10/image-13-1024x319.png" alt="" class="wp-image-196173" srcset="https://patchmypc.com/app/uploads/2026/10/image-13-1024x319.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-13-300x93.png 300w, https://patchmypc.com/app/uploads/2026/10/image-13-765x238.png 765w, https://patchmypc.com/app/uploads/2026/10/image-13-1536x478.png 1536w, https://patchmypc.com/app/uploads/2026/10/image-13-2048x637.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h2 id="h-how-ignorewindowsupdategrouppolicies-actually-works" class="wp-block-heading">How IgnoreWindowsUpdateGroupPolicies actually works</h2>
-
-
-
-<p class="wp-block-paragraph">The easiest way to understand this setting is as a gate in front of the Windows Update Group Policy reader. First, the control arrives through MDM and becomes a managed device value. Later, when Windows Update needs a different policy value, it checks that control before deciding whether the Group Policy source can be used. The overview on the next page connects those two moments; the steps that follow explain each part.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="576" src="https://patchmypc.com/app/uploads/2026/10/image-12-1024x576.png" alt="" class="wp-image-196172" srcset="https://patchmypc.com/app/uploads/2026/10/image-12-1024x576.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-12-300x169.png 300w, https://patchmypc.com/app/uploads/2026/10/image-12-768x432.png 768w, https://patchmypc.com/app/uploads/2026/10/image-12-1536x864.png 1536w, https://patchmypc.com/app/uploads/2026/10/image-12-2048x1152.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Policy delivery and policy use are separate events. Intune supplies the control first; Windows Update evaluates it later, when an operation needs a setting. Receiving the assignment is not, by itself, proof of which source that operation used.</p>
-
-
-
-<p class="wp-block-paragraph">The Group Policy box shows the source under consideration, not a read that always happens. The bypass is checked before that source is read. On the normal branch, a usable GP result ends the lookup; only when no usable GP result is returned does that branch continue to MDM. With the bypass active, it skips both live and cached GP.</p>
-
-
-
-<h3 id="h-step-1-intune-sends-the-control-ignorewindowsupdategrouppolicies-policy" class="wp-block-heading">Step 1: Intune sends the control IgnoreWindowsUpdateGroupPolicies policy</h3>
-
-
-
-<p class="wp-block-paragraph">Intune delivers IgnoreWindowsUpdateGroupPolicies through the Update Policy CSP as a device-scoped integer. A value of 1 enables the bypass. A value of 0, or no managed assignment, leaves normal Windows Update Group Policy reading available.</p>
-
-
-
-<p class="wp-block-paragraph">./Device/Vendor/MSFT/Policy/Config/Update/IgnoreWindowsUpdateGroupPolicies<br>Integer value: 1</p>
-
-
-
-<h3 id="h-step-2-windows-stores-the-effective-ignorewindowsupdategrouppolicies-managed-value" class="wp-block-heading">Step 2: Windows stores the effective IgnoreWindowsUpdateGroupPolicies managed value</h3>
-
-
-
-<p class="wp-block-paragraph">After MDM processes the policy, you can inspect the effective device value in PolicyManager. This is the useful place to confirm that the assignment reached the device. The installed default definition is a different thing and should not be treated as proof that Intune configured the policy</p>
-
-
-
-<p class="wp-block-paragraph">HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Update<br>IgnoreWindowsUpdateGroupPolicies = 1</p>
-
-
-
-<p class="wp-block-paragraph">That registry location is our inspection point. The Windows Update implementation does not simply open that DWORD every time it needs the control. It reads the managed Update policy through the Windows policy API. That distinction matters because the CSP is a managed policy contract, not a registry tweak. </p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="313" src="https://patchmypc.com/app/uploads/2026/10/image-11-1024x313.png" alt="" class="wp-image-196171" srcset="https://patchmypc.com/app/uploads/2026/10/image-11-1024x313.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-11-300x92.png 300w, https://patchmypc.com/app/uploads/2026/10/image-11-765x234.png 765w, https://patchmypc.com/app/uploads/2026/10/image-11-1536x470.png 1536w, https://patchmypc.com/app/uploads/2026/10/image-11-2048x627.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 id="h-step-3-windows-update-later-asks-for-a-policy-value" class="wp-block-heading">Step 3: Windows Update later asks for a policy value</h3>
-
-
-
-<p class="wp-block-paragraph">At some later point, Windows Update needs the value for an actual update setting. That could be an update service configuration, WUServer or UseWUServer behavior, an installation schedule, restart controls, active hours, internet update restrictions, or another policy-driven update source. IgnoreWindowsUpdateGroupPolicies is not that value. It controls whether Group Policy can participate in finding it.</p>
-
-
-
-<h3 id="h-step-4-windows-first-decides-whether-group-policy-is-a-possible-source" class="wp-block-heading">Step 4: Windows first decides whether Group Policy is a possible source</h3>
-
-
-
-<p class="wp-block-paragraph">The requested Windows Update setting has its own source rules. If Group Policy is not an eligible source for that setting, Windows does not need the bypass and can continue to the sources that are allowed. If Group Policy is eligible, Windows reaches the new control before entering the normal Group Policy reader.</p>
-
-
-
-<h3 id="h-step-5-windows-checks-the-ignorewindowsupdategrouppolicies-bypass-before-it-reads-group-policy" class="wp-block-heading">Step 5: Windows checks the IgnoreWindowsUpdateGroupPolicies bypass before it reads Group Policy</h3>
-
-
-
-<p class="wp-block-paragraph">Before skipping an eligible Group Policy source, Windows checks that its bypass feature is active on the device and that the control is permitted through MDM. It then reads the managed Update policy, checks that it is actively managed, and expects an integer in the range 0 to 1. A missing assignment, a failed value read, a wrong data type, an invalid value, or 0 does not enable the bypass. A valid managed value of 1 changes the read path only when those prerequisite checks are satisfied.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="658" height="216" src="https://patchmypc.com/app/uploads/2026/10/image-2.jpg" alt="" class="wp-image-196163" style="aspect-ratio:3.0462962962962963;width:658px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-2.jpg 658w, https://patchmypc.com/app/uploads/2026/10/image-2-300x98.png 300w" sizes="(max-width: 658px) 100vw, 658px" /></figure>
-
-
-
-<h3 id="h-step-6-a-value-of-1-prevents-windows-update-from-entering-the-group-policy-reader" class="wp-block-heading">Step 6: A value of 1 prevents Windows Update from entering the Group Policy reader</h3>
-
-
-
-<p class="wp-block-paragraph">This is the important behavior. Windows Update does not read a Group Policy value and then let MDM beat it. When the bypass is active, the Group Policy reader itself is skipped for this path. Because the live registry read and the Group Policy active cache fallback sit inside that reader, both are avoided.</p>
-
-
-
-<h4 id="h-what-the-windows-update-group-policy-path-includes" class="wp-block-heading">What the Windows Update Group Policy path includes</h4>
-
-
-
-<p class="wp-block-paragraph">The Windows Update Group Policy path is the local route Windows uses to obtain an update setting from Group Policy. It is not one folder or another CSP setting. In the inspected client, that route includes the live registry locations below and an active Group Policy cache fallback.</p>
-
-
-
-<p class="wp-block-paragraph">HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate<br>HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU</p>
-
-
-
-<p class="wp-block-paragraph">Normal processing first tries the appropriate live location for the requested setting. If no usable live state is available, Windows can obtain the active Group Policy cache location and try the corresponding cached setting. A usable GP result can complete the lookup without consulting MDM. The investigation did not identify a single fixed cache registry path to publish, so the overview names the cache rather than inventing a location.</p>
-
-
-
-<p class="wp-block-paragraph">When the bypass is active, Windows reaches neither read. Removing a value from the live registry and enabling this CSP are therefore different operations: removing the live value does not itself prevent a cached GP fallback, while the bypass skips the whole GP source route.</p>
-
-
-
-<p class="wp-block-paragraph">The policy does not delete either registry key, remove the domain GPO, clear the cache, or stop Group Policy refresh. It simply prevents Windows Update from consuming those Group Policy sources through this read path. A script that writes a value into the same Windows Update Group Policy source locations is treated the same way because the reader cares about the source location, not who originally wrote the value.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="639" height="300" src="https://patchmypc.com/app/uploads/2026/10/image-4.jpg" alt="" class="wp-image-196167" style="aspect-ratio:2.13;width:639px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-4.jpg 639w, https://patchmypc.com/app/uploads/2026/10/image-4-300x141.png 300w" sizes="(max-width: 639px) 100vw, 639px" /></figure>
-
-
-
-<h3 id="h-step-7-windows-checks-mdm-for-the-setting-it-actually-wanted" class="wp-block-heading">Step 7: Windows checks MDM for the setting it actually wanted</h3>
-
-
-
-<p class="wp-block-paragraph">The bypass control and the requested Windows Update setting are separate policies. After Group Policy has been skipped, Windows checks whether the requested setting itself is eligible through MDM and whether a managed value is configured. If it is, that managed value can be returned.</p>
-
-
-
-<h3 id="h-step-8-no-mdm-value-does-not-bring-group-policy-back" class="wp-block-heading">Step 8: No MDM value does not bring Group Policy back</h3>
-
-
-
-<p class="wp-block-paragraph">If MDM has no configured value for the requested setting, Windows does not jump back to the old Group Policy value. The Group Policy branch has already been removed from this source selection attempt. Windows can continue to other supported non Group Policy sources and the fallback behavior for that setting. Depending on the reader and setting, the outcome can be a supported default, an unconfigured result, or an error; the overview does not mean every missing value automatically becomes a default.</p>
-
-
-
-<p class="wp-block-paragraph">That is why this CSP should not be described as a switch that automatically moves a device to Microsoft Update. It removes the Windows Update Group Policy source from consideration. The remaining result still depends on what MDM and the other supported Windows Update sources actually configure.</p>
-
-
-
-<h3 id="h-the-source-order-in-plain-english" class="wp-block-heading">The source order in plain English</h3>
-
-
-
-<p class="wp-block-paragraph">Without the bypass, an eligible Windows Update policy can be read from Group Policy first. If no usable Group Policy state is found, Windows can continue to the managed Policy CSP source and then to other sources and fallback logic that apply to that particular setting.</p>
-
-
-
-<p class="wp-block-paragraph">With IgnoreWindowsUpdateGroupPolicies enabled, the Group Policy attempt is removed before it starts. The remaining source logic continues without using either the live Windows Update Group Policy values or their active cache fallback. That is the core behavior this new CSP adds.</p>
-
-
-
-<h2 id="h-how-to-configure-it-from-intune" class="wp-block-heading">How to configure it from Intune</h2>
-
-
-
-<p class="wp-block-paragraph">The public configuration contract is a device-scoped Policy CSP setting. If your Intune tenant does not expose it through a first-party UI yet, the direct route is a custom Windows configuration profile using the OMA URI below. A value of 1 enables the bypass. A value of 0, or removing the managed setting, returns Windows Update to normal Group Policy eligibility where Group Policy is a supported source.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>Setting</td><td>IgnoreWindowsUpdateGroupPolicies</td></tr><tr><td>OMA URI</td><td>./Device/Vendor/MSFT/Policy/Config/Update/IgnoreWindowsUpdateGroupPolicies</td></tr><tr><td>Data type</td><td>Integer</td></tr><tr><td>Value</td><td>1</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">Deleting the managed setting, or setting it back to 0, removes the enabled bypass condition and allows normal Group Policy reading again where that source is supported.</p>
-
-
-
-<h2 id="h-verify-that-the-policy-actually-arrived" class="wp-block-heading">Verify that the policy actually arrived</h2>
-
-
-
-<p class="wp-block-paragraph">The effective device value can be inspected under PolicyManager. On a managed device, the relevant location is HKLM\SOFTWARE\Microsoft\PolicyManager\current\device\Update. The installed default definition is a different thing and should not be mistaken for proof that the device received an assignment.</p>
-
-
-
-<p class="wp-block-paragraph">A simple read only check looks like this:</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>$path = &#8216;HKLM:\SOFTWARE\Microsoft\PolicyManager\current\device\Update&#8217; $name = &#8216;IgnoreWindowsUpdateGroupPolicies&#8217; &nbsp; $key = Get-Item -LiteralPath $path -ErrorAction SilentlyContinue if ($key -and $key.GetValueNames() -contains $name) { &nbsp;&nbsp;&nbsp; $key.GetValue($name) } else { &nbsp;&nbsp;&nbsp; &#8216;No effective IgnoreWindowsUpdateGroupPolicies value is present.&#8217; }</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">In the investigation behind this article, a DeviceManagement Enterprise Diagnostics Provider Admin event recorded the integer policy being set to 1, and a later read of the effective device store showed the DWORD present with value 1. That proves delivery and stored configuration. It does not by itself prove which source a later Windows Update operation selected.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="629" height="165" src="https://patchmypc.com/app/uploads/2026/10/image-5.jpg" alt="" class="wp-image-196168" style="aspect-ratio:3.812121212121212;width:629px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-5.jpg 629w, https://patchmypc.com/app/uploads/2026/10/image-5-300x79.png 300w" sizes="(max-width: 629px) 100vw, 629px" /></figure>
-
-
-
-<h2 id="h-what-the-policy-does-not-do" class="wp-block-heading">What the policy does not do</h2>
-
-
-
-<p class="wp-block-paragraph">The bypass is a read decision, not a cleanup operation. It does not remove a domain GPO, delete the WindowsUpdate registry tree, or stop gpupdate from refreshing policy. The legacy Group Policy state can remain on the machine while Windows Update stops consuming it through this read path. If you later disable the bypass, those Group Policy values can become eligible again.</p>
-
-
-
-<p class="wp-block-paragraph">It also does not turn every Windows Update setting into an Intune setting. The requested policy still has to be supported through the source you expect to use. In the Windows build used for this test, there was no matching WindowsUpdate.admx entry for this control. The supported configuration route for the control itself is the Policy CSP URI, not a direct registry edit.</p>
-
-
-
-<p class="wp-block-paragraph">And it does not mean the generic MDMWinsOverGP behavior has changed. Microsoft still documents that ControlPolicyConflict does not apply to the Update Policy CSP. This is a separate update-specific read path. When validating it, treat delivery, stored state, and actual Windows Update behavior as separate checks rather than assuming the registry value alone proves which source Windows Update used.</p>
-
-
-
-<p class="wp-block-paragraph">The static client trace also did not establish a reboot requirement or an exact activation delay. You can verify delivery and the stored PolicyManager value immediately, but you should validate runtime source selection with a controlled Windows Update test on the target build.</p>
-
-
-
-<h2 id="h-why-this-matters-when-moving-from-wsus-or-gpo-to-intune" class="wp-block-heading">Why this matters when moving from WSUS or GPO to Intune</h2>
-
-
-
-<p class="wp-block-paragraph">This is probably the most useful migration story. One of the difficult parts of moving Windows Update management to Intune has been proving that old Group Policy configuration is no longer influencing the device. A lingering WUServer, UseWUServer, schedule, or update source policy can make a correctly enrolled device behave as though the migration is incomplete.</p>
-
-
-
-<p class="wp-block-paragraph">IgnoreWindowsUpdateGroupPolicies gives Windows Update a native device wide control for that transition. You can keep the old GPO present while the supported device is instructed not to use the Windows Update Group Policy source. That lets the MDM managed population move first instead of requiring the old domain policy to disappear at exactly the same moment.</p>
-
-
-
-<p class="wp-block-paragraph">I would still treat that as a migration control rather than a reason to leave obsolete policy in place forever. Once the migration is proven, cleaning up the old GPO and understanding the remaining update source configuration is still the cleaner end state.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="259" src="https://patchmypc.com/app/uploads/2026/10/image-14-1024x259.png" alt="" class="wp-image-196174" srcset="https://patchmypc.com/app/uploads/2026/10/image-14-1024x259.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-14-300x76.png 300w, https://patchmypc.com/app/uploads/2026/10/image-14-767x194.png 767w, https://patchmypc.com/app/uploads/2026/10/image-14-1536x389.png 1536w, https://patchmypc.com/app/uploads/2026/10/image-14-2048x518.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h2 id="h-windows-update-finally-has-its-own-group-policy-bypass" class="wp-block-heading">Windows Update finally has its own Group Policy bypass</h2>
-
-
-
-<p class="wp-block-paragraph">This policy fills a long-standing gap. MDMWinsOverGP works where Windows has a known mapping between a Policy CSP setting and its Group Policy equivalent. Windows Update was explicitly outside that generic mechanism. IgnoreWindowsUpdateGroupPolicies gives Windows Update its own control over whether Group Policy participates in the read path.</p>
-
-
-
-<p class="wp-block-paragraph">The key detail is the sequence. Windows first decides whether Group Policy can be a source for the requested setting. It then checks whether the new bypass is supported and allowed, reads the managed control value, and only activates the bypass when that value resolves to 1. At that point the live Group Policy source and its cached fallback are both skipped before Windows continues to the remaining eligible sources.</p>
-
-
-
-<p class="wp-block-paragraph">For a device moving from legacy Windows Update GPOs or WSUS management to Intune, that creates a cleaner handover because the old policy can remain on the machine while Windows Update is told not to consume that GP source. The setting is therefore not a conflict winner and not a cleanup switch. It is a source selection control inside Windows Update itself.</p>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/">Intune Can Now Bypass Windows Update Group Policy</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-		<media:content url="https://patchmypc.com/app/uploads/2026/10/4a4e184f-608f-4b98-be3c-4fded2799c68-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/10/4a4e184f-608f-4b98-be3c-4fded2799c68-300x169.png" width="300" height="169" /></media:content>
 	</item>
 	</channel>
 </rss>
