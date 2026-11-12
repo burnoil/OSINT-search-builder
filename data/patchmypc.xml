@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Wed, 11 Nov 2026 17:58:51 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 12 Nov 2026 12:58:57 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -31,7 +31,6 @@
 	<item>
 		<title>Patch My PC Publisher Preview Version 3.26.11013.0 Released</title>
 		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/#respond</comments>
 		
 		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
 		<pubDate>Wed, 11 Nov 2026 17:58:49 +0000</pubDate>
@@ -202,8 +201,6 @@
 <p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/">Patch My PC Publisher Preview Version 3.26.11013.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 			</item>
@@ -2639,7 +2636,15 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 
 
 
-<p class="wp-block-paragraph">After creating the profile, name it and add an optional description. In Configuration settings, select Add and then Edit instance to open the rule properties. Give the rule a name, set System setting to Network settings, and set Elevation type to User confirmed.</p>
+<p class="wp-block-paragraph">After creating the profile, name it and add an optional description. In Configuration settings, select Add and then Edit instance to open the rule properties. </p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="914" height="462" src="https://patchmypc.com/app/uploads/2026/10/image-41.png" alt="" class="wp-image-200568" srcset="https://patchmypc.com/app/uploads/2026/10/image-41.png 914w, https://patchmypc.com/app/uploads/2026/10/image-41-300x152.png 300w, https://patchmypc.com/app/uploads/2026/10/image-41-768x388.png 768w" sizes="(max-width: 914px) 100vw, 914px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Give the rule a name, set System setting to Network settings, and set Elevation type to User confirmed.</p>
 
 
 
