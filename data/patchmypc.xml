@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 16 Nov 2026 08:36:29 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 16 Nov 2026 13:38:49 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -1115,19 +1115,19 @@
 		
 			</item>
 		<item>
-		<title>Intune STIG Audit: What Happens After You Click Create</title>
-		<link>https://patchmypc.com/blog/intune-stig-audit-what-happens-after-you-click-create/?utm_term=rss</link>
+		<title>Intune STIG /CIS Audit: What Happens After You Click Create</title>
+		<link>https://patchmypc.com/blog/intune-stig-cis-audit-what-happens-after-you-click-create/?utm_term=rss</link>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Mon, 26 Oct 2026 20:22:04 +0000</pubDate>
 				<category><![CDATA[Blog]]></category>
 		<guid isPermaLink="false">https://patchmypc.com/?p=198997</guid>
 
-					<description><![CDATA[<p>What happens after you create a STIG audit policy in Intune? Follow the policy to Windows, see how the Device Inventory Agent runs the checks, and trace the results back to Intune.</p>
-<p>The post <a href="https://patchmypc.com/blog/intune-stig-audit-what-happens-after-you-click-create/">Intune STIG Audit: What Happens After You Click Create</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+					<description><![CDATA[<p>What happens after you create a STIG / CIS audit policy in Intune? Follow the policy to Windows, see how the Device Inventory Agent runs the checks, and trace the results back to Intune.</p>
+<p>The post <a href="https://patchmypc.com/blog/intune-stig-cis-audit-what-happens-after-you-click-create/">Intune STIG /CIS Audit: What Happens After You Click Create</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></description>
 										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">A security baseline normally tells Windows how it should be configured. The STIG Audit baseline asks a different question: how is this device configured right now?</p>
+<p class="wp-block-paragraph">A security baseline normally tells Windows how it should be configured. The STIG and CIS Audit baseline ask a different question: how is this device configured right now?</p>
 
 
 
@@ -1155,7 +1155,7 @@
 
 
 
-<h2 id="h-what-the-intune-stig-baseline-actually-does" class="wp-block-heading">What the Intune Stig baseline actually does</h2>
+<h2 id="h-what-the-intune-stig-and-cis-baseline-actually-does" class="wp-block-heading">What the Intune STIG and CIS baseline actually does</h2>
 
 
 
@@ -1175,11 +1175,11 @@
 
 
 
-<h2 id="h-creating-the-stig-audit-profile" class="wp-block-heading">Creating the STIG audit profile</h2>
+<h2 id="h-creating-the-stig-or-cis-audit-profile" class="wp-block-heading">Creating the STIG or CIS audit profile</h2>
 
 
 
-<p class="wp-block-paragraph">In the Intune admin center, open <strong>Endpoint security → Security baselines</strong> and select <strong>Microsoft Windows 11 STIG SCAP Benchmark</strong>. Choose <strong>Create profile</strong> and give it a useful name, such as Windows 11 STIG audit. </p>
+<p class="wp-block-paragraph">In the Intune admin center, open <strong>Endpoint security → Security baselines</strong> and select <strong>Microsoft Windows 11 STIG SCAP Benchmark</strong> or the <strong>CIS Microsoft Intune For Windows 11 Benchmark</strong>, Choose <strong>Create profile</strong> and give it a useful name, such as Windows 11 STIG audit.</p>
 
 
 
@@ -1187,11 +1187,19 @@
 
 
 
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="202" src="https://patchmypc.com/app/uploads/2026/10/image-42-1024x202.png" alt="" class="wp-image-200830" srcset="https://patchmypc.com/app/uploads/2026/10/image-42-1024x202.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-42-300x59.png 300w, https://patchmypc.com/app/uploads/2026/10/image-42-765x151.png 765w, https://patchmypc.com/app/uploads/2026/10/image-42.png 1114w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
 <p class="wp-block-paragraph">The Configuration settings page is different from a normal baseline. There are no individual rules to choose or expected values to change. The profile enables auditing of the settings included in the baseline. </p>
 
 
 
-<p class="wp-block-paragraph">Add scope tags where needed, select the device groups under Assignments, and finish with Review + create. I would start with a small group so there are fewer devices and findings to follow during the first run. </p>
+<p class="wp-block-paragraph">Add scope tags where needed, select the device groups under Assignments, and finish with Review + create. I would start with a small group, so there are fewer devices and findings to follow during the first run.</p>
 
 
 
@@ -1199,7 +1207,7 @@
 
 
 
-<p class="wp-block-paragraph">Create the profile, assign devices, then open the Audit report. You can&#8217;t configure individual audit rules. Once the profile exists, open <strong>Audit report</strong> and select <strong>Generate</strong>. That is the admin setup. This does not mean the device has already finished the assessment.</p>
+<p class="wp-block-paragraph">Create the profile, assign devices, then open the Audit report. You can&#8217;t configure individual audit rules. Once the profile exists, open the <strong>Audit report</strong> and select <strong>Generate</strong>. That is the admin setup. This does not mean the device has already finished the assessment.</p>
 
 
 
@@ -1211,7 +1219,7 @@
 
 
 
-<h2 id="h-what-happens-after-you-create-the-stig-audit" class="wp-block-heading">What happens after you create the Stig Audit?</h2>
+<h2 id="h-what-happens-after-you-create-the-stig-cis-audit" class="wp-block-heading">What happens after you create the STIG/CIS Audit?</h2>
 
 
 
@@ -1231,7 +1239,7 @@
 
 
 
-<h3 id="h-steps-1-and-2-from-stig-assignment-to-notification" class="wp-block-heading">Steps 1 and 2: From STIG assignment to notification</h3>
+<h3 id="h-steps-1-and-2-from-stig-cis-audit-assignment-to-notification" class="wp-block-heading">Steps 1 and 2: From STIG /CIS Audit assignment to notification</h3>
 
 
 
@@ -1239,7 +1247,7 @@
 
 
 
-<p class="wp-block-paragraph">The notification did not contain the STIG benchmark. It prompted Windows to contact Intune. The management session then retrieved the work waiting for the device. </p>
+<p class="wp-block-paragraph">The notification did not contain the STIG / CIS benchmark. It prompted Windows to contact Intune. The management session then retrieved the work waiting for the device.</p>
 
 
 
@@ -1247,7 +1255,7 @@
 
 
 
-<h3 id="h-step-3-windc-accepts-the-audit-stig-documents" class="wp-block-heading">Step 3: WinDC accepts the audit  STIG documents</h3>
+<h3 id="h-step-3-windc-accepts-the-audit-stig-cis-documents" class="wp-block-heading">Step 3: WinDC accepts the audit STIG / CIS documents</h3>
 
 
 
@@ -1287,7 +1295,7 @@
 
 
 
-<h3 id="h-step-5-the-local-stig-collection-runs-separately" class="wp-block-heading">Step 5: The local STIG collection runs separately</h3>
+<h3 id="h-step-5-the-local-stig-cis-collection-runs-separately" class="wp-block-heading">Step 5: The local STIG /CIS  collection runs separately</h3>
 
 
 
@@ -1427,7 +1435,7 @@
 
 
 
-<h2 id="h-reading-the-audit-report" class="wp-block-heading">Reading the Audit report</h2>
+<h2 id="h-reading-the-cis-stig-audit-report" class="wp-block-heading">Reading the CIS / STIG Audit report</h2>
 
 
 
@@ -1475,7 +1483,7 @@
 
 
 
-<p class="wp-block-paragraph">The visible setup is short: create the STIG audit profile, assign devices, and open the report. Underneath that, Windows receives the work, WinDC passes the audit definition to the Device Inventory Agent, and the agent checks the current configuration. A later management session returns the cached status.</p>
+<p class="wp-block-paragraph">The visible setup is short: create the STIG / CIS audit profile, assign devices, and open the report. Underneath that, Windows receives the work, WinDC passes the audit definition to the Device Inventory Agent, and the agent checks the current configuration. A later management session returns the cached status.</p>
 
 
 
@@ -1483,8 +1491,12 @@
 
 
 
-<p class="wp-block-paragraph"><strong>STIG Audit tells you how Windows compares with the benchmark. It does not change Windows, and finishing the local audit does not make the report appear immediately.</strong></p>
-<p>The post <a href="https://patchmypc.com/blog/intune-stig-audit-what-happens-after-you-click-create/">Intune STIG Audit: What Happens After You Click Create</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p class="wp-block-paragraph"><strong>The STIG / CIS Audit tells you how Windows compares with the benchmark. It does not change Windows, and finishing the local audit does not make the report appear immediately.</strong></p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/blog/intune-stig-cis-audit-what-happens-after-you-click-create/">Intune STIG /CIS Audit: What Happens After You Click Create</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
 		
