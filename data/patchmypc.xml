@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Thu, 12 Nov 2026 12:58:57 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 16 Nov 2026 08:36:29 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,211 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>The Return of the Maintenance Window</title>
+		<link>https://patchmypc.com/blog/the-return-of-the-maintenance-window/?utm_term=rss</link>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Mon, 16 Nov 2026 08:31:18 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=200792</guid>
+
+					<description><![CDATA[<p>Maintenance Windows are finally back in Microsoft Intune! After previously appearing and disappearing, Microsoft has officially announced their return. Let's look at what has changed, how you can schedule Windows and driver updates, and what the new configuration experience could look like.</p>
+<p>The post <a href="https://patchmypc.com/blog/the-return-of-the-maintenance-window/">The Return of the Maintenance Window</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Microsoft has announced <strong>Maintenance Windows for Windows operating system and driver updates</strong> in <strong><a href="https://learn.microsoft.com/en-us/intune/whats-new/#maintenance-windows-for-operating-system-and-driver-updates-on-windows">Intune&#8217;s What&#8217;s new</a></strong>.</p>
+
+
+
+<figure class="wp-block-image size-full"><img fetchpriority="high" decoding="async" width="760" height="251" src="https://patchmypc.com/app/uploads/2026/11/image-32.png" alt="" class="wp-image-200803" srcset="https://patchmypc.com/app/uploads/2026/11/image-32.png 760w, https://patchmypc.com/app/uploads/2026/11/image-32-300x99.png 300w" sizes="(max-width: 760px) 100vw, 760px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Here is what the Maintenance Window feature does, how to create a policy, and what the settings could look like based on Microsoft&#8217;s documentation.</p>
+
+
+
+<h2 id="h-maintenance-windows-are-back-in-intune" class="wp-block-heading">Maintenance Windows are back in Intune</h2>
+
+
+
+<p class="wp-block-paragraph">I was reading the Intune What&#8217;s new notes for the week of November 16, 2026, and one announcement caught my eye:<a href="https://learn.microsoft.com/en-us/intune/device-updates/maintenance-windows"> <strong>Maintenance windows for operating system and driver updates on Windows</strong></a><strong>.</strong></p>
+
+
+
+<p class="wp-block-paragraph">Microsoft now lets us choose which automatic <strong>Windows Update actions should wait for a maintenance window. </strong>We can also set when that window starts, how long it lasts, and whether it repeats. This gives us a new way to plan update activity around the hours when a device needs to be available.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="631" height="205" src="https://patchmypc.com/app/uploads/2026/11/image-30.png" alt="Figure 1. Microsoft Intune What's new announcement, week of November 16, 2026 (service release 2611)." class="wp-image-200799" style="aspect-ratio:2.7623318385650224;width:616px;height:auto"/></figure>
+
+
+
+<p class="wp-block-paragraph">For devices that need to stay available during the day, this can make a real difference. Think of shared PCs, kiosks or production devices. Windows can download updates when they are available, but installations and restarts can wait for a planned maintenance period.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft has published a separate configuration guide alongside the announcement. It explains the policy options and schedules, so let&#8217;s look at how Maintenance Windows actually work and how you would configure one in Intune.</p>
+
+
+
+<p class="wp-block-paragraph">I covered the earlier Maintenance Window story in <a href="https://patchmypc.com/blog/maintenance-window-os-drivers-updates-intune/">Maintenance Window Settings for OS, Drivers, and Updates</a> and <a href="https://patchmypc.com/blog/maintenance-window-settings-catalog-and-its-gone/">Maintenance Window Settings Catalog… And It’s Gone</a>.</p>
+
+
+
+<h2 id="h-this-is-not-the-same-as-active-hours" class="wp-block-heading">This is not the same as Active Hours</h2>
+
+
+
+<p class="wp-block-paragraph">As mentioned before, Active Hours help Windows avoid disruptive restarts when people normally use their devices. Maintenance Windows work the other way around. You specify when selected automatic Windows Update actions are allowed to begin.</p>
+
+
+
+<p class="wp-block-paragraph">For example, a shared device might be used all day but be available for servicing overnight. You might allow downloads at any time, while installations and restarts are restricted to a window between 02:00 and 06:00.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft says the policy covers Windows Update content such as quality updates, feature updates, Hotpatch updates, .NET updates, drivers, and firmware. It does not decide which updates the device receives. Your existing update policies still control that.</p>
+
+
+
+<h2 id="h-three-options-with-very-different-results" class="wp-block-heading">Three options, with very different results</h2>
+
+
+
+<p class="wp-block-paragraph">The update action determines what Windows must wait for. Microsoft documents three choices:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>Update action</strong></td><td><strong>What can happen outside the window</strong></td></tr><tr><td><strong>Download, install and restart</strong></td><td>None of these automatic actions, unless another policy or event takes priority.</td></tr><tr><td><strong>Install and restart</strong></td><td>Updates can still download outside the window.</td></tr><tr><td><strong>Restart only</strong></td><td>Downloads and installations can happen outside the window.</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">An important detail: the action only needs to begin inside the window. If Windows starts installing something just before the window closes, it can continue afterward. The window is not a hard stop at 06:00.</p>
+
+
+
+<h2 id="h-creating-a-maintenance-windows-policy-in-intune" class="wp-block-heading">Creating a Maintenance Windows policy in Intune</h2>
+
+
+
+<p class="wp-block-paragraph">Microsoft&#8217;s announcement points to<strong> Devices &gt; Manage devices &gt; Maintenance windows</strong>. That is where the new policy type belongs. The screenshot below shows the Maintenance windows page and its Create option. </p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="501" src="https://patchmypc.com/app/uploads/2026/11/image-31-1024x501.png" alt="" class="wp-image-200800" srcset="https://patchmypc.com/app/uploads/2026/11/image-31-1024x501.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-31-300x147.png 300w, https://patchmypc.com/app/uploads/2026/11/image-31-766x375.png 766w, https://patchmypc.com/app/uploads/2026/11/image-31-1536x752.png 1536w, https://patchmypc.com/app/uploads/2026/11/image-31.png 1641w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="has-medium-font-size wp-block-paragraph"><strong>Please note: This is a mock-up based on how it&#8217;s described in the &#8220;What&#8217;s new in Intune&#8221;</strong></p>
+
+
+
+<p class="wp-block-paragraph">Selecting Create opens the familiar Intune policy wizard, with Basics, Configuration settings, Scope tags, Assignments and Review + create. Start by giving the policy a name and an optional description.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="631" height="205" src="https://patchmypc.com/app/uploads/2026/11/image-30.png" alt="The Basics step in the Intune Create Policy wizard." class="wp-image-200798" style="aspect-ratio:3.078048780487805;width:631px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-30.png 631w, https://patchmypc.com/app/uploads/2026/11/image-30-300x97.png 300w" sizes="(max-width: 631px) 100vw, 631px" /></figure>
+
+
+
+<h2 id="h-what-maintenance-window-settings-belong-in-the-policy" class="wp-block-heading">What Maintenance Window settings belong in the policy?</h2>
+
+
+
+<p class="wp-block-paragraph">A Maintenance Windows policy brings several Windows Update settings together in one place. Instead of dealing with separate controls for start time, duration, weekday selection, and monthly schedules, the policy wizard guides you through the options.</p>
+
+
+
+<p class="wp-block-paragraph">A new dedicated policy template (ID: <code>376dba80-ed56-46a7-9975-a655e95ff24c</code>)  brings those Windows settings into one Intune policy. That makes it easier to create and assign a maintenance window without configuring every setting individually.</p>
+
+
+
+<p class="wp-block-paragraph">According to Microsoft&#8217;s guide, Configuration settings include Workload type set to Updates, Enable Maintenance windows set to On, the Update action you want to control, and the schedule. After that, you can set scope tags, assign the policy to device groups, and finish with Review + create.</p>
+
+
+
+<p class="wp-block-paragraph">You can use a one-time window or a daily, weekly, or monthly schedule. With a weekly schedule, you choose the days. Monthly schedules can use a specific day from the 1st through the 28th, or something like the second Tuesday of the month. The duration can be 2 to 24 hours, and Windows uses each device&#8217;s local time. A start date is required in the admin center.</p>
+
+
+
+<h2 id="h-so-what-could-the-maintenance-window-settings-page-look-like" class="wp-block-heading">So, what could the Maintenance Window settings page look like?</h2>
+
+
+
+<p class="wp-block-paragraph">Based on the settings described in Microsoft&#8217;s documentation, I put together the concept below. It shows a weekly window on Monday, Wednesday, and Friday, starting at 02:00 and lasting four hours. The selected action is Install and restart. This is a mockup of a possible layout, not a confirmed screenshot of the final Configuration settings page.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="632" height="558" src="https://patchmypc.com/app/uploads/2026/11/image-26.jpg" alt="Concept mockup based on Microsoft's documented Maintenance Windows settings. Not a confirmed Microsoft interface" class="wp-image-200797" style="aspect-ratio:1.1326164874551972;width:632px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-26.jpg 632w, https://patchmypc.com/app/uploads/2026/11/image-26-300x265.png 300w" sizes="(max-width: 632px) 100vw, 632px" /></figure>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>CONCEPT MOCKUP, NOT FINAL MICROSOFT UI<br>Microsoft&#8217;s guide includes a Workload type option and specifies the order of the schedule settings. The layout, labels and grouping shown here are an illustration based on those documented settings. The final Intune page may look different.</td></tr></tbody></table></figure>
+
+
+
+<h2 id="h-what-would-this-example-actually-do" class="wp-block-heading">What would this example actually do?</h2>
+
+
+
+<p class="wp-block-paragraph">With those settings, Windows could download updates throughout the day. On Monday, Wednesday, and Friday, automatic installation and update-related restarts would be allowed to begin between 02:00 and 06:00, using each device&#8217;s local time.</p>
+
+
+
+<p class="wp-block-paragraph">That does not mean every device starts installing at 02:00 or finishes restarting before 06:00. The update needs to be available, the device needs to be online, and Windows must be ready to perform the action. Work that starts inside the window may finish later.</p>
+
+
+
+<h2 id="h-a-few-things-to-remember-before-rolling-this-out" class="wp-block-heading">A few things to remember before rolling this out</h2>
+
+
+
+<p class="wp-block-paragraph">Maintenance Windows are not an absolute block on update activity. Microsoft documents situations that can take priority, including expedited quality updates, expired deadlines and grace periods, required actions during device provisioning and certain other update events. Users may also start update actions outside the window when Windows and the other applicable policies allow it.</p>
+
+
+
+<p class="wp-block-paragraph">Deferrals still matter. If a deferral prevents Windows from offering an update, the maintenance window cannot make it available. Once the update becomes available, a later window may be the first opportunity for the selected actions to begin.</p>
+
+
+
+<p class="wp-block-paragraph">There is also a minimum Windows requirement. Microsoft currently documents support starting with Windows 11, version 24H2 with KB5077181 and build 26100.7840, or later. I would check that first when testing the new policy.</p>
+
+
+
+<h2 id="h-how-can-you-tell-whether-it-worked" class="wp-block-heading">How can you tell whether it worked?</h2>
+
+
+
+<p class="wp-block-paragraph">Start with a small group of test devices. From the policy in Intune, check Device and user check-in status, Device assignment status, and Per-setting status. During a gradual service rollout, the exact portal experience may vary between tenants.</p>
+
+
+
+<p class="wp-block-paragraph">These reports tell you whether the policy reached the device. They do not prove an update was installed or that a restart actually happened in the scheduled period. For that, compare Windows Update or Autopatch reporting with the maintenance window and the device&#8217;s local time.</p>
+
+
+
+<h2 id="h-so-are-maintenance-windows-back" class="wp-block-heading">So, are Maintenance Windows back?</h2>
+
+
+
+<p class="wp-block-paragraph">Yes. Microsoft&#8217;s November 16 What&#8217;s new announcement introduces Maintenance Windows for operating system and driver updates in Intune, and the configuration guide explains how to create the policy. We can now plan when selected automatic update actions are allowed to start, instead of relying on Active Hours alone.</p>
+
+
+
+<p class="wp-block-paragraph">For shared devices, kiosks, and other systems with busy working hours, that extra control can be useful. Just remember that a maintenance window does not guarantee everything finishes before the window ends, and some update rules can take priority. The Configuration settings image above is our concept based on Microsoft&#8217;s documentation, so its final appearance may differ.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/intune/whats-new/">Intune What&#8217;s new</a>&nbsp;&nbsp; |&nbsp;&nbsp; <a href="https://learn.microsoft.com/en-us/intune/device-updates/maintenance-windows">Configure maintenance windows</a>&nbsp;&nbsp; |&nbsp;&nbsp; <a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update">Windows Update CSP</a></p>
+<p>The post <a href="https://patchmypc.com/blog/the-return-of-the-maintenance-window/">The Return of the Maintenance Window</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+		
+		
+		<media:content url="https://patchmypc.com/app/uploads/2026/11/4a4d4796-0917-452e-b64d-a9519262f212-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/11/4a4d4796-0917-452e-b64d-a9519262f212-300x169.png" width="300" height="169" /></media:content>
+	</item>
+		<item>
 		<title>Patch My PC Publisher Preview Version 3.26.11013.0 Released</title>
 		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/?utm_term=rss</link>
 		
@@ -285,7 +490,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="650" height="379" src="https://patchmypc.com/app/uploads/2026/11/image-16.jpg" alt="The six-stage overview from the presentation, adapted for this article. Device policy work and IME app preparation can overlap; the flow does not imply a fixed duration." class="wp-image-200131" style="width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-16.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-16-300x175.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="379" src="https://patchmypc.com/app/uploads/2026/11/image-16.jpg" alt="The six-stage overview from the presentation, adapted for this article. Device policy work and IME app preparation can overlap; the flow does not imply a fixed duration." class="wp-image-200131" style="width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-16.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-16-300x175.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
 
 
 
@@ -2490,363 +2695,6 @@ ForEach-Object { &#91;pscustomobject]@{Setting&nbsp;&nbsp; = $_.PSChildName Last
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/07/65855d2f-a0b5-4a72-a741-c7b2b5e06a15-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/07/65855d2f-a0b5-4a72-a741-c7b2b5e06a15-300x169.png" width="300" height="169" /></media:content>
-	</item>
-		<item>
-		<title>Manage system settings with Endpoint Privilege Management</title>
-		<link>https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Mon, 05 Oct 2026 06:02:58 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=187187</guid>
-
-					<description><![CDATA[<p>A look at how Intune EPM appears to be moving beyond file elevation with a System Settings experience for Network Settings and Time Sync.</p>
-<p>The post <a href="https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">How Intune can let standard users change approved Windows network settings  (EPM System Settings) without giving them local administrator rights.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>Network settings are now documented</strong> Microsoft now documents an Elevation system settings policy for Endpoint Privilege Management. The currently documented category is Network settings. It lets standard users change approved IPv4, IPv6, gateway, and DNS values through a controlled EPM experience that starts in Company Portal.</td></tr></tbody></table></figure>
-
-
-
-<figure class="wp-block-image size-full"><a href="https://learn.microsoft.com/en-us/intune/epm/manage-system-settings"><img decoding="async" width="785" height="138" src="https://patchmypc.com/app/uploads/2026/10/image-15.png" alt="" class="wp-image-196235" srcset="https://patchmypc.com/app/uploads/2026/10/image-15.png 785w, https://patchmypc.com/app/uploads/2026/10/image-15-300x53.png 300w, https://patchmypc.com/app/uploads/2026/10/image-15-768x135.png 768w" sizes="(max-width: 785px) 100vw, 785px" /></a></figure>
-
-
-
-<h2 id="h-introduction" class="wp-block-heading">Introduction</h2>
-
-
-
-<p class="wp-block-paragraph"><strong>Endpoint Privilege Management </strong>normally starts with a file. You define a rule for an executable, MSI, or PowerShell script, EPM matches that file, and the user can perform the required action without becoming a local administrator.</p>
-
-
-
-<p class="wp-block-paragraph">System settings are different. If a user needs to change a static IP address or DNS server, the real requirement is not to elevate some random executable. The requirement is to allow one Windows administration task and nothing more.</p>
-
-
-
-<p class="wp-block-paragraph">Microsoft now documents that model in <a href="https://learn.microsoft.com/en-us/intune/epm/manage-system-settings">Manage system settings with Endpoint Privilege Management</a>. The supported experience starts with Network settings. Company Portal is the user entry point, EPM controls the request, and a dedicated helper opens the limited settings experience on the device.</p>
-
-
-
-<p class="wp-block-paragraph">That helper is EpmElevate.exe. It is an important part of this design because it shows how Microsoft separates the privileged task from the normal Windows Settings experience. The user does not launch it directly. EPM invokes it as part of the approved system settings workflow.</p>
-
-
-
-<h2 id="h-why-windows-system-settings-are-harder-to-elevate-with-epm" class="wp-block-heading">Why Windows system settings are harder to elevate with EPM</h2>
-
-
-
-<p class="wp-block-paragraph">Traditional EPM works really well when the administrative task maps to a specific executable. If a user needs to run an installer or an administrative utility, EPM can identify that file and elevate only that process.</p>
-
-
-
-<p class="wp-block-paragraph">Modern Windows Settings does not fit that model nearly as well.</p>
-
-
-
-<p class="wp-block-paragraph">Changing something like a DNS server is not represented by a dedicated ChangeDns.exe that EPM can simply identify and elevate. The user works through the broader Windows Settings experience, while Windows handles the privileged configuration behind that interface.</p>
-
-
-
-<p class="wp-block-paragraph">That distinction matters. The Windows Settings application is a shared experience with many pages and administrative actions. Elevating that whole experience would be much broader than the one task the user actually needs to perform.</p>
-
-
-
-<p class="wp-block-paragraph">This is where EPM System Settings changes the model. Instead of trying to elevate the entire Windows Settings application, EPM creates a dedicated privileged surface for the approved task. For Network Settings, the user gets a purpose built interface for IPv4, IPv6, gateway, and DNS configuration while everything else remains outside that elevated experience.</p>
-
-
-
-<p class="wp-block-paragraph">And that is where EpmElevate.exe starts to make sense. The privilege follows the task, not the entire Settings application and not the user account.</p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="485" src="https://patchmypc.com/app/uploads/2026/06/image-27-1024x485.png" alt="" class="wp-image-196211" style="aspect-ratio:2.1113013698630136;width:1233px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-27-1024x485.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-27-300x142.png 300w, https://patchmypc.com/app/uploads/2026/06/image-27-766x363.png 766w, https://patchmypc.com/app/uploads/2026/06/image-27.jpg 1233w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h2 id="h-what-microsoft-supports-today" class="wp-block-heading">What Microsoft supports today</h2>
-
-
-
-<p class="wp-block-paragraph">Microsoft currently documents Network settings. The policy lets a standard user configure IPv4, IPv6, gateway, and DNS server values for the device&#8217;s network adapters. The user can select automatic or manual configuration and enter the values required for the selected adapter.</p>
-
-
-
-<p class="wp-block-paragraph">The device also needs the normal EPM elevation settings policy that enables Endpoint Privilege Management. The system settings policy then defines which system settings experience is available.</p>
-
-
-
-<h2 id="h-is-the-network-settings-ui-out-of-the-box" class="wp-block-heading">Is the Network Settings UI out of the box?</h2>
-
-
-
-<p class="wp-block-paragraph">Yes. From an administrator perspective, you don&#8217;t need to package and deploy a separate Network Settings application. Microsoft explicitly documents that the system settings experience works without a separate app deployment.</p>
-
-
-
-<p class="wp-block-paragraph">The Company Portal is the user entry point. Once EPM is enabled, the system settings policy is assigned, and the device has completed its next policy sync, Company Portal exposes the System settings tile under Help &amp; support. Selecting Edit settings opens the dedicated Endpoint Privilege Management Network Settings experience.</p>
-
-
-
-<p class="wp-block-paragraph">So the UI is part of the EPM experience, not a custom utility IT needs to build. Company Portal still needs to be available on the device, but the Network Settings interface itself does not require a separate application deployment.</p>
-
-
-
-<h2 id="h-a-practical-example-changing-network-settings-while-offline" class="wp-block-heading">A practical example: changing network settings while offline</h2>
-
-
-
-<p class="wp-block-paragraph">One of the best examples is a laptop moving between sites. The new network might require a static IP address or specific DNS servers before the device can get online. That creates an awkward problem for a standard user: the device cannot reach the network until the settings change, but the user usually needs administrator rights to make that change.</p>
-
-
-
-<p class="wp-block-paragraph">If the EPM policy is already on the device, the user can complete the approved network change locally. The user does not need to become a local administrator just to get the device onto the network.</p>
-
-
-
-<h2 id="h-how-the-epm-system-settings-flow-works" class="wp-block-heading">How the EPM system settings flow works</h2>
-
-
-
-<p class="wp-block-paragraph">Before we go into each part, here is the complete flow. Intune places the EPM and system settings policies on the device. Company Portal shows only the category with an assigned policy. The user opens System settings; EpmElevate.exe provides the dedicated Network Settings experience; the user makes the requested change, confirms it, completes any required validation, and EPM applies the approved change while the account remains a standard user.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="341" src="https://patchmypc.com/app/uploads/2026/06/image-95-1024x341.png" alt="" class="wp-image-196222" srcset="https://patchmypc.com/app/uploads/2026/06/image-95-1024x341.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-95-300x100.png 300w, https://patchmypc.com/app/uploads/2026/06/image-95-768x256.png 768w, https://patchmypc.com/app/uploads/2026/06/image-95-1536x512.png 1536w, https://patchmypc.com/app/uploads/2026/06/image-95-2048x683.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 id="h-step-1-create-the-system-settings-policy-in-intune" class="wp-block-heading">Step 1: Create the System settings policy in Intune</h3>
-
-
-
-<p class="wp-block-paragraph">The flow starts in the Intune admin center under Endpoint security &gt; Endpoint Privilege Management &gt; Policies. Select Create Policy and choose Windows as the platform.</p>
-
-
-
-<p class="wp-block-paragraph">In my current Intune portal, the profile picker is labeled System settings policy, as shown below. Microsoft Learn currently refers to this policy type as Elevation system settings policy. This profile configures the EPM system settings experience.</p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="389" src="https://patchmypc.com/app/uploads/2026/06/image-92-1024x389.png" alt="" class="wp-image-196212" style="aspect-ratio:2.633177570093458;width:1127px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-92-1024x389.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-92-300x114.png 300w, https://patchmypc.com/app/uploads/2026/06/image-92-766x291.png 766w, https://patchmypc.com/app/uploads/2026/06/image-92.png 1127w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">After creating the profile, name it and add an optional description. In Configuration settings, select Add and then Edit instance to open the rule properties. </p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="914" height="462" src="https://patchmypc.com/app/uploads/2026/10/image-41.png" alt="" class="wp-image-200568" srcset="https://patchmypc.com/app/uploads/2026/10/image-41.png 914w, https://patchmypc.com/app/uploads/2026/10/image-41-300x152.png 300w, https://patchmypc.com/app/uploads/2026/10/image-41-768x388.png 768w" sizes="(max-width: 914px) 100vw, 914px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Give the rule a name, set System setting to Network settings, and set Elevation type to User confirmed.</p>
-
-
-
-<p class="wp-block-paragraph">Validation is optional. You can require Business justification, Windows authentication, or both. If you do not select either validation option, the user only needs to confirm the change before EPM applies it.</p>
-
-
-
-<p class="wp-block-paragraph">Finish the policy with Scope tags if needed, assign it to the required groups, and then review and create the profile. The device also needs the normal Elevation settings policy that enables EPM before the System settings policy can take effect.</p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="577" src="https://patchmypc.com/app/uploads/2026/06/image-28-1024x577.png" alt="" class="wp-image-196209" style="aspect-ratio:1.7759472817133444;width:1078px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-28-1024x577.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-28-300x169.png 300w, https://patchmypc.com/app/uploads/2026/06/image-28-767x432.png 767w, https://patchmypc.com/app/uploads/2026/06/image-28.jpg 1078w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 id="h-step-2-epm-decides-whether-the-system-settings-category-should-be-exposed" class="wp-block-heading">Step 2: EPM decides whether the system settings category should be exposed</h3>
-
-
-
-<p class="wp-block-paragraph">The policy is what makes the experience available. EPM exposes only the settings categories that the device has a policy for. If there is no Network settings rule for the device, that category is not the task the user should be offered.</p>
-
-
-
-<p class="wp-block-paragraph">This is the first security boundary in the flow. Company Portal is not a generic launcher for privileged Windows tools. What the user can start is determined by the EPM System Settings policy.</p>
-
-
-
-<h3 id="h-step-3-the-user-starts-from-company-portal" class="wp-block-heading">Step 3: The user starts from Company Portal</h3>
-
-
-
-<p class="wp-block-paragraph">After the device receives the policy, the user opens the Windows Company Portal. Under Help &amp; support, System settings becomes the entry point for EPM-managed system settings.</p>
-
-
-
-<p class="wp-block-paragraph">The user selects Edit settings. There is no command line to remember, no shortcut to deploy, and no reason for the user to know that EpmElevate.exe exists. Company Portal is simply the front door.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="901" height="556" src="https://patchmypc.com/app/uploads/2026/06/image-29.jpg" alt="" class="wp-image-196210" style="aspect-ratio:1.620503597122302;width:901px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-29.jpg 901w, https://patchmypc.com/app/uploads/2026/06/image-29-300x185.png 300w, https://patchmypc.com/app/uploads/2026/06/image-29-766x473.png 766w" sizes="(max-width: 901px) 100vw, 901px" /></figure>
-
-
-
-<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="421" src="https://patchmypc.com/app/uploads/2026/06/image-30-1024x421.png" alt="" class="wp-image-196216" style="aspect-ratio:2.4336917562724016;width:1358px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-30-1024x421.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-30-300x123.png 300w, https://patchmypc.com/app/uploads/2026/06/image-30-767x315.png 767w, https://patchmypc.com/app/uploads/2026/06/image-30.jpg 1358w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 id="h-step-4-epmelevate-exe-opens-the-dedicated-epm-system-settings-experience" class="wp-block-heading">Step 4: EpmElevate.exe opens the dedicated EPM system settings experience</h3>
-
-
-
-<p class="wp-block-paragraph">On the client, EpmElevate.exe is the helper behind the system settings UI. It is installed under C:\Program Files\Microsoft EPM Agent\EPMElevate\EpmElevate.exe.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="624" height="306" src="https://patchmypc.com/app/uploads/2026/06/image-1.jpeg" alt="" class="wp-image-196215" style="aspect-ratio:2.0392156862745097;width:624px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-1.jpeg 624w, https://patchmypc.com/app/uploads/2026/06/image-1-300x147.jpeg 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The important part is not simply that the executable exists. In my testing, launching it manually was not the intended path. The helper expects to be started through the EPM workflow so it runs with the corresponding policy and rule context.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="361" height="189" src="https://patchmypc.com/app/uploads/2026/06/image-94.png" alt="" class="wp-image-196214" style="aspect-ratio:1.91005291005291;width:361px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-94.png 361w, https://patchmypc.com/app/uploads/2026/06/image-94-300x157.png 300w" sizes="(max-width: 361px) 100vw, 361px" /></figure>
-
-
-
-<p class="wp-block-paragraph">That is an important security detail. EpmElevate.exe is not a standalone elevation utility that a standard user can start to access privileged settings. EPM decides whether the task is allowed and then launches the helper in that approved context.</p>
-
-
-
-<p class="wp-block-paragraph">This is also why EpmElevate.exe is architecturally interesting. It gives EPM a task-specific privileged surface without elevating the whole Windows Settings experience.</p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="420" src="https://patchmypc.com/app/uploads/2026/06/image-32-1024x420.png" alt="" class="wp-image-196218" style="aspect-ratio:2.4407345575959933;width:1462px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-32-1024x420.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-32-300x123.png 300w, https://patchmypc.com/app/uploads/2026/06/image-32-766x314.png 766w, https://patchmypc.com/app/uploads/2026/06/image-32.jpg 1462w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 id="h-step-5-the-user-selects-the-network-adapter-and-setting-to-change" class="wp-block-heading">Step 5: The user selects the network adapter and setting to change</h3>
-
-
-
-<p class="wp-block-paragraph">The Endpoint Privilege Management Network Settings window lists the adapters that are available on the device. The user selects an adapter such as Ethernet and works with the network values that are exposed in the EPM experience.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="672" height="330" src="https://patchmypc.com/app/uploads/2026/06/image-31.jpg" alt="" class="wp-image-196217" style="aspect-ratio:2.036363636363636;width:672px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-31.jpg 672w, https://patchmypc.com/app/uploads/2026/06/image-31-300x147.png 300w" sizes="(max-width: 672px) 100vw, 672px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The user can choose IPv4, IPv6, or DNS and then select automatic or manual configuration. The important point is that this is a focused interface. The user is not being dropped into a full privileged Windows Settings session.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="672" height="674" src="https://patchmypc.com/app/uploads/2026/06/image-33.jpg" alt="" class="wp-image-196219" style="aspect-ratio:0.9970326409495549;width:672px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-33.jpg 672w, https://patchmypc.com/app/uploads/2026/06/image-33-150x150-1.png 150w, https://patchmypc.com/app/uploads/2026/06/image-33-299x300.png 299w" sizes="(max-width: 672px) 100vw, 672px" /></figure>
-
-
-
-<p class="wp-block-paragraph"><em>.</em></p>
-
-
-
-<h3 id="h-step-6-the-user-saves-the-requested-change" class="wp-block-heading">Step 6: The user saves the requested change</h3>
-
-
-
-<p class="wp-block-paragraph">After entering the required values, the user selects Save. This is the point where the requested configuration is ready to be committed through EPM.</p>
-
-
-
-<p class="wp-block-paragraph">For IPv4, the documented experience includes values such as IP address, subnet mask, gateway, preferred DNS server, and alternate DNS server. IPv6 uses the corresponding IPv6 address, prefix length, gateway, and DNS values.</p>
-
-
-
-<h3 id="h-step-7-epm-confirms-the-request-and-runs-the-required-validation" class="wp-block-heading">Step 7: EPM confirms the request and runs the required validation</h3>
-
-
-
-<p class="wp-block-paragraph">The system settings rule uses User confirmed. Depending on how the administrator configured the rule, the user can also be required to enter a business justification, authenticate with Windows credentials, or do both before the change is applied.</p>
-
-
-
-<p class="wp-block-paragraph">The validation is tied to the actual privileged action. It is not just a prompt shown when Company Portal opens. If Business justification is required, that justification is also available for review through EPM reporting.</p>
-
-
-
-<h3 id="h-step-8-the-approved-change-is-applied" class="wp-block-heading">Step 8: The approved change is applied</h3>
-
-
-
-<p class="wp-block-paragraph">Once the request satisfies the rule, EPM applies the approved network change. The user receives the privilege needed for that task, but the account remains a standard user.</p>
-
-
-
-<p class="wp-block-paragraph">That is the main value of the design. IT does not need to make the user a local administrator, expose a broader networking tool, or hand out a privileged script just to change a network value.</p>
-
-
-
-<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="376" src="https://patchmypc.com/app/uploads/2026/06/image-34-1024x376.png" alt="" class="wp-image-196220" style="aspect-ratio:2.7217391304347824;width:1252px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-34-1024x376.png 1024w, https://patchmypc.com/app/uploads/2026/06/image-34-300x110.png 300w, https://patchmypc.com/app/uploads/2026/06/image-34-768x282.png 768w, https://patchmypc.com/app/uploads/2026/06/image-34.jpg 1252w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h2 id="h-why-epmelevate-exe-matters" class="wp-block-heading">Why EpmElevate.exe matters</h2>
-
-
-
-<p class="wp-block-paragraph">Microsoft could have reused the normal Windows Settings experience and somehow elevated the networking pages behind it. Instead, they built a dedicated EPM executable for the job.</p>
-
-
-
-<p class="wp-block-paragraph"><code>EpmElevate.exe</code> provides the privileged Network Settings experience itself. Company Portal is only the entry point; the EPM policy determines whether the user is allowed to make the change, and EpmElevate.exe presents the limited interface for changing IPv4, IPv6, and DNS settings.</p>
-
-
-
-<p class="wp-block-paragraph">The actual network configuration still ultimately relies on Windows networking components underneath, but the privileged user experience is no longer the normal Windows Settings app.</p>
-
-
-
-<p class="wp-block-paragraph">That is the important architectural difference. Instead of elevating a broad Windows Settings process, Microsoft created a purpose-built EPM helper for the specific administrative task. The privilege is therefore tied much more closely to the network configuration action rather than to the whole Settings application or the user account.</p>
-
-
-
-<h2 id="h-what-about-time-sync-system-settings" class="wp-block-heading">What about Time Sync System Settings?</h2>
-
-
-
-<p class="wp-block-paragraph">The Time Sync work is interesting because it shows that Network Settings does not have to be a one off implementation.</p>
-
-
-
-<p class="wp-block-paragraph">The same model can be reused for other Windows settings that are difficult to handle with a traditional file based EPM rule. Microsoft can create another dedicated experience inside <code>EpmElevate.exe</code>, connect it to a System settings policy, and expose only that specific administrative task to the user.  Time Sync appears to follow that pattern. The implementation I found is focused on Windows Time synchronization and NTP configuration, not simply giving users permission to manually change the system clock.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="624" height="517" src="https://patchmypc.com/app/uploads/2026/06/image-2.jpeg" alt="" class="wp-image-196221" style="aspect-ratio:1.206963249516441;width:624px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/06/image-2.jpeg 624w, https://patchmypc.com/app/uploads/2026/06/image-2-300x249.jpeg 300w" sizes="(max-width: 624px) 100vw, 624px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Microsoft does not currently document Time Sync in the public System settings policy, so Network Settings is the supported and documented capability today. But it does show where this architecture could go next.</p>
-
-
-
-<p class="wp-block-paragraph">Instead of asking <strong>which executable should EPM elevate?</strong>, Microsoft can keep adding purpose built System Settings experiences for individual Windows administration tasks.</p>
-
-
-
-<h2 id="h-closing-thoughts" class="wp-block-heading">Closing thoughts</h2>
-
-
-
-<p class="wp-block-paragraph">EPM System Settings changes the way we should think about Endpoint Privilege Management. It is no longer only about finding the right executable to elevate.</p>
-
-
-
-<p class="wp-block-paragraph">With Network settings, Intune can approve the Windows task itself. Company Portal gives the user a simple place to start. EPM checks the policy. EpmElevate.exe opens the limited settings experience. The user changes only what is allowed and remains a standard user.</p>
-<p>The post <a href="https://patchmypc.com/blog/manage-system-settings-epm-endpoint-privilege-management/">Manage system settings with Endpoint Privilege Management</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-		<media:content url="https://patchmypc.com/app/uploads/2026/06/Intune-EPM-System-Settings-Network-and-Time-Sync-Elevation-e1781772466613-1-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/06/Intune-EPM-System-Settings-Network-and-Time-Sync-Elevation-e1781772466613-1-300x169.png" width="300" height="169" /></media:content>
 	</item>
 	</channel>
 </rss>
