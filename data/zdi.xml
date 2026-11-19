@@ -10,9 +10,17 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Thu, 19 Nov 2026 06:44:40 -0600</pubDate>
+    <pubDate>Thu, 19 Nov 2026 15:18:00 -0600</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1038: (0Day) (Pwn2Own) United Chargers Grizzl-E Smart 40A OCPP UpdateFirmware Out-Of-Bounds Write Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-29487</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1038/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to execute arbitrary code on affected installations of United Chargers Grizzl-E Smart 40A EV chargers. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.5. The following CVEs are assigned: CVE-2026-131813.]]></description>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 -0600</pubDate>
+    </item>
     
     <item>
       <title><![CDATA[ZDI-26-1037: (0Day) (Pwn2Own) United Chargers Grizzl-E Smart 40A OCPP Backend Configuration Authentication Bypass Vulnerability]]></title>
@@ -282,7 +290,7 @@
       <title><![CDATA[ZDI-26-1004: Linux Kernel KSMBD Request Buffer Use of Uninitialized Resource Information Disclosure Vulnerability]]></title>
       <guid isPermaLink="false">ZDI-CAN-32436</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1004/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of Linux Kernel KSMBD. Authentication is not required to exploit this vulnerability. However, only systems with ksmbd enabled are vulnerable. The ZDI has assigned a CVSS rating of 6.3.]]></description>
+      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of Linux Kernel KSMBD. Authentication is not required to exploit this vulnerability. However, only systems with ksmbd enabled are vulnerable. The ZDI has assigned a CVSS rating of 6.3. The following CVEs are assigned: CVE-2026-99534.]]></description>
       <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
     </item>
     
@@ -330,7 +338,7 @@
       <title><![CDATA[ZDI-26-998: Linux Kernel KSMBD SMB Direct Integer Underflow Remote Code Execution Vulnerability]]></title>
       <guid isPermaLink="false">ZDI-CAN-33549</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-998/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Linux Kernel KSMBD. Authentication may or may not be required to exploit this vulnerability, depending upon configuration. Only systems with SMB Direct enabled are vulnerable. The ZDI has assigned a CVSS rating of 9.0.]]></description>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Linux Kernel KSMBD. Authentication may or may not be required to exploit this vulnerability, depending upon configuration. Only systems with SMB Direct enabled are vulnerable. The ZDI has assigned a CVSS rating of 9.0. The following CVEs are assigned: CVE-2026-99388.]]></description>
       <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
     </item>
     
@@ -1554,7 +1562,7 @@
       <title><![CDATA[ZDI-26-845: MLflow Statsmodels _load_model Deserialization of Untrusted Data Remote Code Execution Vulnerability]]></title>
       <guid isPermaLink="false">ZDI-CAN-30302</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-845/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2024-37052.]]></description>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8.]]></description>
       <pubDate>Thu, 29 Oct 2026 00:00:00 -0500</pubDate>
     </item>
     
@@ -1603,14 +1611,6 @@
       <guid isPermaLink="false">ZDI-CAN-29513</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-839/</link>
       <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-118623.]]></description>
-      <pubDate>Thu, 29 Oct 2026 00:00:00 -0500</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-838: FreeBSD Kernel TTY Race Condition Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-32022</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-838/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of FreeBSD Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-58093.]]></description>
       <pubDate>Thu, 29 Oct 2026 00:00:00 -0500</pubDate>
     </item>
     

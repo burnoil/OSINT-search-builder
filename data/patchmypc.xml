@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Thu, 19 Nov 2026 09:31:00 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 19 Nov 2026 13:01:13 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -77,79 +77,91 @@
 
 
 
-<p class="wp-block-paragraph">Remote Lock is intended for managed devices that are lost, stolen, or need to be taken out of use temporarily. It blocks normal interactive sign-in without wiping Windows or deleting the user’s files. It also leaves the device enrolled and available for management.</p>
+<p class="wp-block-paragraph">Remote Lock is intended for managed devices that are lost, stolen or need to be taken out of use temporarily. It blocks normal interactive sign in without wiping Windows or deleting the user’s files. It also leaves the device enrolled and available for management.</p>
 
 
 
-<p class="wp-block-paragraph">This is not an account disable action. The user’s identity still works elsewhere, and Remote Lock does not replace BitLocker, Secure Boot, or network isolation. It controls who can sign in to this Windows installation.</p>
+<p class="wp-block-paragraph">This is not an account disable action. The user’s identity still works elsewhere, and Remote Lock does not replace BitLocker, Secure Boot or network isolation. It controls who can sign in to this Windows installation.</p>
 
 
 
-<h2 id="h-why-not-just-perform-a-remote-wipe" class="wp-block-heading">Why not just perform a Remote Wipe?</h2>
+<h2 id="h-why-not-just-remote-wipe-the-device" class="wp-block-heading">Why not just Remote wipe the device?</h2>
 
 
 
-<p class="wp-block-paragraph">If a Windows device is lost or stolen, the obvious question is: <strong>why lock it at all? Why not just send a Remote Wipe?</strong></p>
+<p class="wp-block-paragraph">If a Windows device is lost or stolen, the obvious reaction is Remote Wipe. And if the goal is to remove the data and reset the device completely, that can still be the right choice.</p>
 
 
 
-<p class="wp-block-paragraph">You absolutely could. A Remote Wipe is still the right choice when the intention is to remove the data and reset the device completely. But it is also a much more final action.</p>
+<p class="wp-block-paragraph">But a Remote Wipe still depends on Windows being able to complete the reset successfully.</p>
 
 
 
-<p class="wp-block-paragraph">Remote Lock gives us another option. Instead of immediately resetting Windows, it signs out the active user, blocks normal interactive sign in, and keeps the device managed. That gives IT time to investigate, locate the device, recover it, or decide whether wiping it is really necessary.</p>
+<p class="wp-block-paragraph">I have already run into situations where the wipe was delivered but Windows could not finish the reset. In one case, WinRE could not access the disk correctly because the required storage driver was missing. In another, the reset failed with 0x800f0991 and the device could remain usable even though its Intune state had already changed. I covered those cases in <a href="https://patchmypc.com/blog/there-was-a-problem-resetting-your-pc-remote-wipe/">Intune Remote Wipe: There was a problem resetting your PC</a> and <a href="https://patchmypc.com/blog/remote-wipe-there-was-a-problem-resetting-your-pc/">Intune Remote Wipe ending up in There was a problem resetting your PC 0x800f0991</a>.</p>
 
 
 
-<p class="wp-block-paragraph">That distinction matters because a Remote Wipe still depends on Windows being able to complete the reset successfully. Let me explain a bit.</p>
+<p class="wp-block-paragraph">Simply deleting the Intune device object is not the same thing as securing the device either. In an older Windows test, deleting the Intune object removed the BitLocker policy and BitLocker protection became suspended. That was observed in that specific setup and should not be treated as a promise about every current Windows build, but it shows why removing the management relationship is not a replacement for locking or wiping. I documented that behavior in <a href="https://call4cloud.nl/bitlocker-suspended-deleted-intune-object/">Forgive Us Our BitLocker suspension</a>.</p>
 
 
 
-<h3 id="h-reasons-to-not-use-a-remote-wipe" class="wp-block-heading">Reasons to NOT Use a Remote Wipe</h3>
+<p class="wp-block-paragraph">Remote Lock gives us a less destructive first step. The device stays enrolled, BitLocker remains the protection for data at rest, and Intune can still manage the device. Windows blocks normal interactive sign in while you decide what should happen next.</p>
 
 
 
-<p class="wp-block-paragraph">I have run into multiple situations where the wipe was delivered, but Windows could not finish the reset. In one case, WinRE could not access the disk correctly because the required storage driver was missing. In another case, the reset failed with <code>0x800f0991</code>.</p>
+<h2 class="wp-block-heading">When should you use Remote Lock?</h2>
 
 
 
-<p class="wp-block-paragraph">I covered both of those situations in <a href="https://patchmypc.com/blog/there-was-a-problem-resetting-your-pc-remote-wipe/">Intune Remote Wipe: There Was a Problem Resetting Your PC</a> and <a href="https://patchmypc.com/blog/remote-wipe-there-was-a-problem-resetting-your-pc/">Intune Remote Wipe Ending Up in “There Was a Problem Resetting Your PC” 0x800f0991</a>.</p>
+<p class="wp-block-paragraph">Remote Lock makes the most sense when you still want to keep control of the device instead of immediately destroying its state.</p>
 
 
 
-<p class="wp-block-paragraph">The nasty part is that a failed reset can leave you in an awkward situation. Windows can still be there while the management state around the device has already changed.</p>
+<p class="wp-block-paragraph"><strong>Lost but potentially recoverable.</strong> A laptop left at an airport, hotel, taxi or office is a good example. Lock it first, keep it managed and wait to see if it comes back.</p>
 
 
 
-<p class="wp-block-paragraph">There is another reason I would not simply delete the Intune device object either. In an older Windows test, I found that deleting the device from Intune also removed the BitLocker policy and caused BitLocker protection to become suspended. I documented that behavior in <a href="https://call4cloud.nl/bitlocker-suspended-deleted-intune-object/">Forgive Us Our BitLocker Suspension</a>.</p>
+<p class="wp-block-paragraph"><strong>Stolen but still reachable.</strong> If the device is online or reconnects, Remote Lock can block normal sign in while IT investigates and decides whether a wipe is really needed.</p>
 
 
 
-<p class="wp-block-paragraph">That was behavior observed in that specific Windows and Intune scenario, so I would not automatically assume every current Windows build behaves exactly the same way. But it does show why deleting the management relationship is not the same thing as securing the device.</p>
+<p class="wp-block-paragraph"><strong>Offboarded employee who still has the laptop.</strong> Remote Lock gives IT another control while the device is being returned, without immediately resetting Windows.</p>
 
 
 
-<p class="wp-block-paragraph">Remote Lock takes a very different approach. The device remains enrolled. BitLocker remains the protection for the data at rest. Intune can still communicate with the device. Windows simply prevents someone sitting in front of it from signing in normally.</p>
+<p class="wp-block-paragraph"><strong>You need time before making a destructive decision.</strong> Remote Lock keeps the management relationship intact while you investigate, locate the device or prepare the next action.</p>
 
 
 
-<p class="wp-block-paragraph">That makes Remote Lock particularly interesting as a first response:</p>
+<h3 class="wp-block-heading">Remote Lock is not enough in every situation.</h3>
 
 
 
-<p class="wp-block-paragraph"><strong>Lost device → Remote Lock → investigate or recover → Remote Unlock or Wipe</strong></p>
+<p class="wp-block-paragraph"><strong>The device never comes online.</strong> Intune still has to deliver the new lock state. If a stolen device is immediately kept offline, a new Remote Lock command cannot reach it. Once the lock has been applied, Windows can enforce it locally.</p>
 
 
 
-<p class="wp-block-paragraph">Instead of immediately jumping to:</p>
+<p class="wp-block-paragraph"><strong>The device is permanently gone and the goal is data removal.</strong> Trust on Bitlocker????</p>
 
 
 
-<p class="wp-block-paragraph"><strong>Lost device → Remote Wipe → hope Windows completes the reset</strong></p>
+<p class="wp-block-paragraph"><strong>You are protecting the disk against offline access.</strong> That remains a BitLocker and Secure Boot problem. Remote Lock protects the interactive Windows sign in experience; it does not replace data at rest protection.</p>
 
 
 
-<p class="wp-block-paragraph">Remote Wipe still has its place. Remote Lock just gives us a less destructive step before we cross that line.</p>
+<p class="wp-block-paragraph"><strong>Someone has full physical control of the hardware.</strong> Remote Lock does not stop someone from replacing or wiping the storage and reinstalling Windows. It is an access control for the installed Windows environment, not an anti theft mechanism.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>You are considering broad production deployment today.</strong> Remote Lock is still a preview feature in this article. I would test it first and wait for Microsoft to move the feature forward before treating it as a production standard.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Lost device&nbsp; →&nbsp; Remote Lock&nbsp; →&nbsp; investigate or recover&nbsp; →&nbsp; Remote Unlock or Wipe</strong></p>
+
+
+
+<p class="wp-block-paragraph">That is the real value of Remote Lock. It gives IT another option between doing nothing and immediately performing a destructive wipe.</p>
 
 
 
@@ -413,15 +425,39 @@
 
 
 
-<h2 id="h-the-important-part" class="wp-block-heading">The important part</h2>
+<h2 id="h-executive-summary" class="wp-block-heading">Executive summary</h2>
 
 
 
-<p class="wp-block-paragraph">Windows handles Remote Lock in two parts. The MDM client and CSP receive the Intune policy, save the state and sign out the user. Winlogon and LogonUI then read that state, hide the normal sign in methods and show the Device locked information tile. Those parts are separate, which is why the device can remain locked without a continuous Intune connection.</p>
+<p class="wp-block-paragraph">Remote Lock is most useful when you still want control of the device. It gives IT a middle step between doing nothing and immediately wiping Windows.</p>
 
 
 
-<p class="wp-block-paragraph">The behavior and timings described here come from a Windows 11 Insider Preview device. Remote Lock was still in preview when this article was written, so exact Windows internals can change between builds.</p>
+<p class="wp-block-paragraph">1: If a laptop is lost but might be recovered, stolen but still reachable, or still with an offboarded employee, locking it first lets you block normal sign in while keeping the device enrolled and manageable.</p>
+
+
+
+<p class="wp-block-paragraph">2:If the device is permanently gone and the goal is to remove the data, Remote Wipe may still be the right choice</p>
+
+
+
+<p class="wp-block-paragraph">3:If the device never reconnects after it disappears, neither a new lock nor a new wipe can be delivered. Remote Lock also does not replace BitLocker or Secure Boot for offline and physical access.</p>
+
+
+
+<p class="wp-block-paragraph">Once the lock reaches Windows, the story changes. Windows stores the state locally, signs out the active user, and LogonUI removes the normal credential choices. That separation is why the lock can survive a restart and continue working even without a continuous Intune connection.</p>
+
+
+
+<p class="wp-block-paragraph">Today the preview still uses custom configuration profiles. For an incident response feature like this, I think the final experience should be an on demand Remote lock and Remote unlock action directly on the Windows device page in Intune.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Lost device&nbsp; →&nbsp; Remote Lock&nbsp; →&nbsp; investigate or recover&nbsp; →&nbsp; Remote Unlock or Wipe</strong></p>
+
+
+
+<p class="wp-block-paragraph">The behaviour and timings described here come from a Windows 11 Insider Preview device. Remote Lock was still in preview when this article was written, so exact Windows internals and the final Intune experience can change between builds.</p>
 <p>The post <a href="https://patchmypc.com/blog/remote-device-lock-for-windows-devices/">Remote Device Lock for Windows Devices</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
