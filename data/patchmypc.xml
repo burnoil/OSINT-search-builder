@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Sat, 21 Nov 2026 11:40:55 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 23 Nov 2026 20:06:51 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,137 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Preview Version 3.26.11032.0 Released</title>
+		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11032-0-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11032-0-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Mon, 23 Nov 2026 20:06:50 +0000</pubDate>
+				<category><![CDATA[Preview Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=201681</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Important Publisher now checks repository paths for both Additional Content and Staged Content. These checks help prevent content operations from writing to unsafe locations, such as network shares, device paths, or protected system folders. Existing non-compliant paths can still be used for ... <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11032-0-released/">Continue Reading  &#187;</a></p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11032-0-released/">Patch My PC Publisher Preview Version 3.26.11032.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Important</strong></h3>
+
+
+
+<p class="wp-block-paragraph">Publisher now checks repository paths for both Additional Content and Staged Content. These checks help prevent content operations from writing to unsafe locations, such as network shares, device paths, or protected system folders. Existing non-compliant paths can still be used for publishing, but browse, upload, and delete are disabled, and Publisher displays a warning. Publisher blocks new non-compliant paths before saving. <a href="https://docs.patchmypc.com/patch-my-pc-publisher/manage/advanced-tab/content-repositories#content-repository-folder-requirements" target="_blank" rel="noopener">Learn about repository folder requirements</a></p>
+
+
+
+<h4 class="wp-block-heading">Features</h4>
+
+
+
+<ul class="wp-block-list">
+<li>​Public preview of Remote UI.
+<ul class="wp-block-list">
+<li>Documentation: <a href="https://docs.patchmypc.com/patch-my-pc-publisher/remote-ui">Patch My PC Publisher Remote User Interface | Patch My PC documentation</a></li>
+</ul>
+</li>
+</ul>
+
+
+
+<h3 id="h-fixes" class="wp-block-heading">Fixes</h3>
+
+
+
+<ul class="wp-block-list">
+<li>Fixes ConfigMgr and WSUS feature states when their tabs are disabled or hidden.</li>
+
+
+
+<li>Skips startup telemetry queries for disabled ConfigMgr and WSUS targets.</li>
+
+
+
+<li>Stops App Migration retries from contacting the SMS Provider when ConfigMgr Applications and WSUS Updates are disabled.</li>
+
+
+
+<li>Fixes SMS Provider connection testing and saves for resolvable short hostnames.</li>
+
+
+
+<li>Persists Custom App name changes so ConfigMgr detection scripts use the updated name after Add Version updates.</li>
+
+
+
+<li>Keeps settings writable when WSUS administration tools are missing and shows only the actionable warning.</li>
+
+
+
+<li>Hides WSUS catalog updates that exceed the configured maximum CAB installer size of 2GB. </li>
+
+
+
+<li>Prevents concurrent Intune sync schedules for one tenant from colliding and retries eligible failed runs once.</li>
+
+
+
+<li>Fixes non-admin Intune settings errors and removes noisy ADR restore access-denied logs.</li>
+
+
+
+<li>Lets Intune-only roles open Settings when Sync Schedule checks ConfigMgr status.</li>
+
+
+
+<li>Shows a single WSUS tools warning and latches the settings session read-only until the prerequisite is installed.</li>
+
+
+
+<li>Keeps the configured ConfigMgr Source folder after the SMS Provider is removed.</li>
+
+
+
+<li>Removes the duplicate &#8220;Load Error&#8221; dialog when WSUS administration tools are missing.</li>
+
+
+
+<li>Shows the full SMS Provider name in the App Manager header.</li>
+
+
+
+<li>Surfaces the real Graph HTTP error for failed Intune publishes.</li>
+
+
+
+<li>Logs Intune app and content file state when commit PATCH fails.</li>
+
+
+
+<li>Restores missing WSUS administration tool files in the prerequisite dialog and logs them at the correct severity.</li>
+
+
+
+<li>Blocks Additional Content migration from writing to unsafe destination folders.</li>
+
+
+
+<li>Fixes the ConfigMgr App Extraction dialog layout when Output Folder validation appears.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">/</p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11032-0-released/">Patch My PC Publisher Preview Version 3.26.11032.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11032-0-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Intune Software Compliance Policy: How It Works</title>
 		<link>https://patchmypc.com/blog/how-the-intune-software-compliance-policy-checks-installed-apps/?utm_term=rss</link>
 		
@@ -2710,43 +2841,5 @@
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/10/07133327-b407-43a7-8151-43ac76d44b89-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/10/07133327-b407-43a7-8151-43ac76d44b89-300x169.png" width="300" height="169" /></media:content>
 	</item>
-		<item>
-		<title>Patch My PC Publisher Production Version 3.1.10.0 Released</title>
-		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
-		<pubDate>Wed, 14 Oct 2026 18:54:26 +0000</pubDate>
-				<category><![CDATA[Production Release]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=196860</guid>
-
-					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/">Patch My PC Publisher Production Version 3.1.10.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
-
-
-
-<p class="wp-block-paragraph">This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&nbsp;<strong><a href="https://patchmypc.com/publishing-service-setup-documentation">MSI installer</a></strong>.</p>
-
-
-
-<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Ensure the Publisher respects the &#8216;Enforce Timestamping&#8217; option when publishing updates to WSUS.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-1-10-0-released/">Patch My PC Publisher Production Version 3.1.10.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-			</item>
 	</channel>
 </rss>
