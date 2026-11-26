@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 23 Nov 2026 20:06:51 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 26 Nov 2026 02:28:22 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -1356,8 +1356,8 @@
 		<media:content url="https://patchmypc.com/app/uploads/2026/11/c3f14b58-8396-4e9d-8663-c4ba0069136d-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/11/c3f14b58-8396-4e9d-8663-c4ba0069136d-300x169.png" width="300" height="169" /></media:content>
 	</item>
 		<item>
-		<title>The Return of the Maintenance Window</title>
-		<link>https://patchmypc.com/blog/the-return-of-the-maintenance-window/?utm_term=rss</link>
+		<title>The Return of the Maintenance Windows</title>
+		<link>https://patchmypc.com/blog/maintenance-windows/?utm_term=rss</link>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
 		<pubDate>Mon, 16 Nov 2026 08:31:18 +0000</pubDate>
@@ -1365,18 +1365,10 @@
 		<guid isPermaLink="false">https://patchmypc.com/?p=200792</guid>
 
 					<description><![CDATA[<p>Maintenance Windows are finally back in Microsoft Intune! After previously appearing and disappearing, Microsoft has officially announced their return. Let's look at what has changed, how you can schedule Windows and driver updates, and what the new configuration experience could look like.</p>
-<p>The post <a href="https://patchmypc.com/blog/the-return-of-the-maintenance-window/">The Return of the Maintenance Window</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/blog/maintenance-windows/">The Return of the Maintenance Windows</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></description>
 										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Microsoft has announced <strong>Maintenance Windows for Windows operating system and driver updates</strong> in <strong><a href="https://learn.microsoft.com/en-us/intune/whats-new/#maintenance-windows-for-operating-system-and-driver-updates-on-windows">Intune&#8217;s What&#8217;s new</a></strong>.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="760" height="251" src="https://patchmypc.com/app/uploads/2026/11/image-32.png" alt="" class="wp-image-200803" srcset="https://patchmypc.com/app/uploads/2026/11/image-32.png 760w, https://patchmypc.com/app/uploads/2026/11/image-32-300x99.png 300w" sizes="(max-width: 760px) 100vw, 760px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Here is what the Maintenance Window feature does, how to create a policy, and what the settings could look like based on Microsoft&#8217;s documentation.</p>
+<p class="wp-block-paragraph">In this blog we will explain how Maintenance Windows work, how to configure them in Intune, and what to check before assigning the policy.</p>
 
 
 
@@ -1436,7 +1428,15 @@
 
 
 
-<p class="wp-block-paragraph">An important detail: the action only needs to begin inside the window. If Windows starts installing something just before the window closes, it can continue afterward. The window is not a hard stop at 06:00.</p>
+<p class="wp-block-paragraph">An important detail: the action only needs to begin inside the window. If Windows starts installing something just before the window closes, it can continue afterward.</p>
+
+
+
+<h3 id="h-windows-also-avoids-starting-actions" class="wp-block-heading"><strong>Windows also avoids starting actions</strong></h3>
+
+
+
+<p class="wp-block-paragraph"> The window is not a hard stop at 06:00. Windows also avoids starting actions too close to the end of the window. Microsoft gives an example where a window ends at 06:00 and Windows only attempts to restart before 05:30. This reduces the chance of work continuing beyond the window, but does not guarantee everything finishes before it closes.</p>
 
 
 
@@ -1464,23 +1464,47 @@
 
 
 
-<h2 id="h-what-maintenance-window-settings-belong-in-the-policy" class="wp-block-heading">What Maintenance Window settings belong in the policy?</h2>
+<h2 class="wp-block-heading">What Maintenance Window settings belong in the policy?</h2>
 
 
 
-<p class="wp-block-paragraph">A Maintenance Windows policy brings several Windows Update settings together in one place. Instead of dealing with separate controls for start time, duration, weekday selection, and monthly schedules, the policy wizard guides you through the options.</p>
+<p class="wp-block-paragraph">A Maintenance Windows policy brings the Windows Update scheduling settings together in one place. You choose which automatic update actions must wait for the window, when it starts, how long it lasts, and whether it repeats.</p>
 
 
 
-<p class="wp-block-paragraph">A new dedicated policy template (ID: <code>376dba80-ed56-46a7-9975-a655e95ff24c</code>)  brings those Windows settings into one Intune policy. That makes it easier to create and assign a maintenance window without configuring every setting individually.</p>
+<p class="wp-block-paragraph">Under Configuration settings, set <strong>Workload type</strong> to <strong>Updates</strong> and <strong>Enable Maintenance windows</strong> to <strong>On</strong>. Then select the <strong>Update action</strong> you want to control: Download, install and restart, Install and restart, or Restart only.</p>
 
 
 
-<p class="wp-block-paragraph">According to Microsoft&#8217;s guide, Configuration settings include Workload type set to Updates, Enable Maintenance windows set to On, the Update action you want to control, and the schedule. After that, you can set scope tags, assign the policy to device groups, and finish with Review + create.</p>
+<p class="wp-block-paragraph">Next, configure the schedule. You can create a window for a single date or choose a daily, weekly, or monthly schedule. Weekly schedules let you select the days. Monthly schedules let you choose a date from the 1st through the 28th, or an occurrence such as the second Tuesday or last Sunday.</p>
 
 
 
-<p class="wp-block-paragraph">You can use a one-time window or a daily, weekly, or monthly schedule. With a weekly schedule, you choose the days. Monthly schedules can use a specific day from the 1st through the 28th, or something like the second Tuesday of the month. The duration can be 2 to 24 hours, and Windows uses each device&#8217;s local time. A start date is required in the admin center.</p>
+<p class="wp-block-paragraph">The duration can be 2 to 24 hours, and all times use the device’s local time. The admin center requires a start date, although Windows uses the recurrence settings to calculate repeating windows. After configuring the schedule, set the scope tags, assign the policy to device groups, and finish with Review + create.</p>
+
+
+
+<h3 class="wp-block-heading">One missing option: an offset from Patch Tuesday</h3>
+
+
+
+<p class="wp-block-paragraph">The documented monthly settings do not include an offset such as “one day after the second Tuesday.” Selecting the second Wednesday does not give you the same result.</p>
+
+
+
+<p class="wp-block-paragraph">Take April 2026. The second Wednesday was April 8, while Patch Tuesday was April 14. Your maintenance window would have happened before that month’s security updates were released. The Wednesday immediately after Patch Tuesday was April 15, which was the third Wednesday.</p>
+
+
+
+<p class="wp-block-paragraph">The missing offset means you cannot directly express that relationship in the recurring monthly schedule. ConfigMgr originally had the same limitation, but added monthly maintenance window offsets in version 2207.</p>
+
+
+
+<p class="wp-block-paragraph">Time zones add another complication. Microsoft normally releases monthly security updates on Tuesday at 10:00 Pacific Time. In New Zealand, it is already Wednesday. A local Tuesday maintenance window therefore comes before the release, while selecting the second Wednesday does not reliably solve the calendar problem.</p>
+
+
+
+<p class="wp-block-paragraph">Maintenance windows still work there. What is missing is a monthly schedule anchored to Patch Tuesday, with an offset that lets you choose when servicing should begin after the release.</p>
 
 
 
@@ -1520,19 +1544,31 @@
 
 
 
-<h2 id="h-a-few-things-to-remember-before-rolling-this-out" class="wp-block-heading">A few things to remember before rolling this out</h2>
+<h2 id="h-what-you-need-to-know-about-maintenance-windows" class="wp-block-heading">What You need to know About Maintenance Windows</h2>
 
 
 
-<p class="wp-block-paragraph">Maintenance Windows are not an absolute block on update activity. Microsoft documents situations that can take priority, including expedited quality updates, expired deadlines and grace periods, required actions during device provisioning and certain other update events. Users may also start update actions outside the window when Windows and the other applicable policies allow it.</p>
+<p class="wp-block-paragraph">Before assigning a maintenance window, check the update policies already targeting those devices. Microsoft generally recommends using either maintenance windows or update deadlines. For PCs people use for daily work, use the normal update experience with deadlines. For kiosks, manufacturing equipment, and other critical devices with a planned servicing period, use maintenance windows and leave deadlines unconfigured.</p>
 
 
 
-<p class="wp-block-paragraph">Deferrals still matter. If a deferral prevents Windows from offering an update, the maintenance window cannot make it available. Once the update becomes available, a later window may be the first opportunity for the selected actions to begin.</p>
+<p class="wp-block-paragraph">Why? Because an expired deadline can force update actions outside the maintenance window. Creating a maintenance window does not remove deadline settings from an existing update ring. If both apply, the device might install or restart at a time you were trying to avoid</p>
 
 
 
-<p class="wp-block-paragraph">There is also a minimum Windows requirement. Microsoft currently documents support starting with Windows 11, version 24H2 with KB5077181 and build 26100.7840, or later. I would check that first when testing the new policy.</p>
+<p class="wp-block-paragraph">Maintenance windows also control automatic update actions. Users can still start update actions outside the window when Windows and the other applicable policies allow it. Microsoft’s Intune guide lists additional exceptions, including expedited updates and device provisioning. However, the Windows guide describes expired deadlines as the only update settings that force actions outside the window. Those pages do not fully agree, so these scenarios need validation before relying on the window for a critical device.</p>
+
+
+
+<p class="wp-block-paragraph">Deferrals still matter. If an update is not yet available to the device because of a deferral, a maintenance window cannot make it available sooner. Once the deferral expires and Windows offers the update, a later window may be the first opportunity for the selected actions to begin.</p>
+
+
+
+<p class="wp-block-paragraph">Be careful with a maintenance window configured for a single date. Microsoft documents that leaving the expired window configured prevents the governed update actions for another 90 days. Once that date is more than 90 days in the past, Windows treats the setting as outdated and ignores it. Update the date or remove the configuration after the servicing period is complete.</p>
+
+
+
+<p class="wp-block-paragraph">Finally, check the Windows version before testing. The documented minimum is Windows 11, version 24H2 with KB5077181, build 26100.7840, or later. Assigning the policy is only useful when the device supports the underlying settings</p>
 
 
 
@@ -1548,20 +1584,28 @@
 
 
 
-<h2 id="h-so-are-maintenance-windows-back" class="wp-block-heading">So, are Maintenance Windows back?</h2>
+<h2 class="wp-block-heading">So, are Maintenance Windows back?</h2>
 
 
 
-<p class="wp-block-paragraph">Yes. Microsoft&#8217;s November 16 What&#8217;s new announcement introduces Maintenance Windows for operating system and driver updates in Intune, and the configuration guide explains how to create the policy. We can now plan when selected automatic update actions are allowed to start, instead of relying on Active Hours alone.</p>
+<p class="wp-block-paragraph">Yes. Intune now has a dedicated policy for maintenance windows, letting us choose when selected automatic Windows Update actions are allowed to start.</p>
 
 
 
-<p class="wp-block-paragraph">For shared devices, kiosks, and other systems with busy working hours, that extra control can be useful. Just remember that a maintenance window does not guarantee everything finishes before the window ends, and some update rules can take priority. The Configuration settings image above is our concept based on Microsoft&#8217;s documentation, so its final appearance may differ.</p>
+<p class="wp-block-paragraph">For kiosks, manufacturing equipment, medical devices, and other critical systems, that gives us more control over update timing. Check the policies already targeting those devices before assigning a window. Microsoft generally recommends using either maintenance windows or deadlines, because an expired deadline can force update actions outside the window.</p>
+
+
+
+<p class="wp-block-paragraph">There are still details to watch. Work can continue after the window closes, and windows configured for a single date need to be updated or removed afterward. Monthly scheduling also lacks an offset from Patch Tuesday, which makes it harder to plan servicing around the release, especially across time zones.</p>
+
+
+
+<p class="wp-block-paragraph">The feature gives us useful control, but the schedule and existing update policies need to match how the device is used.</p>
 
 
 
 <p class="wp-block-paragraph"><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/intune/whats-new/">Intune What&#8217;s new</a>&nbsp;&nbsp; |&nbsp;&nbsp; <a href="https://learn.microsoft.com/en-us/intune/device-updates/maintenance-windows">Configure maintenance windows</a>&nbsp;&nbsp; |&nbsp;&nbsp; <a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update">Windows Update CSP</a></p>
-<p>The post <a href="https://patchmypc.com/blog/the-return-of-the-maintenance-window/">The Return of the Maintenance Window</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/blog/maintenance-windows/">The Return of the Maintenance Windows</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
 		
