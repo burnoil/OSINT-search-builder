@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Thu, 26 Nov 2026 02:28:22 +0000</lastBuildDate>
+	<lastBuildDate>Mon, 30 Nov 2026 20:03:41 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,289 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Production Version 3.26.11032 Released</title>
+		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 19:15:16 +0000</pubDate>
+				<category><![CDATA[Production Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=202652</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Important Features Improvements Fixes</p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/">Patch My PC Publisher Production Version 3.26.11032 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<p class="wp-block-paragraph">This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&nbsp;<strong><a href="https://patchmypc.com/publishing-service-setup-documentation">MSI installer</a></strong>.</p>
+
+
+
+<h2 id="h-important" class="wp-block-heading">Important</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Publisher now checks repository paths for both Additional Content and Staged Content. These checks help prevent content operations from writing to unsafe locations, such as network shares, device paths, or protected system folders. Existing non-compliant paths can still be used for publishing, but browse, upload, and delete are disabled, and Publisher displays a warning. Publisher blocks new non-compliant paths before saving. Learn about repository folder requirements</li>
+</ul>
+
+
+
+<h2 id="h-features" class="wp-block-heading">Features</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Public preview of Remote UI.</li>
+
+
+
+<li>Documentation: <a href="https://docs.patchmypc.com/patch-my-pc-publisher/remote-ui" data-type="link" data-id="https://docs.patchmypc.com/patch-my-pc-publisher/remote-ui">Patch My PC Publisher Remote User Interface | Patch My PC documentation</a></li>
+</ul>
+
+
+
+<h2 id="h-improvements" class="wp-block-heading">Improvements</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Adds access to wsyncmgr.log in remote console sessions.</li>
+
+
+
+<li>Reuses cached Intune sign-in tokens to reduce repeated authentication requests during tenant syncs.</li>
+
+
+
+<li>Improves accessibility, keyboard navigation, and readability across the Publisher.</li>
+
+
+
+<li>Consolidates product configuration menus.</li>
+</ul>
+
+
+
+<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Fixes ConfigMgr and WSUS feature states when their tabs are disabled or hidden.</li>
+
+
+
+<li>Skips startup telemetry queries for disabled ConfigMgr and WSUS targets.</li>
+
+
+
+<li>Stops App Migration retries from contacting the SMS Provider when ConfigMgr Applications and WSUS Updates are disabled.</li>
+
+
+
+<li>Fixes SMS Provider connection testing and saves for resolvable short hostnames.</li>
+
+
+
+<li>Persists Custom App name changes so ConfigMgr detection scripts use the updated name after Add Version updates.</li>
+
+
+
+<li>Keeps settings writable when WSUS administration tools are missing and shows only the actionable warning.</li>
+
+
+
+<li>Hides WSUS catalog updates that exceed the configured maximum CAB installer size of 2GB.</li>
+
+
+
+<li>Prevents concurrent Intune sync schedules for one tenant from colliding and retries eligible failed runs once.</li>
+
+
+
+<li>Fixes non-admin Intune settings errors and removes noisy ADR restore access-denied logs.</li>
+
+
+
+<li>Lets Intune-only roles open Settings when Sync Schedule checks ConfigMgr status.</li>
+
+
+
+<li>Shows a single WSUS tools warning and latches the settings session read-only until the prerequisite is installed.</li>
+
+
+
+<li>Keeps the configured ConfigMgr Source folder after the SMS Provider is removed.</li>
+
+
+
+<li>Removes the duplicate “Load Error” dialog when WSUS administration tools are missing.</li>
+
+
+
+<li>Shows the full SMS Provider name in the App Manager header.</li>
+
+
+
+<li>Surfaces the real Graph HTTP error for failed Intune publishes.</li>
+
+
+
+<li>Logs Intune app and content file state when commit PATCH fails.</li>
+
+
+
+<li>Restores missing WSUS administration tool files in the prerequisite dialog and logs them at the correct severity.</li>
+
+
+
+<li>Blocks Additional Content migration from writing to unsafe destination folders.</li>
+
+
+
+<li>Fixes the ConfigMgr App Extraction dialog layout when Output Folder validation appears.</li>
+
+
+
+<li>Fixes next-run calculations for Monthly and Custom schedules, including the Last weekday.</li>
+
+
+
+<li>Prevents Publisher from waiting indefinitely for feature checks behind TLS-inspecting proxies.</li>
+
+
+
+<li>Restores support for UNC Additional Content paths when copying pre-install and post-install scripts during sync.</li>
+
+
+
+<li>Refreshes schedule information in remote console sessions without restarting Publisher.</li>
+
+
+
+<li>Refreshes settings-save status in remote console sessions.</li>
+
+
+
+<li>Identifies products managed through Patch My PC Cloud for coexistence indicators and overlapping-deployment warnings.</li>
+
+
+
+<li>Expands folders containing the current console-folder selection after refresh.</li>
+
+
+
+<li>Fixes content-copy errors when users with Publisher Intune permissions apply settings.</li>
+
+
+
+<li>Preserves app selections from both administrators when separate sessions merge settings.</li>
+
+
+
+<li>Updates published Intune application descriptions during metadata sync to reflect changes made in Publisher.</li>
+
+
+
+<li>Preserves the default language when clearing the conflicting-process language filter.</li>
+
+
+
+<li>Clarifies custom application property validation messages, including missing icon files, before saving.</li>
+
+
+
+<li>Fixes settings saves rejecting unchanged Intune or SMTP OAuth secrets because saved sign-in address formats differ.</li>
+
+
+
+<li>Revises published WSUS EXE updates when installer return codes no longer match the expected configuration.</li>
+
+
+
+<li>Saves custom installer return codes in the Configuration Wizard only when they differ from defaults.</li>
+
+
+
+<li>Uses catalog-defined installer return codes by default for WSUS, Configuration Manager, and Intune publishing.</li>
+
+
+
+<li>Fixes Configuration Manager content-folder renaming for paths ending in a backslash.</li>
+
+
+
+<li>Renames existing Configuration Manager content folders before writing replacement content when enabled, avoiding access-denied errors during in-place updates.</li>
+
+
+
+<li>Limits concurrent Intune report requests during background reporting.</li>
+
+
+
+<li>Allows on-demand App Manager requests to proceed during background Intune reporting.</li>
+
+
+
+<li>Defers settings backups delayed by the frequency limit so recent settings changes reach a later backup.</li>
+
+
+
+<li>Preserves existing SMS Provider connection settings when configuration is canceled.</li>
+
+
+
+<li>Hides WSUS and Configuration Manager schedule targets when their publishing options are disabled.</li>
+
+
+
+<li>Requires priority-only schedules to meet every configured priority threshold.</li>
+
+
+
+<li>Preserves the disabled state of the install-behavior option instead of showing it as enabled.</li>
+
+
+
+<li>Retains Configuration Manager applications by supersedence order and creation time to prevent deleting newer applications when publish dates match.</li>
+
+
+
+<li>Hardens Publisher self-update installer staging.</li>
+
+
+
+<li>Removes the misleading open-folder instruction from Manage Scripts.</li>
+
+
+
+<li>Updates the tray “Configure External Access” option to match current feature availability in the Advanced tab.</li>
+
+
+
+<li>Saves Configuration Wizard quick options for newly selected publishing targets without reverting selections.</li>
+
+
+
+<li>Saves “Pause” settings for newly selected publishing targets without losing selections.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/">Patch My PC Publisher Production Version 3.26.11032 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>Patch My PC Publisher Preview Version 3.26.11032.0 Released</title>
 		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11032-0-released/?utm_term=rss</link>
 		
@@ -2493,394 +2776,5 @@
 		
 		
 			</item>
-		<item>
-		<title>Intune STIG /CIS Audit: What Happens After You Click Create</title>
-		<link>https://patchmypc.com/blog/intune-stig-cis-audit-what-happens-after-you-click-create/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Mon, 26 Oct 2026 20:22:04 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=198997</guid>
-
-					<description><![CDATA[<p>What happens after you create a STIG / CIS audit policy in Intune? Follow the policy to Windows, see how the Device Inventory Agent runs the checks, and trace the results back to Intune.</p>
-<p>The post <a href="https://patchmypc.com/blog/intune-stig-cis-audit-what-happens-after-you-click-create/">Intune STIG /CIS Audit: What Happens After You Click Create</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">A security baseline normally tells Windows how it should be configured. The STIG and CIS Audit baseline ask a different question: how is this device configured right now?</p>
-
-
-
-<p class="wp-block-paragraph">It compares the device against the DISA benchmark and reports the results in Intune. It does not change the settings it checks. That makes it an assessment, not another hardening policy. </p>
-
-
-
-<p class="wp-block-paragraph">The feature is now showing up in commercial tenants too, including mine. Creating the profile is straightforward. I wanted to see what happened afterward: <strong>how the Stig audit reaches Windows, which component runs the checks, and how the results make their way back to Intune.</strong></p>
-
-
-
-<h2 id="h-what-is-stig" class="wp-block-heading">What is STIG?</h2>
-
-
-
-<p class="wp-block-paragraph">STIG stands for Security Technical Implementation Guide. DISA, the Defense Information Systems Agency, publishes these guides to define security requirements for products such as Windows. The Windows 11 STIG covers areas including account policies, encryption, audit logging, services, user rights, and security options.</p>
-
-
-
-<p class="wp-block-paragraph">Think of it as a set of checks against a defined security standard. Does the device meet the required configuration? If it does not, which requirement is missing? Rules have reference IDs and severity categories. CAT I is high severity, CAT II is medium, and CAT III is low. Those references let you connect a finding in the report to the requirement it represents.</p>
-
-
-
-<p class="wp-block-paragraph">The automated assessment uses a SCAP benchmark, the machine-readable content used to run the checks. Not every STIG requirement can be assessed automatically. Manual requirements still need a separate review.</p>
-
-
-
-<h2 id="h-what-the-intune-stig-and-cis-baseline-actually-does" class="wp-block-heading">What the Intune STIG and CIS baseline actually does</h2>
-
-
-
-<p class="wp-block-paragraph">The baseline compares the expected configuration in the benchmark with the configuration found on the device. Windows performs the local evaluation, and Intune provides the resulting report.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="683" src="https://patchmypc.com/app/uploads/2026/10/image-40-1024x683.png" alt="" class="wp-image-199445" srcset="https://patchmypc.com/app/uploads/2026/10/image-40-1024x683.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-40-300x200.png 300w, https://patchmypc.com/app/uploads/2026/10/image-40-768x512.png 768w, https://patchmypc.com/app/uploads/2026/10/image-40.png 1536w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">For example, a rule can check whether a required security setting is enabled. If the setting does not meet the requirement, the audit reports a finding. It does not enable the setting for you. Configuration changes still belong in Settings Catalog or another suitable management policy.</p>
-
-
-
-<p class="wp-block-paragraph">Keep this distinction in mind throughout this process: <strong>the audit checks Windows; it does not harden Windows.</strong></p>
-
-
-
-<h2 id="h-creating-the-stig-or-cis-audit-profile" class="wp-block-heading">Creating the STIG or CIS audit profile</h2>
-
-
-
-<p class="wp-block-paragraph">In the Intune admin center, open <strong>Endpoint security → Security baselines</strong> and select <strong>Microsoft Windows 11 STIG SCAP Benchmark</strong> or the <strong>CIS Microsoft Intune For Windows 11 Benchmark</strong>, Choose <strong>Create profile</strong> and give it a useful name, such as Windows 11 STIG audit.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="194" src="https://patchmypc.com/app/uploads/2026/10/image-36-1024x194.png" alt="" class="wp-image-199005" srcset="https://patchmypc.com/app/uploads/2026/10/image-36-1024x194.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-36-300x57.png 300w, https://patchmypc.com/app/uploads/2026/10/image-36-766x145.png 766w, https://patchmypc.com/app/uploads/2026/10/image-36.png 1336w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="202" src="https://patchmypc.com/app/uploads/2026/10/image-42-1024x202.png" alt="" class="wp-image-200830" srcset="https://patchmypc.com/app/uploads/2026/10/image-42-1024x202.png 1024w, https://patchmypc.com/app/uploads/2026/10/image-42-300x59.png 300w, https://patchmypc.com/app/uploads/2026/10/image-42-765x151.png 765w, https://patchmypc.com/app/uploads/2026/10/image-42.png 1114w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph"></p>
-
-
-
-<p class="wp-block-paragraph">The Configuration settings page is different from a normal baseline. There are no individual rules to choose or expected values to change. The profile enables auditing of the settings included in the baseline. </p>
-
-
-
-<p class="wp-block-paragraph">Add scope tags where needed, select the device groups under Assignments, and finish with Review + create. I would start with a small group, so there are fewer devices and findings to follow during the first run.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="821" height="256" src="https://patchmypc.com/app/uploads/2026/10/image-7.jpg" alt="" class="wp-image-198998" style="aspect-ratio:3.204878048780488;width:657px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-7.jpg 821w, https://patchmypc.com/app/uploads/2026/10/image-7-300x94.png 300w, https://patchmypc.com/app/uploads/2026/10/image-7-766x239.png 766w" sizes="(max-width: 821px) 100vw, 821px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Create the profile, assign devices, then open the Audit report. You can&#8217;t configure individual audit rules. Once the profile exists, open the <strong>Audit report</strong> and select <strong>Generate</strong>. That is the admin setup. This does not mean the device has already finished the assessment.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="865" height="307" src="https://patchmypc.com/app/uploads/2026/10/image-37.png" alt="" class="wp-image-199006" srcset="https://patchmypc.com/app/uploads/2026/10/image-37.png 865w, https://patchmypc.com/app/uploads/2026/10/image-37-300x106.png 300w, https://patchmypc.com/app/uploads/2026/10/image-37-766x272.png 766w" sizes="(max-width: 865px) 100vw, 865px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The next part happens on Windows.</p>
-
-
-
-<h2 id="h-what-happens-after-you-create-the-stig-cis-audit" class="wp-block-heading">What happens after you create the STIG/CIS Audit?</h2>
-
-
-
-<p class="wp-block-paragraph">The flow I captured was: Intune delivers the audit definition, Windows hands it to the <strong><a href="https://patchmypc.com/blog/windows-registry-data-is-coming-to-intune-device-inventory/">Device Inventory Agent,</a></strong> the agent evaluates the rules, and Windows returns the status during a later management session. </p>
-
-
-
-<p class="wp-block-paragraph">The examples below come from separate lab captures. They show the same components and operations, but their timestamps should not be combined into one continuous run.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="828" height="733" src="https://patchmypc.com/app/uploads/2026/10/image-34.png" alt="" class="wp-image-199001" style="aspect-ratio:1.129692832764505;width:662px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-34.png 828w, https://patchmypc.com/app/uploads/2026/10/image-34-300x266.png 300w, https://patchmypc.com/app/uploads/2026/10/image-34-767x679.png 767w" sizes="(max-width: 828px) 100vw, 828px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The full flow from profile assignment to the Audit report. The numbered headings below follow the same nine steps. </p>
-
-
-
-<h3 id="h-steps-1-and-2-from-stig-cis-audit-assignment-to-notification" class="wp-block-heading">Steps 1 and 2: From STIG /CIS Audit assignment to notification</h3>
-
-
-
-<p class="wp-block-paragraph">In the delivery trace, Windows received a WNS notification. The DeviceManagement event log recorded the notification being parsed, followed by the start of an OMA DM management session with PushRouterOrigin 0x7. This was the MMP C path used in the capture.</p>
-
-
-
-<p class="wp-block-paragraph">The notification did not contain the STIG / CIS benchmark. It prompted Windows to contact Intune. The management session then retrieved the work waiting for the device.</p>
-
-
-
-<p class="wp-block-paragraph">That is the first separation: notifying the device is not the same as running the audit.</p>
-
-
-
-<h3 id="h-step-3-windc-accepts-the-audit-stig-cis-documents" class="wp-block-heading">Step 3: WinDC accepts the audit STIG / CIS documents</h3>
-
-
-
-<p class="wp-block-paragraph">The commands targeted <a href="https://learn.microsoft.com/en-us/windows/client-management/declared-configuration"><strong>Windows Declared Configuration</strong>, or <strong>WinDC</strong></a>. Two document paths were involved: one for the complete configuration and one for the inventory request. </p>
-
-
-
-<p class="wp-block-paragraph">./Device/Vendor/MSFT/DeclaredConfiguration/Host/Complete/Documents/&lt;DocId&gt;/Document<br>./Device/Vendor/MSFT/DeclaredConfiguration/Host/Inventory/Documents/&lt;DocId&gt;/Document</p>
-
-
-
-<p class="wp-block-paragraph">In this audit, the Complete document carried the signed audit definition. The Inventory document identified the setting reports Intune wanted Windows to return.</p>
-
-
-
-<p class="wp-block-paragraph">Microsoft documents that the Declared Configuration stack validates the document and processes it asynchronously. It can return control to the management session before the requested work has finished. So a successful response at this point means Windows accepted the document. <strong>It does not mean all STIG checks have completed.</strong></p>
-
-
-
-<h3 id="h-step-4-the-device-inventory-agent-takes-over" class="wp-block-heading">Step 4: The Device Inventory Agent takes over</h3>
-
-
-
-<p class="wp-block-paragraph">The next useful evidence was in <strong>InventoryAdaptor.log</strong>. The adaptor parsed the settings, connected to the Inventory Service, and called NotifyPolicyChange. The captured operation completed successfully.</p>
-
-
-
-<p class="wp-block-paragraph">Parsed 216 Settings<br>Connecting to InventoryService pipe<br>NotifyPolicyChange call succeeded<br>Operation=SET&nbsp; Result=0x00000000&nbsp; MIResult=0x00000000</p>
-
-
-
-<p class="wp-block-paragraph">The Microsoft Device Inventory Agent evaluated the rules. WinDC delivered the audit work to it; the agent collected and validated the data. [5]</p>
-
-
-
-<p class="wp-block-paragraph">That also explains why the name Inventory appears throughout the trace. This is not an app installation. The agent collects security configuration and compares it with the audit definition.</p>
-
-
-
-<h3 id="h-step-5-the-local-stig-cis-collection-runs-separately" class="wp-block-heading">Step 5: The local STIG /CIS  collection runs separately</h3>
-
-
-
-<p class="wp-block-paragraph">In one collection trace, about four minutes passed between the completed management command and the start of the collection. The harvester then recorded a PolicyChange trigger. [5]</p>
-
-
-
-<p class="wp-block-paragraph">Starting collection run due to trigger event PolicyChange</p>
-
-
-
-<p class="wp-block-paragraph">A request for results before that collection had finished could still read the previous cached state. Receiving the policy and evaluating it were separate operations. [5]</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="828" height="630" src="https://patchmypc.com/app/uploads/2026/10/image-33.png" alt="" class="wp-image-199000" style="aspect-ratio:1.3134920634920635;width:662px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-33.png 828w, https://patchmypc.com/app/uploads/2026/10/image-33-300x228.png 300w, https://patchmypc.com/app/uploads/2026/10/image-33-768x584.png 768w" sizes="(max-width: 828px) 100vw, 828px" /></figure>
-
-
-
-<p class="wp-block-paragraph">A separate device trace: policy acceptance, local collection, and result retrieval happen at different times. These are capture timestamps, not fixed service intervals.</p>
-
-
-
-<p class="wp-block-paragraph">In that trace, pressing Sync did not immediately rerun secedit and auditpol. The management session read the cached result, while the Inventory Agent handled the collection separately. That is what the capture showed, rather than a promise about every possible trigger or agent version. </p>
-
-
-
-<h3 id="h-step-5-continued-what-the-agent-reads-on-windows" class="wp-block-heading">Step 5 continued: What the agent reads on Windows</h3>
-
-
-
-<p class="wp-block-paragraph">The audit definition describes how each setting should be collected and validated. In the captured run, the agent used registry reads, WMI, a local security policy export and an audit policy query. </p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="828" height="451" src="https://patchmypc.com/app/uploads/2026/10/image-32.png" alt="" class="wp-image-198999" style="aspect-ratio:1.8337950138504155;width:662px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-32.png 828w, https://patchmypc.com/app/uploads/2026/10/image-32-300x163.png 300w, https://patchmypc.com/app/uploads/2026/10/image-32-767x418.png 767w" sizes="(max-width: 828px) 100vw, 828px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The four collection sources and the local status cache. The 36 fail / 20 error split is a local interpretation of the 56 validation failures in this capture, not a separate Intune report count. </p>
-
-
-
-<p class="wp-block-paragraph">Registry reads and WMI supplied Windows settings and device state. For local security policy, the agent invoked secedit. For advanced audit policy, it invoked auditpol: </p>
-
-
-
-<p class="wp-block-paragraph">secedit /export /cfg &lt;temporary file&gt;<br>auditpol /get /category:*</p>
-
-
-
-<p class="wp-block-paragraph">It did not start a new process for every rule that needed the same information. In this run, the agent reused cached command output. One secedit export and one auditpol query supplied the command-based checks.</p>
-
-
-
-<p class="wp-block-paragraph">At the end, the audit portion of the log reported: </p>
-
-
-
-<p class="wp-block-paragraph">Audit: 150 Success, 56 Validation Failure, 10 Not Applicable</p>
-
-
-
-<p class="wp-block-paragraph">Those are the harvester’s categories for 216 processed settings. They are not a count of compliant devices. The Validation Failure entries included both failed comparisons and problems parsing or evaluating collected data. That distinction matters when troubleshooting. A rule finding a value that does not meet the benchmark is different from a rule that could not be evaluated reliably.</p>
-
-
-
-<h3 id="h-step-6-windows-keeps-the-result-until-intune-asks-for-it" class="wp-block-heading">Step 6: Windows keeps the result until Intune asks for it</h3>
-
-
-
-<p class="wp-block-paragraph">The device stores the status locally before it is returned to Intune. In this lab, the local report entries were under: HKLM\SOFTWARE\Microsoft\DeviceInventory\Reports</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="807" height="326" src="https://patchmypc.com/app/uploads/2026/10/image-38.png" alt="" class="wp-image-199011" srcset="https://patchmypc.com/app/uploads/2026/10/image-38.png 807w, https://patchmypc.com/app/uploads/2026/10/image-38-300x121.png 300w, https://patchmypc.com/app/uploads/2026/10/image-38-767x310.png 767w" sizes="(max-width: 807px) 100vw, 807px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The STIG entries used the same setting identifiers seen in Graph, with status information for the adaptor, harvester, and uploader. This is an observed implementation detail, not something administrators need to export or modify to use the baseline. The important part is that the result already exists on Windows. Intune can retrieve that cached status during a later management session.</p>
-
-
-
-<h3 id="h-steps-7-and-8-the-status-returns-through-windc" class="wp-block-heading">Steps 7 and 8: The status returns through WinDC</h3>
-
-
-
-<p class="wp-block-paragraph">The STIG return path in the capture was different from the agent’s normal hardware and application inventory upload. Intune requested the Declared Configuration inventory result document through the management channel. </p>
-
-
-
-<p class="wp-block-paragraph">GET ./Device/Vendor/MSFT/DeclaredConfiguration/Host/Inventory/Results/&lt;DocId&gt;/Document</p>
-
-
-
-<p class="wp-block-paragraph">The device returned a successful SyncML response and a payload containing the setting identifiers together with AdapterStatus, HarvesterStatus and UploaderStatus. </p>
-
-
-
-<p class="wp-block-paragraph">That is why I wouldn&#8217;t troubleshoot an empty STIG report solely by looking at the standard inventory upload. In the captured flow, the audit status came back through the WinDC result document. The device has now returned its result. One more stage remains before it becomes useful in the portal.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="828" height="258" src="https://patchmypc.com/app/uploads/2026/10/image-31.png" alt="" class="wp-image-199002" style="aspect-ratio:3.2135922330097086;width:662px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-31.png 828w, https://patchmypc.com/app/uploads/2026/10/image-31-300x93.png 300w, https://patchmypc.com/app/uploads/2026/10/image-31-767x239.png 767w" sizes="(max-width: 828px) 100vw, 828px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Local status returns through the management channel. Intune reporting can make the data visible later. </p>
-
-
-
-<h3 id="h-step-9-give-intune-reporting-time" class="wp-block-heading">Step 9: Give Intune reporting time</h3>
-
-
-
-<p class="wp-block-paragraph"><strong>Returned to Intune does not mean immediately visible in the Audit report.</strong> The result still has to become available to the reporting service. Microsoft allows up to 24 hours for initial results; later updates can lag by one or two device check-in cycles.</p>
-
-
-
-<p class="wp-block-paragraph">In my portal test, I created the profile at 12:30 UTC on 13 October 2026. The report was still empty at 18:52 UTC. When I checked the following morning again, at 08:48 CEST on 14 October, it showed 216 items.</p>
-
-
-
-<p class="wp-block-paragraph">That is roughly 18 hours from profile creation to my populated report check, not proof of an 18-hour processing delay. I did not observe the exact moment the data became available. It appeared between the last empty check and the next morning’s check.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="822" height="561" src="https://patchmypc.com/app/uploads/2026/10/image-35.png" alt="" class="wp-image-199003" style="aspect-ratio:1.465478841870824;width:658px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/10/image-35.png 822w, https://patchmypc.com/app/uploads/2026/10/image-35-300x205.png 300w, https://patchmypc.com/app/uploads/2026/10/image-35-768x524.png 768w" sizes="(max-width: 822px) 100vw, 822px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The Intune Audit report on 14 October 2026, showing 216 items. This screenshot establishes that the rule table is populated; it does not show the device result details.</p>
-
-
-
-<p class="wp-block-paragraph">Generating again refreshes the report from the latest available reporting data. It does not start a new local audit or make a recent device result appear instantly. The practical point is simple: after Windows has returned the audit status, allow time for the data to become visible and accessible in Intune. An initially empty report is not, by itself, evidence that the device failed to run the audit.</p>
-
-
-
-<h2 id="h-reading-the-cis-stig-audit-report" class="wp-block-heading">Reading the CIS / STIG Audit report</h2>
-
-
-
-<p class="wp-block-paragraph">The summary lists each rule, its reference ID, severity, and Success device count. That count is for the individual check, not the whole baseline. Open a rule’s device count to inspect device results. Pass, Fail, Not applicable and Error have different meanings; Unknown means no result has been reported yet. The report does not display the underlying device value.</p>
-
-
-
-<p class="wp-block-paragraph">Use the findings to decide which configuration needs attention. The assessment tells you where to investigate; applying the appropriate configuration is a separate task. </p>
-
-
-
-<p class="wp-block-paragraph">One detail from this tenant is worth keeping separate from the setup instructions. Its active template exposed 216 settings, and the report showed 216 items. Microsoft Learn still lists 197. The captured setting IDs reference Win11STIGV2R7, but I do not have a verified explanation for the count difference.</p>
-
-
-
-<h2 id="h-where-to-look-when-the-report-is-empty" class="wp-block-heading">Where to look when the report is empty</h2>
-
-
-
-<p class="wp-block-paragraph">Start with the profile’s <strong>Device assignment status</strong>. Then follow the device evidence: did Windows receive the work, did the adaptor hand it to the Inventory Service, and did the harvester run the checks? </p>
-
-
-
-<p class="wp-block-paragraph">The useful sources in this investigation were the <strong>DeviceManagement Enterprise Diagnostics Provider</strong> event logs, <strong>InventoryAdaptor.log</strong>, and <strong>IntuneInventoryHarvesterLog</strong>. The adaptor log showed the policy handoff. </p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="731" height="283" src="https://patchmypc.com/app/uploads/2026/10/image-39.png" alt="" class="wp-image-199012" srcset="https://patchmypc.com/app/uploads/2026/10/image-39.png 731w, https://patchmypc.com/app/uploads/2026/10/image-39-300x116.png 300w" sizes="(max-width: 731px) 100vw, 731px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The harvester log showed the collection and validation. The later management trace showed the result being returned. </p>
-
-
-
-<p class="wp-block-paragraph">Keep the policy ID with the evidence. Recreating a profile gives it a new ID, while a local snapshot can still contain status from an earlier evaluation. Do not assume an old cached result belongs to the profile currently open in the portal.</p>
-
-
-
-<p class="wp-block-paragraph">Once the device has returned a result for the policy you are checking, reporting latency is a separate consideration. Repeatedly pressing Generate cannot replace the device evaluation or the processing that follows it.</p>
-
-
-
-<h2 id="h-create-is-the-start-not-the-finish" class="wp-block-heading">Create is the start, not the finish</h2>
-
-
-
-<p class="wp-block-paragraph">The visible setup is short: create the STIG / CIS audit profile, assign devices, and open the report. Underneath that, Windows receives the work, WinDC passes the audit definition to the Device Inventory Agent, and the agent checks the current configuration. A later management session returns the cached status.</p>
-
-
-
-<p class="wp-block-paragraph">The report comes afterward. Keeping those stages separate makes it much easier to understand an empty table and to find the right logs when something genuinely goes wrong.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>The STIG / CIS Audit tells you how Windows compares with the benchmark. It does not change Windows, and finishing the local audit does not make the report appear immediately.</strong></p>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/blog/intune-stig-cis-audit-what-happens-after-you-click-create/">Intune STIG /CIS Audit: What Happens After You Click Create</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-		<media:content url="https://patchmypc.com/app/uploads/2026/10/07133327-b407-43a7-8151-43ac76d44b89-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/10/07133327-b407-43a7-8151-43ac76d44b89-300x169.png" width="300" height="169" /></media:content>
-	</item>
 	</channel>
 </rss>
