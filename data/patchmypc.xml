@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Mon, 30 Nov 2026 20:03:41 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 01 Dec 2026 09:50:53 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -1639,7 +1639,7 @@
 		<media:content url="https://patchmypc.com/app/uploads/2026/11/c3f14b58-8396-4e9d-8663-c4ba0069136d-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/11/c3f14b58-8396-4e9d-8663-c4ba0069136d-300x169.png" width="300" height="169" /></media:content>
 	</item>
 		<item>
-		<title>The Return of the Maintenance Windows</title>
+		<title>The Return of Maintenance Windows</title>
 		<link>https://patchmypc.com/blog/maintenance-windows/?utm_term=rss</link>
 		
 		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
@@ -1648,10 +1648,10 @@
 		<guid isPermaLink="false">https://patchmypc.com/?p=200792</guid>
 
 					<description><![CDATA[<p>Maintenance Windows are finally back in Microsoft Intune! After previously appearing and disappearing, Microsoft has officially announced their return. Let's look at what has changed, how you can schedule Windows and driver updates, and what the new configuration experience could look like.</p>
-<p>The post <a href="https://patchmypc.com/blog/maintenance-windows/">The Return of the Maintenance Windows</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/blog/maintenance-windows/">The Return of Maintenance Windows</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></description>
 										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">In this blog we will explain how Maintenance Windows work, how to configure them in Intune, and what to check before assigning the policy.</p>
+<p class="wp-block-paragraph">In this blog, we will explain how Maintenance Windows work, how to configure them in Intune, and what to check before assigning the policy.</p>
 
 
 
@@ -1659,39 +1659,43 @@
 
 
 
-<p class="wp-block-paragraph">I was reading the Intune What&#8217;s new notes for the week of November 16, 2026, and one announcement caught my eye:<a href="https://learn.microsoft.com/en-us/intune/device-updates/maintenance-windows"> <strong>Maintenance windows for operating system and driver updates on Windows</strong></a><strong>.</strong></p>
+<p class="wp-block-paragraph">I was reading the Intune What’s new notes for the week of November 16, 2026, and one announcement caught my eye: Maintenance windows for operating system and driver updates on Windows.</p>
 
 
 
-<p class="wp-block-paragraph">Microsoft now lets us choose which automatic <strong>Windows Update actions should wait for a maintenance window. </strong>We can also set when that window starts, how long it lasts, and whether it repeats. This gives us a new way to plan update activity around the hours when a device needs to be available.</p>
+<p class="wp-block-paragraph">Microsoft now lets us choose which automatic Windows Update actions should wait for a maintenance window. We can also set when that window starts, how long it lasts, and whether it repeats. This gives us a new way to plan update activity around the hours when a device needs to be available.</p>
 
 
 
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="631" height="205" src="https://patchmypc.com/app/uploads/2026/11/image-30.png" alt="Figure 1. Microsoft Intune What's new announcement, week of November 16, 2026 (service release 2611)." class="wp-image-200799" style="aspect-ratio:2.7623318385650224;width:616px;height:auto"/></figure>
+<p class="wp-block-paragraph">For devices that need to stay available during the day, this can make a real difference. Think of kiosks, ATMs, manufacturing systems, or medical equipment in hospitals running a supported version of Windows. Windows can download updates when they are available, but installations and restarts can wait for a planned maintenance period.</p>
 
 
 
-<p class="wp-block-paragraph">For devices that need to stay available during the day, this can make a real difference. Think of shared PCs, kiosks or production devices. Windows can download updates when they are available, but installations and restarts can wait for a planned maintenance period.</p>
+<p class="wp-block-paragraph">Microsoft has published a separate configuration guide alongside the announcement. It explains the policy options and schedules, so let’s look at how Maintenance Windows work and how to configure one in Intune.</p>
 
 
 
-<p class="wp-block-paragraph">Microsoft has published a separate configuration guide alongside the announcement. It explains the policy options and schedules, so let&#8217;s look at how Maintenance Windows actually work and how you would configure one in Intune.</p>
+<p class="wp-block-paragraph">I covered the earlier Maintenance Window story in Maintenance Window Settings for OS, Drivers, and Updates and Maintenance Window Settings Catalog… And It’s Gone.</p>
 
 
 
-<p class="wp-block-paragraph">I covered the earlier Maintenance Window story in <a href="https://patchmypc.com/blog/maintenance-window-os-drivers-updates-intune/">Maintenance Window Settings for OS, Drivers, and Updates</a> and <a href="https://patchmypc.com/blog/maintenance-window-settings-catalog-and-its-gone/">Maintenance Window Settings Catalog… And It’s Gone</a>.</p>
+<h2 id="h-maintenance-windows-are-not-the-same-as-active-hours" class="wp-block-heading">Maintenance Windows are not the same as Active Hours</h2>
 
 
 
-<h2 id="h-this-is-not-the-same-as-active-hours" class="wp-block-heading">This is not the same as Active Hours</h2>
+<p class="wp-block-paragraph">Active Hours help Windows avoid automatic update restarts when people normally use their devices. They do not define a servicing period for downloads or installations. A maintenance window specifies when the selected automatic Windows Update actions can begin.</p>
 
 
 
-<p class="wp-block-paragraph">As mentioned before, Active Hours help Windows avoid disruptive restarts when people normally use their devices. Maintenance Windows work the other way around. You specify when selected automatic Windows Update actions are allowed to begin.</p>
+<p class="wp-block-paragraph">For example, a shared device might be used all day but be available for servicing overnight. You might allow downloads at any time, while restricting installations and restarts to a window between 02:00 and 06:00.</p>
 
 
 
-<p class="wp-block-paragraph">For example, a shared device might be used all day but be available for servicing overnight. You might allow downloads at any time, while installations and restarts are restricted to a window between 02:00 and 06:00.</p>
+<p class="wp-block-paragraph">Active Hours do not provide a fallback if the device misses its maintenance window. Take a kiosk with a restart window on Sunday night. If the device is unavailable during that window, being outside Active Hours on Monday evening does not create another opportunity for an automatic update restart. The restart must wait for the next applicable maintenance window unless a documented exception takes priority.</p>
+
+
+
+<p class="wp-block-paragraph">For actions outside the maintenance window’s scope, the normal update settings still apply. Selecting Install and restart, for example, leaves downloads outside the restriction. This does not turn the hours outside Active Hours into an alternative installation or restart window.</p>
 
 
 
@@ -1707,7 +1711,7 @@
 
 
 
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>Update action</strong></td><td><strong>What can happen outside the window</strong></td></tr><tr><td><strong>Download, install and restart</strong></td><td>None of these automatic actions, unless another policy or event takes priority.</td></tr><tr><td><strong>Install and restart</strong></td><td>Updates can still download outside the window.</td></tr><tr><td><strong>Restart only</strong></td><td>Downloads and installations can happen outside the window.</td></tr></tbody></table></figure>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Update action</strong></td><td><strong>What can happen outside the window</strong></td></tr></thead><tbody><tr><td>Download, install and restart</td><td>None of these automatic actions, unless another policy or event takes priority.</td></tr><tr><td>Install and restart</td><td>Updates can still download outside the window.</td></tr><tr><td>Restart only</td><td>Downloads and installations can happen outside the window.</td></tr></tbody></table></figure>
 
 
 
@@ -1715,11 +1719,19 @@
 
 
 
-<h3 id="h-windows-also-avoids-starting-actions" class="wp-block-heading"><strong>Windows also avoids starting actions</strong></h3>
+<p class="wp-block-paragraph">Where downloads are acceptable outside the maintenance window, let Windows download updates beforehand. Select Install and restart to allow downloads ahead of time while keeping automatic installation and restarts inside the window. If only the restart needs to wait, select Restart only, which also allows installation beforehand. This gives Windows more opportunity to prepare before the servicing period begins.</p>
 
 
 
-<p class="wp-block-paragraph"> The window is not a hard stop at 06:00. Windows also avoids starting actions too close to the end of the window. Microsoft gives an example where a window ends at 06:00 and Windows only attempts to restart before 05:30. This reduces the chance of work continuing beyond the window, but does not guarantee everything finishes before it closes.</p>
+<p class="wp-block-paragraph">Restrict downloads as well only when the device or network requires it. Otherwise, a large download can use up part of the window before installation even begins. Allowing downloads beforehand gives installation and restart work more time, but does not guarantee completion before the window closes.</p>
+
+
+
+<h2 id="h-restart-protection-near-the-end-of-the-maintenance-window" class="wp-block-heading">Restart protection near the end of the maintenance window</h2>
+
+
+
+<p class="wp-block-paragraph">The window is not a hard stop at 06:00. Windows also avoids starting actions too close to the end of the window. Microsoft gives an example where a window ends at 06:00 and Windows only attempts to restart before 05:30. This reduces the chance of work continuing beyond the window, but does not guarantee everything finishes before it closes.</p>
 
 
 
@@ -1727,15 +1739,11 @@
 
 
 
-<p class="wp-block-paragraph">Microsoft&#8217;s announcement points to<strong> Devices &gt; Manage devices &gt; Maintenance windows</strong>. That is where the new policy type belongs. The screenshot below shows the Maintenance windows page and its Create option. </p>
+<p class="wp-block-paragraph">To create the policy, go to Devices &gt; Manage devices &gt; Maintenance windows in the Intune admin center. The concept image below shows the policy page and its Create option.</p>
 
 
 
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="501" src="https://patchmypc.com/app/uploads/2026/11/image-31-1024x501.png" alt="" class="wp-image-200800" srcset="https://patchmypc.com/app/uploads/2026/11/image-31-1024x501.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-31-300x147.png 300w, https://patchmypc.com/app/uploads/2026/11/image-31-766x375.png 766w, https://patchmypc.com/app/uploads/2026/11/image-31-1536x752.png 1536w, https://patchmypc.com/app/uploads/2026/11/image-31.png 1641w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-medium-font-size wp-block-paragraph"><strong>Please note: This is a mock-up based on how it&#8217;s described in the &#8220;What&#8217;s new in Intune&#8221;</strong></p>
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="501" src="https://patchmypc.com/app/uploads/2026/11/image-37-1024x501.png" alt="" class="wp-image-202750" style="aspect-ratio:2.0444444444444443;width:1104px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-37-1024x501.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-37-300x147.png 300w, https://patchmypc.com/app/uploads/2026/11/image-37-767x375.png 767w, https://patchmypc.com/app/uploads/2026/11/image-37.jpg 1104w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
 
 
 
@@ -1743,11 +1751,11 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="631" height="205" src="https://patchmypc.com/app/uploads/2026/11/image-30.png" alt="The Basics step in the Intune Create Policy wizard." class="wp-image-200798" style="aspect-ratio:3.078048780487805;width:631px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-30.png 631w, https://patchmypc.com/app/uploads/2026/11/image-30-300x97.png 300w" sizes="(max-width: 631px) 100vw, 631px" /></figure>
+<figure class="wp-block-image size-large is-resized"><img decoding="async" width="1024" height="333" src="https://patchmypc.com/app/uploads/2026/11/image-38-1024x333.png" alt="" class="wp-image-202752" style="aspect-ratio:3.078014184397163;width:805px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-38-1024x333.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-38-300x97.png 300w, https://patchmypc.com/app/uploads/2026/11/image-38-766x249.png 766w, https://patchmypc.com/app/uploads/2026/11/image-38-1536x499.png 1536w, https://patchmypc.com/app/uploads/2026/11/image-38.jpg 1736w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
 
 
 
-<h2 class="wp-block-heading">What Maintenance Window settings belong in the policy?</h2>
+<h2 id="h-which-maintenance-window-settings-can-you-configure" class="wp-block-heading">Which maintenance window settings can you configure?</h2>
 
 
 
@@ -1755,7 +1763,19 @@
 
 
 
-<p class="wp-block-paragraph">Under Configuration settings, set <strong>Workload type</strong> to <strong>Updates</strong> and <strong>Enable Maintenance windows</strong> to <strong>On</strong>. Then select the <strong>Update action</strong> you want to control: Download, install and restart, Install and restart, or Restart only.</p>
+<p class="wp-block-paragraph">Under Configuration settings, set Workload type to Updates and Enable Maintenance windows to On. </p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="840" height="82" src="https://patchmypc.com/app/uploads/2026/11/image-70.png" alt="" class="wp-image-202756" srcset="https://patchmypc.com/app/uploads/2026/11/image-70.png 840w, https://patchmypc.com/app/uploads/2026/11/image-70-300x29.png 300w, https://patchmypc.com/app/uploads/2026/11/image-70-758x74.png 758w" sizes="(max-width: 840px) 100vw, 840px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Then select the Update action you want to control: Download, install and restart, Install and restart, or Restart only.</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="817" height="161" src="https://patchmypc.com/app/uploads/2026/11/image-71.png" alt="" class="wp-image-202757" srcset="https://patchmypc.com/app/uploads/2026/11/image-71.png 817w, https://patchmypc.com/app/uploads/2026/11/image-71-300x59.png 300w, https://patchmypc.com/app/uploads/2026/11/image-71-766x151.png 766w" sizes="(max-width: 817px) 100vw, 817px" /></figure>
 
 
 
@@ -1767,7 +1787,7 @@
 
 
 
-<h3 class="wp-block-heading">One missing option: an offset from Patch Tuesday</h3>
+<h3 id="h-one-missing-option-an-offset-from-patch-tuesday" class="wp-block-heading">One missing option: an offset from Patch Tuesday</h3>
 
 
 
@@ -1791,27 +1811,23 @@
 
 
 
-<h2 id="h-so-what-could-the-maintenance-window-settings-page-look-like" class="wp-block-heading">So, what could the Maintenance Window settings page look like?</h2>
+<h2 id="h-comparing-my-mockup-with-the-maintenance-window-official-settings" class="wp-block-heading">Comparing my mockup with the Maintenance Window official settings</h2>
 
 
 
-<p class="wp-block-paragraph">Based on the settings described in Microsoft&#8217;s documentation, I put together the concept below. It shows a weekly window on Monday, Wednesday, and Friday, starting at 02:00 and lasting four hours. The selected action is Install and restart. This is a mockup of a possible layout, not a confirmed screenshot of the final Configuration settings page.</p>
+<p class="wp-block-paragraph">Before the Intune interface became available, I created the mockup below using Microsoft’s documented settings. It shows a weekly window on Monday, Wednesday, and Friday, starting at 02:00 and lasting four hours. The selected action is Install and restart.</p>
 
 
 
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="632" height="558" src="https://patchmypc.com/app/uploads/2026/11/image-26.jpg" alt="Concept mockup based on Microsoft's documented Maintenance Windows settings. Not a confirmed Microsoft interface" class="wp-image-200797" style="aspect-ratio:1.1326164874551972;width:632px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-26.jpg 632w, https://patchmypc.com/app/uploads/2026/11/image-26-300x265.png 300w" sizes="(max-width: 632px) 100vw, 632px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="827" height="731" src="https://patchmypc.com/app/uploads/2026/11/image-69.png" alt="" class="wp-image-202753" style="aspect-ratio:1.132;width:849px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-69.png 827w, https://patchmypc.com/app/uploads/2026/11/image-69-300x265.png 300w, https://patchmypc.com/app/uploads/2026/11/image-69-767x678.png 767w" sizes="(max-width: 827px) 100vw, 827px" /></figure>
 
 
 
-<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>CONCEPT MOCKUP, NOT FINAL MICROSOFT UI<br>Microsoft&#8217;s guide includes a Workload type option and specifies the order of the schedule settings. The layout, labels and grouping shown here are an illustration based on those documented settings. The final Intune page may look different.</td></tr></tbody></table></figure>
+<p class="wp-block-paragraph">Microsoft has since released the interface shown below. The layout differs, but the main controls are there. Somehow I still prefer my own version.</p>
 
 
 
-<p class="wp-block-paragraph">Comparing the MOCKUP above with the official UI for Maintenance Windows&#8230;.  Somehow I prefer my own version&#8230; It was pretty accurate I would say</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="858" height="877" src="https://patchmypc.com/app/uploads/2026/11/image-48.png" alt="" class="wp-image-201258" srcset="https://patchmypc.com/app/uploads/2026/11/image-48.png 858w, https://patchmypc.com/app/uploads/2026/11/image-48-294x300.png 294w, https://patchmypc.com/app/uploads/2026/11/image-48-768x785.png 768w" sizes="(max-width: 858px) 100vw, 858px" /></figure>
+<figure class="wp-block-image size-full"><img decoding="async" width="911" height="915" src="https://patchmypc.com/app/uploads/2026/11/image-72.png" alt="" class="wp-image-202761" srcset="https://patchmypc.com/app/uploads/2026/11/image-72.png 911w, https://patchmypc.com/app/uploads/2026/11/image-72-299x300.png 299w, https://patchmypc.com/app/uploads/2026/11/image-72-150x150.png 150w, https://patchmypc.com/app/uploads/2026/11/image-72-768x771.png 768w" sizes="(max-width: 911px) 100vw, 911px" /></figure>
 
 
 
@@ -1819,27 +1835,31 @@
 
 
 
-<p class="wp-block-paragraph">With those settings, Windows could download updates throughout the day. On Monday, Wednesday, and Friday, automatic installation and update-related restarts would be allowed to begin between 02:00 and 06:00, using each device&#8217;s local time.</p>
+<p class="wp-block-paragraph">Using the settings from my mockup, Windows could download updates throughout the day. On Monday, Wednesday, and Friday, automatic installation and update-related restarts would be allowed to begin between 02:00 and 06:00, using each device’s local time.</p>
 
 
 
-<p class="wp-block-paragraph">That does not mean every device starts installing at 02:00 or finishes restarting before 06:00. The update needs to be available, the device needs to be online, and Windows must be ready to perform the action. Work that starts inside the window may finish later.</p>
+<p class="wp-block-paragraph">That does not mean every device starts installing at 02:00 or finishes restarting before 06:00. The update must be available, the device must be online, and Windows must be ready to perform the action. Work that starts inside the window may finish later.</p>
 
 
 
-<h2 id="h-what-you-need-to-know-about-maintenance-windows" class="wp-block-heading">What You need to know About Maintenance Windows</h2>
+<h2 id="h-what-you-need-to-know-about-maintenance-windows" class="wp-block-heading">What you need to know about Maintenance Windows</h2>
 
 
 
-<p class="wp-block-paragraph">Before assigning a maintenance window, check the update policies already targeting those devices. Microsoft generally recommends using either maintenance windows or update deadlines. For PCs people use for daily work, use the normal update experience with deadlines. For kiosks, manufacturing equipment, and other critical devices with a planned servicing period, use maintenance windows and leave deadlines unconfigured.</p>
+<p class="wp-block-paragraph">Before assigning a maintenance window, check the update policies already targeting those devices. Microsoft generally recommends using either maintenance windows or update deadlines. Avoid assigning maintenance windows to normal 1:1 work PCs. For those devices, use the normal update experience with Active Hours and deadlines. For supported Windows kiosks, ATMs, manufacturing equipment, and medical devices with a planned servicing period, use maintenance windows and leave deadlines unconfigured.</p>
 
 
 
-<p class="wp-block-paragraph">Why? Because an expired deadline can force update actions outside the maintenance window. Creating a maintenance window does not remove deadline settings from an existing update ring. If both apply, the device might install or restart at a time you were trying to avoid</p>
+<p class="wp-block-paragraph">The maintenance window experience is designed around the device’s servicing needs. It does not offer the same range of user notification and scheduling controls that you would expect for an everyday work PC.</p>
 
 
 
-<p class="wp-block-paragraph">Maintenance windows also control automatic update actions. Users can still start update actions outside the window when Windows and the other applicable policies allow it. Microsoft’s Intune guide lists additional exceptions, including expedited updates and device provisioning. However, the Windows guide describes expired deadlines as the only update settings that force actions outside the window. Those pages do not fully agree, so these scenarios need validation before relying on the window for a critical device.</p>
+<p class="wp-block-paragraph">An expired deadline can force update actions outside the maintenance window. Creating a maintenance window does not remove deadline settings from an existing update ring. If both apply, the device might install or restart at a time you were trying to avoid.</p>
+
+
+
+<p class="wp-block-paragraph">Maintenance windows also control automatic update actions. Users can still start update actions outside the window when Windows and the other applicable policies allow it. Microsoft’s Intune guide lists additional exceptions, including expedited updates and device provisioning. However, the Windows guide describes expired deadlines as the only update settings that force actions outside the window. Those pages don&#8217;t fully align, so these scenarios need validation before relying on the window for a critical device.</p>
 
 
 
@@ -1847,31 +1867,39 @@
 
 
 
+<p class="wp-block-paragraph">For example, a seven day quality update deferral can mean that an update released on Tuesday is not available during the first Saturday maintenance window. The window does not bypass that deferral.</p>
+
+
+
 <p class="wp-block-paragraph">Be careful with a maintenance window configured for a single date. Microsoft documents that leaving the expired window configured prevents the governed update actions for another 90 days. Once that date is more than 90 days in the past, Windows treats the setting as outdated and ignores it. Update the date or remove the configuration after the servicing period is complete.</p>
 
 
 
-<p class="wp-block-paragraph">Finally, check the Windows version before testing. The documented minimum is Windows 11, version 24H2 with KB5077181, build 26100.7840, or later. Assigning the policy is only useful when the device supports the underlying settings</p>
+<p class="wp-block-paragraph">Finally, check the Windows version before testing. The documented minimum is Windows 11, version 24H2 with KB5077181, build 26100.7840, or later. Assigning the policy is only useful when the device supports the underlying settings.</p>
 
 
 
-<h2 id="h-how-can-you-tell-whether-it-worked" class="wp-block-heading">How can you tell whether it worked?</h2>
+<h2 id="h-how-can-you-tell-whether-maintenance-windows-did-its-job" class="wp-block-heading">How can you tell whether Maintenance Windows did its job?</h2>
 
 
 
-<p class="wp-block-paragraph">Start with a small group of test devices. From the policy in Intune, check Device and user check-in status, Device assignment status, and Per-setting status. During a gradual service rollout, the exact portal experience may vary between tenants.</p>
+<p class="wp-block-paragraph">Start with a small group of test devices. In Intune, check Device and user check-in status, Device assignment status, and Per-setting status. During a gradual service rollout, the exact portal experience may vary between tenants.</p>
 
 
 
-<p class="wp-block-paragraph">These reports tell you whether the policy reached the device. They do not prove an update was installed or that a restart actually happened in the scheduled period. For that, compare Windows Update or Autopatch reporting with the maintenance window and the device&#8217;s local time.</p>
+<p class="wp-block-paragraph">These reports tell you whether the policy reached the device. They do not prove an update was installed or that a restart actually happened in the scheduled period. For that, compare Windows Update or Autopatch reporting with the maintenance window and the device’s local time.</p>
 
 
 
-<h2 class="wp-block-heading">So, are Maintenance Windows back?</h2>
+<p class="wp-block-paragraph">Include a device that misses a window in your test. Confirm what happens when it comes back online, check for any applicable deadline or exception, and verify that the selected automatic actions wait for a valid window. A successful policy status alone does not answer those questions.</p>
 
 
 
-<p class="wp-block-paragraph">Yes. Intune now has a dedicated policy for maintenance windows, letting us choose when selected automatic Windows Update actions are allowed to start.</p>
+<h2 id="h-so-are-maintenance-windows-back" class="wp-block-heading">So, are Maintenance Windows back?</h2>
+
+
+
+<p class="wp-block-paragraph">Yes. Intune now has a dedicated policy for maintenance windows, letting us choose when selected automatic Windows Update actions can start.</p>
 
 
 
@@ -1879,7 +1907,7 @@
 
 
 
-<p class="wp-block-paragraph">There are still details to watch. Work can continue after the window closes, and windows configured for a single date need to be updated or removed afterward. Monthly scheduling also lacks an offset from Patch Tuesday, which makes it harder to plan servicing around the release, especially across time zones.</p>
+<p class="wp-block-paragraph">There are still details to watch. Active Hours do not provide a fallback when a device misses its window. Work can continue after the window closes, and windows configured for a single date need to be updated or removed afterward. Monthly scheduling also lacks an offset from Patch Tuesday, which makes it harder to plan servicing around the release, especially across time zones.</p>
 
 
 
@@ -1887,8 +1915,36 @@
 
 
 
-<p class="wp-block-paragraph"><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/intune/whats-new/">Intune What&#8217;s new</a>&nbsp;&nbsp; |&nbsp;&nbsp; <a href="https://learn.microsoft.com/en-us/intune/device-updates/maintenance-windows">Configure maintenance windows</a>&nbsp;&nbsp; |&nbsp;&nbsp; <a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update">Windows Update CSP</a></p>
-<p>The post <a href="https://patchmypc.com/blog/maintenance-windows/">The Return of the Maintenance Windows</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<h3 id="h-source-references" class="wp-block-heading">Source references</h3>
+
+
+
+<p class="wp-block-paragraph">Reference links are kept outside the blog body. The text was checked on December 1, 2026.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://patchmypc.com/blog/maintenance-windows/">Original blog updated December 1 2026</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://ourcloudnetwork.com/intune-maintenance-windows-vs-active-hours-for-windows-11/">Comparison article by Daniel Bradley</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/intune/device-updates/maintenance-windows">Configure maintenance windows in Intune</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/deployment/update/enforce-update-compliance-maintenance-windows">Windows maintenance window guidance</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/maintenance-windows-for-cloud-managed-systems/4508203">Windows maintenance window announcement</a></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update">Update Policy CSP</a></p>
+<p>The post <a href="https://patchmypc.com/blog/maintenance-windows/">The Return of Maintenance Windows</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
 		
