@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Tue, 01 Dec 2026 09:50:53 +0000</lastBuildDate>
+	<lastBuildDate>Tue, 01 Dec 2026 18:09:53 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,9 +29,8 @@
 	<height>32</height>
 </image> 
 	<item>
-		<title>Patch My PC Publisher Production Version 3.26.11032 Released</title>
-		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/?utm_term=rss</link>
-					<comments>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/#respond</comments>
+		<title>Patch My PC Publisher Production Version 3.26.11046 Released</title>
+		<link>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11046-released/?utm_term=rss</link>
 		
 		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
 		<pubDate>Mon, 30 Nov 2026 19:15:16 +0000</pubDate>
@@ -39,7 +38,7 @@
 		<guid isPermaLink="false">https://patchmypc.com/?p=202652</guid>
 
 					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. This will be made available via the self-update channel over the coming days. You can upgrade in place now by downloading the latest&#160;MSI installer. Important Features Improvements Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/">Patch My PC Publisher Production Version 3.26.11032 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11046-released/">Patch My PC Publisher Production Version 3.26.11046 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></description>
 										<content:encoded><![CDATA[
 <p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
@@ -303,11 +302,9 @@
 
 
 <p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/">Patch My PC Publisher Production Version 3.26.11032 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+<p>The post <a href="https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11046-released/">Patch My PC Publisher Production Version 3.26.11046 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
 ]]></content:encoded>
 					
-					<wfw:commentRss>https://patchmypc.com/release-notes/production-release/patch-my-pc-publisher-production-version-3-26-11032-released/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
 		
 		
 			</item>

@@ -10,9 +10,73 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Tue, 01 Dec 2026 04:34:45 -0600</pubDate>
+    <pubDate>Wed, 02 Dec 2026 02:40:16 -0600</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1167: Apache Pinot ingestFromURI Exposed Dangerous Method Information Disclosure Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-28625</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1167/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of Apache Pinot. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.5. The following CVEs are assigned: CVE-2026-134858.]]></description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1166: Oracle Autonomous AI Database APEX find_item_by_id Missing Authorization Information Disclosure Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-36374</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1166/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of Oracle Autonomous AI Database. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 5.3. The following CVEs are assigned: CVE-2026-114849.]]></description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1165: (Pwn2Own) Microsoft Windows win32kfull Heap-based Buffer Overflow Local Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-31308</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1165/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Microsoft Windows. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-50489.]]></description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1164: Foxit PDF Reader PDF File Parsing Out-Of-Bounds Read Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-33991</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1164/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Foxit PDF Reader. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-130472.]]></description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1163: GIMP XPM File Parsing Vulnerable Third-Party Component Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-28898</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1163/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of GIMP. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-134008.]]></description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1162: AutomationDirect C-More EA9 EAP9 File Parsing Memory Corruption Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-27859</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1162/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of AutomationDirect C-More EA9. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-127280.]]></description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1161: Autodesk Fusion F3D File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32892</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1161/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Autodesk Fusion. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-88913.]]></description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1160: Autodesk Fusion F3D File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-33415</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1160/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Autodesk Fusion. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-88911.]]></description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
     
     <item>
       <title><![CDATA[ZDI-26-1159: X.Org Server PCF Font Parsing Out-Of-Bounds Read Information Disclosure Vulnerability]]></title>
@@ -1547,70 +1611,6 @@
       <guid isPermaLink="false">ZDI-CAN-35548</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-968/</link>
       <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of OpenAI Codex. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-110930.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-967: Microsoft Windows Remote Desktop Connection Client Link Following Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30756</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-967/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Microsoft Windows. User interaction is required to exploit this vulnerability in that the target must connect to a malicious server. The ZDI has assigned a CVSS rating of 7.5. The following CVEs are assigned: CVE-2026-119824.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-966: (Pwn2Own) Philips Hue Bridge HomeKit Authentication Bypass Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28468</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-966/</link>
-      <description><![CDATA[This vulnerability allows network-adjacent attackers to bypass authentication on affected installations of Philips Hue Bridge. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.1. The following CVEs are assigned: CVE-2026-126981.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-965: (Pwn2Own) Philips Hue Bridge HomeKit Observable Discrepancy Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28470</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-965/</link>
-      <description><![CDATA[This vulnerability allows network-adjacent attackers to disclose sensitive information on affected installations of Philips Hue Bridge. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.5. The following CVEs are assigned: CVE-2026-126980.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-964: (Pwn2Own) Philips Hue Bridge HomeKit Accessory Protocol chacha20_decrypt Integer Underflow Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28332</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-964/</link>
-      <description><![CDATA[This vulnerability allows network-adjacent attackers to execute arbitrary code on affected installations of Philips Hue Bridge. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-126979.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-963: (Pwn2Own) Philips Hue Bridge hap_pair_setup_handler Heap-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28434</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-963/</link>
-      <description><![CDATA[This vulnerability allows network-adjacent attackers to execute arbitrary code on affected installations of Philips Hue Bridge. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-126978.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-962: (Pwn2Own) Philips Hue Bridge HomeKit Pair-Setup Default Password Authentication Bypass Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28323</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-962/</link>
-      <description><![CDATA[This vulnerability allows network-adjacent attackers to bypass authentication on affected installations of Philips Hue Bridge. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.1. The following CVEs are assigned: CVE-2026-126977.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-961: Winmate HotTab Exposed Dangerous Function Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-29948</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-961/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Winmate devices. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-118630.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-960: Netgate pfSense CE XMLRPC Incorrect Authorization Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-32353</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-960/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Netgate pfSense. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-92182.]]></description>
       <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
     </item>
     
