@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Tue, 01 Dec 2026 18:09:53 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 03 Dec 2026 18:57:21 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -54,7 +54,11 @@
 
 
 <ul class="wp-block-list">
-<li>Publisher now checks repository paths for both Additional Content and Staged Content. These checks help prevent content operations from writing to unsafe locations, such as network shares, device paths, or protected system folders. Existing non-compliant paths can still be used for publishing, but browse, upload, and delete are disabled, and Publisher displays a warning. Publisher blocks new non-compliant paths before saving. Learn about repository folder requirements</li>
+<li>Publisher now checks repository paths for both Additional Content and Staged Content. These checks help prevent content operations from writing to unsafe locations, such as network shares, device paths, or protected system folders. Existing non-compliant paths can still be used for publishing, but browse, upload, and delete are disabled, and Publisher displays a warning. Publisher blocks new non-compliant paths before saving. 
+<ul class="wp-block-list">
+<li><a href="https://docs.patchmypc.com/patch-my-pc-publisher/manage/advanced-tab/content-repositories#content-repository-folder-requirements">Learn about repository folder requirements</a></li>
+</ul>
+</li>
 </ul>
 
 
@@ -64,11 +68,11 @@
 
 
 <ul class="wp-block-list">
-<li>Public preview of Remote UI.</li>
-
-
-
+<li>Public preview of Remote UI.
+<ul class="wp-block-list">
 <li>Documentation: <a href="https://docs.patchmypc.com/patch-my-pc-publisher/remote-ui" data-type="link" data-id="https://docs.patchmypc.com/patch-my-pc-publisher/remote-ui">Patch My PC Publisher Remote User Interface | Patch My PC documentation</a></li>
+</ul>
+</li>
 </ul>
 
 
