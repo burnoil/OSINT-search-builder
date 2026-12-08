@@ -10,9 +10,225 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Mon, 07 Dec 2026 01:38:14 -0600</pubDate>
+    <pubDate>Tue, 08 Dec 2026 01:30:23 -0600</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1208: MLflow  PyTorch pickle_module_info Code Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-29942</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1208/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-134004.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1207: MLflow XGBoost model_class Code Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-29939</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1207/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-134003.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1206: MLflow TensorFlow keras_module Code Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-29940</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1206/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-134002.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1205: MLflow TensorFlow keras_module Code Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-29941</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1205/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-134001.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1204: MLflow Spark  _load_spark_connect_model Code Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30300</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1204/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-134000.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1203: MLflow PyFunc _load_context_model_and_signature Code Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30410</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1203/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-133999.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1202: MLflow LlamaIndex load_model Code Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30298</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1202/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-133998.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1201: MLflow PyFunc Model loader_module Code Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-29521</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1201/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of MLflow. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-133997.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1200: InfiniFlow RAGFlow Sandbox Executor Manager Missing Authentication Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32109</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1200/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of InfiniFlow RAGFlow. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.3.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1199: InfiniFlow RAGFlow StringTransform Server-Side Template Injection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32111</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1199/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of InfiniFlow RAGFlow. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-28797, CVE-2026-45312.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1198: NVIDIA NVTabular Workflow Unsafe Reflection Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30286</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1198/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of NVIDIA NVTabular. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-100961.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1197: Octopus Deploy ValidateCredentials Server-Side Request Forgery Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-29524</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1197/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of Octopus Deploy. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 9.3. The following CVEs are assigned: CVE-2026-144700.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1196: Netdata Agent ebpf.plugin Untrusted Search Path Local Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32157</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1196/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Netdata Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1195: LangGenius Dify Sandbox Service Hard-Coded Credentials Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-33061</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1195/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of LangGenius Dify. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 5.9. The following CVEs are assigned: CVE-2026-123135.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1194: Netdata Agent cgroup-network Untrusted Search Path Local Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32158</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1194/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Netdata Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1193: Netdata Agent ndsudo Command Directory Traversal Local Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-28834</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1193/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Netdata Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1192: (Pwn2Own) Music Assistant Authentication Bypass Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-35764</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1192/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to bypass authentication on affected installations of Music Assistant. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1191: Netdata Agent go.d.plugin Inclusion of Functionality from Untrusted Control Sphere Local Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-32160</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1191/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Netdata Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1190: (Pwn2Own) Music Assistant Plex Provider FFconcat CRLF Injection Information Disclosure Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-36080</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1190/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to disclose sensitive information on affected installations of Music Assistant. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.3.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1189: (Pwn2Own) Music Assistant AirPlay CRLF Injection Information Disclosure Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-36067</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1189/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to disclose sensitive information on affected installations of Music Assistant. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 5.3.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1188: (Pwn2Own) Music Assistant imageproxy Server-Side Request Forgery Information Disclosure Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-35985</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1188/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to disclose sensitive information on affected installations of Music Assistant. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.8.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1187: Academy Software Foundation MaterialX CgltfLoader Heap-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30397</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1187/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Academy Software Foundation MaterialX. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-57477.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1186: Academy Software Foundation MaterialX CgltfLoader Heap-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30395</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1186/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Academy Software Foundation MaterialX. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-57479.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1185: Academy Software Foundation MaterialX CgltfLoader Out-Of-Bounds Write Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-30393</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1185/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Academy Software Foundation MaterialX. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-57478.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1184: Linux Kernel vmwgfx Dirty Tracking Out-Of-Bounds Write Local Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-34068</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1184/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1183: LibreOffice PDF File Parsing Integer Overflow Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-31096</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1183/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of LibreOffice. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-84234.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1182: NetBSD Kernel Lua Out-Of-Bounds Write Local Privilege Escalation Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-24013</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1182/</link>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of NetBSD Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-92201.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
     
     <item>
       <title><![CDATA[ZDI-26-1181: FreeBSD Kernel AF_UNIX Use-After-Free Local Privilege Escalation Vulnerability]]></title>
@@ -1395,222 +1611,6 @@
       <guid isPermaLink="false">ZDI-CAN-28325</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1009/</link>
       <description><![CDATA[This vulnerability allows network-adjacent attackers to disclose sensitive information on affected installations of Synology DiskStation DS925+ devices. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.5. The following CVEs are assigned: CVE-2025-14713.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1008: (Pwn2Own) Qualcomm Technologies QCA7005 GreenPhy Heap-based Buffer Overflow Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28952</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1008/</link>
-      <description><![CDATA[This vulnerability allows physically present attackers to execute arbitrary code on affected installations of Qualcomm Technologies QCA7005 powerline chips. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.8. The following CVEs are assigned: CVE-2026-25293.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1007: Linux Kernel BPF Local Storage Race Condition Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-33360</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1007/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute high-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.5.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1006: Linux Kernel skbuff skb_zerocopy Improper Ownership Management Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-33367</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1006/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-99284.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1005: Linux Kernel eBPF Race Condition Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-31417</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1005/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute high-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.5.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1004: Linux Kernel KSMBD Request Buffer Use of Uninitialized Resource Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-32436</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1004/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of Linux Kernel KSMBD. Authentication is not required to exploit this vulnerability. However, only systems with ksmbd enabled are vulnerable. The ZDI has assigned a CVSS rating of 6.3. The following CVEs are assigned: CVE-2026-99534.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1003: Linux Kernel ksmbd smb_inherit_dacl Out-Of-Bounds Read Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30364</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1003/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of Linux Kernel. Authentication is required to exploit this vulnerability. However, only systems with ksmbd enabled are vulnerable. The ZDI has assigned a CVSS rating of 7.1. The following CVEs are assigned: CVE-2026-64138.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1002: Linux Kernel Net Scheduler Qdisc Improper Validation of Array Index Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-33072</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1002/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-98797.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1001: Linux Kernel SCTP Subsystem Race Condition Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-32927</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1001/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-98130.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1000: Linux Kernel GSM Multiplexing Race Condition Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-25086</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1000/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute high-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.5. The following CVEs are assigned: CVE-2024-50073.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-999: Linux Kernel Proc File System Pagemap Scan Use-After-Free Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-33264</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-999/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-998: Linux Kernel KSMBD SMB Direct Integer Underflow Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-33549</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-998/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of Linux Kernel KSMBD. Authentication may or may not be required to exploit this vulnerability, depending upon configuration. Only systems with SMB Direct enabled are vulnerable. The ZDI has assigned a CVSS rating of 9.0. The following CVEs are assigned: CVE-2026-99388.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-997: SmarterTools SmarterMail Insufficient Entropy Authentication Bypass Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-33568</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-997/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to bypass authentication on affected installations of SmarterTools SmarterMail. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 9.1. The following CVEs are assigned: CVE-2026-126969.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-996: SmarterTools SmarterMail Missing Authorization Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-33567</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-996/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of SmarterTools SmarterMail. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.5. The following CVEs are assigned: CVE-2026-126968.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-995: SmarterTools SmarterMail Missing Authorization Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-33566</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-995/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to escalate privileges on affected installations of SmarterTools SmarterMail. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-126966.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-994: SmarterTools SmarterMail File Edit API Directory Traversal Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30742</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-994/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of SmarterTools SmarterMail. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-126967.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-993: ATEN eco DC chartDefine SQL Injection Information Disclosure Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-29124</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-993/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to disclose sensitive information on affected installations of ATEN eco DC. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 2.7. The following CVEs are assigned: CVE-2026-126965.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-992: ATEN eco DC fwDeletes.json Directory Traversal Arbitrary File Deletion Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28621</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-992/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to delete arbitrary files on affected installations of ATEN eco DC. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 5.5. The following CVEs are assigned: CVE-2026-126964.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-991: Hinemos Agent Improper Certificate Validation Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-28837</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-991/</link>
-      <description><![CDATA[This vulnerability allows network-adjacent attackers to execute arbitrary code on affected installations of Hinemos Agent. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.5. The following CVEs are assigned: CVE-2026-126963.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-990: open62541 Subscription Use-After-Free Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30231</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-990/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of open62541. Authentication is required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-126962.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-989: TrendAI Apex One Uncontrolled Search Path Element Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30350</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-989/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of TrendAI Apex One server. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-111777.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-988: TrendAI Vision One Security Agent Origin Validation Error Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-29910</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-988/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of TrendAI Vision One Security Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-111790.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-987: TrendAI Vision One Security Agent TMBMServer Type Confusion Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30180</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-987/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of TrendAI Vision One Security Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-111788.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-986: TrendAI Vision One Security Agent TMBMServer Type Confusion Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30179</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-986/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of TrendAI Vision One Security Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-111787.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-985: TrendAI Vision One Security Agent TMBMServer Out-Of-Bounds Read Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30215</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-985/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of TrendAI Vision One Security Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-111786.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-984: TrendAI Vision One Security Agent TMBMServer Heap-based Buffer Overflow Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-30002</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-984/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of TrendAI Vision One Security Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-111785.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-983: TrendAI Vision One Security Agent TMBMServer Null Pointer Dereference Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-29793</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-983/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of TrendAI Vision One Security Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-111784.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-982: TrendAI Vision One Security Agent TMBMServer Heap-based Buffer Overflow Local Privilege Escalation Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-29794</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-982/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of TrendAI Vision One Security Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-111783.]]></description>
       <pubDate>Fri, 13 Nov 2026 00:00:00 -0600</pubDate>
     </item>
     
