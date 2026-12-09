@@ -13,7 +13,7 @@
 	<atom:link href="https://patchmypc.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://patchmypc.com/</link>
 	<description>Patch Management Made Easy</description>
-	<lastBuildDate>Tue, 08 Dec 2026 21:18:36 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 09 Dec 2026 19:06:08 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -29,6 +29,852 @@
 	<height>32</height>
 </image> 
 	<item>
+		<title>Patch My PC Publisher Preview Version 3.26.12032 Released</title>
+		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-12032-released/?utm_term=rss</link>
+					<comments>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-12032-released/#respond</comments>
+		
+		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 19:06:06 +0000</pubDate>
+				<category><![CDATA[Preview Release]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=204223</guid>
+
+					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Features Improvements Fixes</p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-12032-released/">Patch My PC Publisher Preview Version 3.26.12032 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
+
+
+
+<h3 id="h-features" class="wp-block-heading"><strong>Features</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li>Adds configurable Intune device restart behavior for applications and updates, globally or per product.</li>
+
+
+
+<li>Includes staging status in Package Details CSV exports.</li>
+
+
+
+<li>Shows each Intune tenant name in schedule tenant picker entries.</li>
+
+
+
+<li>Preserves the selected products when you change an Intune tenant, and asks whether to keep them after switching Microsoft Entra tenants.</li>
+</ul>
+
+
+
+<h3 id="h-improvements" class="wp-block-heading"><strong>Improvements</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li>Aligns Intune App Certificate and Code-Signing Certificate fields with the neighboring Authentication fields.</li>
+
+
+
+<li>Clears the &#8220;WSUS administration tools missing&#8221; banner after settings reload detects the tools are installed.</li>
+
+
+
+<li>Clears webhook details immediately after you remove the last webhook in Publisher Settings.</li>
+
+
+
+<li>Improves accessibility, keyboard navigation, and readability across the Publisher.</li>
+</ul>
+
+
+
+<h3 id="h-fixes" class="wp-block-heading"><strong>Fixes</strong></h3>
+
+
+
+<ul class="wp-block-list">
+<li>Prevents App Manager timeouts during large Intune report runs by limiting report fan-out and releasing the shared lock sooner.</li>
+
+
+
+<li>Stops Intune tenant syncs from skipping large settings files with a &#8220;connecting to Intune&#8221; error.</li>
+
+
+
+<li>Stops App Manager from logging an exception when a tenant has no local package encryption info.</li>
+
+
+
+<li>Stops scheduled syncs from stalling when the SMTP server does not respond.</li>
+
+
+
+<li>Disables Apply after the first saved product edit and removes the false unsaved-changes prompt on close.</li>
+
+
+
+<li>Fixes CVE selection checkboxes becoming partially hidden when groups expand.</li>
+
+
+
+<li>Keeps copied products visible under the Enabled filter in WSUS Updates, Configuration Manager Apps, Intune Apps, and Intune Updates.</li>
+
+
+
+<li>Preserves publishing changes made while product trees are still loading.</li>
+
+
+
+<li>Fixes duplicate and contradictory content repository validation messages for protected or unsupported paths.</li>
+
+
+
+<li>Refreshes WSUS content mode labels in the tree after Configuration Wizard changes.</li>
+
+
+
+<li>Shows the app being deleted in the Intune Application Manager progress Details panel.</li>
+
+
+
+<li>Lets the WSUS page and product tree respond immediately when Advanced WSUS is enabled.</li>
+
+
+
+<li>Fixes the <code>Set Application Architecture Requirements</code> menu item checkmark and warning state for default architectures.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-12032-released/">Patch My PC Publisher Preview Version 3.26.12032 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-12032-released/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>How Automatic App Updates in Microsoft Intune Work</title>
+		<link>https://patchmypc.com/blog/automatic-app-updates-in-intune/?utm_term=rss</link>
+		
+		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 10:17:50 +0000</pubDate>
+				<category><![CDATA[Blog]]></category>
+		<guid isPermaLink="false">https://patchmypc.com/?p=203247</guid>
+
+					<description><![CDATA[<p>At Ignite 2026, Microsoft announced App Updates in Intune. Discover how it differs from existing Enterprise App Management and how Windows uses WinGet to update applications already installed on the device.</p>
+<p>The post <a href="https://patchmypc.com/blog/automatic-app-updates-in-intune/">How Automatic App Updates in Microsoft Intune Work</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">With the new Automatic App Updates feature in Intune, Windows can keep supported applications up to date without relying on the Intune Management Extension. In this blog, I’ll show you how this works, what role WinGet plays, and where Microsoft gets its application installers.</p>
+
+
+
+<h1 id="h-introduction" class="wp-block-heading">Introduction</h1>
+
+
+
+<p class="wp-block-paragraph">What happens when a user downloads and installs VLC directly from VideoLAN without IT ever creating or assigning the application in Intune? Can Intune still keep that application up to date?</p>
+
+
+
+<p class="wp-block-paragraph">At Microsoft Ignite 2026, Microsoft announced a new way to do exactly that. Instead of creating an app deployment for every new version, IT can tell Windows which supported applications to keep up to date.</p>
+
+
+
+<p class="wp-block-paragraph">But how does Windows know that VLC is installed? Who decides when to update it? And if the update does not go through the Intune Management Extension, where does the installer come from?</p>
+
+
+
+<p class="wp-block-paragraph">To find out, I installed an older version of VLC on a Windows Insider device and followed the update from the Intune policy through to completion.</p>
+
+
+
+<h2 id="h-app-updates-at-microsoft-ignite" class="wp-block-heading">App Updates at Microsoft Ignite</h2>
+
+
+
+<p class="wp-block-paragraph">On November 17, 2026, <a href="https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-at-microsoft-ignite/4570003">Microsoft announced expanded automatic app updates</a> for eligible Windows applications as part of <a href="https://patchmypc.com/blog/enterprise-app-management/">Enterprise App Management (EAM)</a>. The feature is currently in private preview.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft describes rollout rings, deferrals and installation deadlines, along with options to pause a rollout or expedite an urgent update. These give administrators control over when supported applications move to a newer version.</p>
+
+
+
+<p class="wp-block-paragraph">But doesn&#8217;t Enterprise App Management already offer automatic app updates? It does. So what exactly is changing?</p>
+
+
+
+<h2 id="h-automatic-app-updates-and-enterprise-app-management-what-is-changing" class="wp-block-heading">Automatic App Updates and Enterprise App Management: What is changing?</h2>
+
+
+
+<p class="wp-block-paragraph">With the existing Enterprise App Catalog, you create a prepared Win32 application in Intune and assign it to users or devices. Intune provides the installation settings and detection rules, and the Intune Management Extension (IME) handles the installation. Updates can be managed through <a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/update-enterprise-supersedence">guided supersedence</a> or automatic updates on a Required assignment.</p>
+
+
+
+<p class="wp-block-paragraph">With the new Automatic App Updates functionality, you manage the update policy rather than creating a Win32 application for the update. Windows checks for eligible applications already installed and handles updates through its own update infrastructure.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Area</strong></td><td><strong>Enterprise App Catalog</strong></td><td><strong>Automatic App Updates</strong></td></tr></thead><tbody><tr><td>Configuration</td><td>Create and assign a Win32 app</td><td>Enable an app for updates and assign a rollout policy</td></tr><tr><td>Portal location</td><td>Apps &gt; All apps</td><td>Apps &gt; Manage apps &gt; App Updates</td></tr><tr><td>Installation on Windows</td><td>Intune Management Extension</td><td>Windows Automatic App Updater and Update Orchestrator</td></tr><tr><td>Update control</td><td>Guided supersedence or automatic updates on a Required assignment</td><td>App rules, deferrals and deadlines</td></tr><tr><td>Rollout rings</td><td>Not supported by the current Required assignment auto update option</td><td>Separate rollout timing for device groups in the preview</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/enterprise-app-management">Enterprise App Management FAQ</a> confirms that Enterprise App Catalog apps are installed through the IME, not WinGet. As we will see later, WinGet plays an important role in the new mechanism. There is no contradiction here: the two features use different components on Windows.</p>
+
+
+
+<p class="wp-block-paragraph">The existing catalog remains useful for deploying applications. Automatic App Updates is about maintaining supported applications that are already installed. It does not install every application in the new catalog, and it does not mean every Win32 app can now be updated this way.</p>
+
+
+
+<h2 id="h-what-automatic-app-updates-looks-like-in-intune" class="wp-block-heading">What Automatic App Updates looks like in Intune</h2>
+
+
+
+<p class="wp-block-paragraph">In the preview, Automatic App Updates has its own page under Apps &gt; Manage apps &gt; App Updates.</p>
+
+
+
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="585" src="https://patchmypc.com/app/uploads/2026/12/image-61-1024x585.png" alt="" class="wp-image-204139" srcset="https://patchmypc.com/app/uploads/2026/12/image-61-1024x585.png 1024w, https://patchmypc.com/app/uploads/2026/12/image-61-300x171.png 300w, https://patchmypc.com/app/uploads/2026/12/image-61-767x438.png 767w, https://patchmypc.com/app/uploads/2026/12/image-61.png 1367w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">There are two tabs, each with a different purpose. The App Catalog is where you decide which supported applications Windows may update. Automatic Update Settings is where you configure when and how those updates should roll out to your devices.</p>
+
+
+
+<p class="wp-block-paragraph">The catalog also shows the latest version, developer, architecture and automatic update status of each application. The Report Card link gives administrators access to Microsoft&#8217;s package validation results. We&#8217;ll come back to those checks when we look at where the installers come from.</p>
+
+
+
+<p class="wp-block-paragraph">On Windows, the corresponding page is under <strong>Settings > Apps > App updates.</strong> You can check for updates, see which update policies are configured and view installed applications.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="347" src="https://patchmypc.com/app/uploads/2026/12/image-54.png" alt="Figure 2. App updates in Windows Settings on the Insider VM." class="wp-image-204126" style="aspect-ratio:1.8731988472622478;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-54.png 650w, https://patchmypc.com/app/uploads/2026/12/image-54-300x160.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<h2 id="h-how-to-configure-automatic-app-updates-in-intune" class="wp-block-heading">How to configure Automatic App Updates in Intune</h2>
+
+
+
+<p class="wp-block-paragraph">The following steps are based on Microsoft&#8217;s preview material. My tenant was not enabled to complete the new portal workflow, so I used a custom Intune profile for the device investigation later in this blog.</p>
+
+
+
+<h3 id="h-step-1-create-an-automatic-update-settings-policy" class="wp-block-heading">Step 1. Create an Automatic Update Settings policy</h3>
+
+
+
+<p class="wp-block-paragraph">Open Apps > Manage apps > App Updates, switch to Automatic Update Settings, and select Create. Give the policy a name, for example, Pilot App Updates.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="470" height="327" src="https://patchmypc.com/app/uploads/2026/12/image-50.png" alt="Figure 3. The Automatic Update Settings tab." class="wp-image-204122" style="aspect-ratio:1.437308868501529;width:470px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-50.png 470w, https://patchmypc.com/app/uploads/2026/12/image-50-300x209.png 300w" sizes="(max-width: 470px) 100vw, 470px" /></figure>
+
+
+
+<h3 id="h-step-2-configure-the-update-behavior" class="wp-block-heading">Step 2. Configure the update behavior</h3>
+
+
+
+<p class="wp-block-paragraph">In the policy editor, choose automatic or manual update behavior and configure the timing settings for your rollout.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Setting</strong></td><td><strong>What it controls</strong></td></tr></thead><tbody><tr><td>Automatic app updates</td><td>Enables the configured automatic update behavior.</td></tr><tr><td>Deferral</td><td>Delays when a newer version becomes eligible to be offered.</td></tr><tr><td>App update deadline</td><td>Determines when Windows should enforce installation of an eligible update.</td></tr><tr><td>Grace period and restart settings</td><td>Control the related enforcement and restart behavior.<br></td></tr></tbody></table></figure>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="940" height="1024" src="https://patchmypc.com/app/uploads/2026/12/image-62-940x1024.png" alt="" class="wp-image-204140" srcset="https://patchmypc.com/app/uploads/2026/12/image-62-940x1024.png 940w, https://patchmypc.com/app/uploads/2026/12/image-62-275x300.png 275w, https://patchmypc.com/app/uploads/2026/12/image-62-768x836.png 768w, https://patchmypc.com/app/uploads/2026/12/image-62.png 943w" sizes="(max-width: 940px) 100vw, 940px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The policy editor also lets you set application update deadlines and choose which update providers may use them. A provider is the Windows component responsible for finding or performing an update. We will see exactly why that matters when Windows decides to install VLC.</p>
+
+
+
+<h3 id="h-step-3-assign-the-automatic-app-update-policy" class="wp-block-heading">Step 3. Assign the Automatic App update policy</h3>
+
+
+
+<p class="wp-block-paragraph">Continue through Scope tags and Assignments, select a device group, review the settings, and create the policy. Assign separate policies to your pilot and production device groups if you want updates to reach them at different times.</p>
+
+
+
+<h3 id="h-step-4-enable-the-automatic-update-of-the-applications" class="wp-block-heading">Step 4. Enable the Automatic Update of the applications</h3>
+
+
+
+<p class="wp-block-paragraph">Return to App Catalog, select the applications you want to maintain, and choose Enable. This defines which applications may be updated; the rollout policy defines how the assigned devices handle those updates.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="346" src="https://patchmypc.com/app/uploads/2026/12/image-52.png" alt="Figure 5. Enabling an application in the preview catalog." class="wp-image-204125" style="aspect-ratio:1.8786127167630058;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-52.png 650w, https://patchmypc.com/app/uploads/2026/12/image-52-300x160.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<h3 id="h-step-5-check-the-device" class="wp-block-heading">Step 5. Check the device</h3>
+
+
+
+<p class="wp-block-paragraph">Sync the pilot device and check the Intune policy status. On a device that has the feature available, go to Settings &gt; Apps &gt; App updates &gt; Configured update policies to see the effective settings. You can also use Check for updates to request a scan.</p>
+
+
+
+<p class="wp-block-paragraph">We now know how to configure Automatic App Updates in Intune. But what happens on the device once Windows receives the policy?</p>
+
+
+
+<h2 id="h-the-windows-update-orchestration-platform" class="wp-block-heading"><strong>The Windows Update Orchestration Platform</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Normally, when we deploy a Win32 app through Intune, the IME processes the assignment and handles the installation. With Automatic App Updates, Windows itself coordinates the update instead.</p>
+
+
+
+<p class="wp-block-paragraph">The infrastructure behind this is not entirely new. On May 27, 2025, Microsoft introduced the <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/rethinking-windows-management-for-modern-it/4572664">Windows Update Orchestration Platform (UOP)</a>. Microsoft updated the announcement on August 25, 2026, to confirm general availability with the August optional updates for Windows 11 24H2, 25H2, and 26H1.</p>
+
+
+
+<p class="wp-block-paragraph">Why does Windows need an update orchestration platform? Traditionally, applications and management agents have had their own schedules for checking for updates, installing them and restarting the device. UOP provides a common way for Windows to coordinate participating update providers, taking factors such as device activity, power, network conditions, and policy into account.</p>
+
+
+
+<p class="wp-block-paragraph">A provider knows how to find and install its own updates. Update Orchestrator coordinates when that work can take place. It also provides a common experience for notifications, progress and restart coordination.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft documents provider registration and the update lifecycle in its <a href="https://github.com/microsoft/windows-uop">Windows UOP repository</a>. External providers have their own registration and signing requirements. Store distributed apps already have an update path and do not need to register through the external provider model in the same way.</p>
+
+
+
+<p class="wp-block-paragraph">For Automatic App Updates, the provider we are interested in is the Windows Automatic App Updater. That component will find our VLC update. Update Orchestrator will decide when the work can run.</p>
+
+
+
+<p class="wp-block-paragraph">Although UOP is generally available, Automatic App Updates is still in private preview. To see how these Windows components work together, I decided to put the new App Updates functionality to the test.</p>
+
+
+
+<h2 id="h-putting-automatic-app-updates-to-the-test-with-vlc" class="wp-block-heading">Putting Automatic App Updates to the test with VLC</h2>
+
+
+
+<h3 id="h-the-windows-insider-device" class="wp-block-heading">The Windows Insider device</h3>
+
+
+
+<p class="wp-block-paragraph">For this investigation, I used Windows 11 Enterprise, version 26H2, Insider build 26340.10032, released to the Experimental channel on November 20, 2026. I installed VLC 3.0.23.0 using a signed MSI downloaded directly from VideoLAN. There was no VLC app deployment in Intune.</p>
+
+
+
+<p class="wp-block-paragraph">The clean Windows installation already contained the Automatic App Updater files and its Configuration Service Provider (CSP). After enabling the preview components in my lab and restarting Windows, the app updater appeared as an update provider.</p>
+
+
+
+<p class="wp-block-paragraph">I clicked Check for updates and examined the traces. Windows reached the app updater, but it immediately skipped catalog discovery. The reason? Automatic app updates were disabled (mode 0). The component was present and running, but it didn&#8217;t have the policy it needed to look for updates.</p>
+
+
+
+<h3 id="h-finding-the-app-updates-csp-settings" class="wp-block-heading">Finding the App Updates CSP settings</h3>
+
+
+
+<p class="wp-block-paragraph">Windows had already told me why it wasn&#8217;t looking for updates: the required policy was missing. But which settings did I need to configure? I started by looking at the AppUpdate CSP registration on the device, which pointed to Microsoft.Windows.Update.AutomaticAppUpdater.CSP.dll.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="238" src="https://patchmypc.com/app/uploads/2026/12/image-55.png" alt="Figure 6. The AppUpdate CSP registration on the Insider device." class="wp-image-204127" style="aspect-ratio:2.73109243697479;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-55.png 650w, https://patchmypc.com/app/uploads/2026/12/image-55-300x110.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">That gave me the CSP name to search for in <a href="https://github.com/pl4nty/intune-change-tracking">pl4nty’s Intune Change Tracking project</a>. The project records changes to Intune settings exposed through Microsoft Graph. The archived definitions already included automatic update mode, deferral, application rules, catalog sources and the application update deadline.</p>
+
+
+
+<p class="wp-block-paragraph">A useful detail in the setting definition was that the OMA URI was split into two fields, baseUri and offsetUri.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="390" src="https://patchmypc.com/app/uploads/2026/12/image-63-1024x390.png" alt="" class="wp-image-204142" srcset="https://patchmypc.com/app/uploads/2026/12/image-63-1024x390.png 1024w, https://patchmypc.com/app/uploads/2026/12/image-63-300x114.png 300w, https://patchmypc.com/app/uploads/2026/12/image-63-767x292.png 767w, https://patchmypc.com/app/uploads/2026/12/image-63-1536x584.png 1536w, https://patchmypc.com/app/uploads/2026/12/image-63.png 2013w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">baseUri&nbsp;&nbsp; = ./Device/Vendor/MSFT/AppUpdate<br>offsetUri = /AutomaticAppUpdateOptions<br>OMA URI&nbsp;&nbsp; = ./Device/Vendor/MSFT/AppUpdate/AutomaticAppUpdateOptions</p>
+
+
+
+<p class="wp-block-paragraph">Combining these fields gave me the full OMA URI. The <a href="https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfigv2-devicemanagementconfigurationsettingdefinition?view=graph-rest-beta">Graph setting definition</a> also described the supported data types, choices and operations.</p>
+
+
+
+<p class="wp-block-paragraph">The archived settings revealed two policy templates: App Management List, containing app rules and catalog sources, and Automatic Update Settings, containing update mode, deferral and deadline configuration. That explains why the Intune portal separates the application list from the rollout settings.</p>
+
+
+
+<p class="wp-block-paragraph">There is another interesting distinction. The new policy is represented by <a href="https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfigv2-devicemanagementconfigurationpolicy?view=graph-rest-beta">configuration policies</a> under deviceManagement/configurationPolicies. The existing Enterprise App Catalog auto update app uses <a href="https://learn.microsoft.com/en-us/graph/api/resources/intune-apps-windowsautoupdatecatalogapp?view=graph-rest-beta">windowsAutoUpdateCatalogApp</a> under deviceAppManagement/mobileApps.</p>
+
+
+
+<h3 id="h-preparing-the-app-rule-and-rollout-settings" class="wp-block-heading">Preparing the app rule and rollout settings</h3>
+
+
+
+<p class="wp-block-paragraph">The archived definition describes three global modes:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Mode</strong></td><td><strong>Behavior in the archived definition</strong></td></tr></thead><tbody><tr><td>0</td><td>Disables scans and deployment.</td></tr><tr><td>1</td><td>Allows updates except for apps explicitly opted out.</td></tr><tr><td>2</td><td>Allows updates only for apps explicitly enabled.</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The archived Intune editor exposes modes 0 and 2. My device used mode 2, which meant that VLC needed its own rule before Windows could update it.</p>
+
+
+
+<p class="wp-block-paragraph">An app rule identifies the application and the catalog that Windows should use. In my lab, VLC&#8217;s ContentId was XPFPSD9001NMLJ. The SourceId referred to the production STOREENT catalog source already configured on the VM. The source definitions also contained a separate SourceCatalogId. These are different identifiers: SourceId selects the configured source, ContentId identifies the application, and the app GUID identifies the policy entry.</p>
+
+
+
+<p class="wp-block-paragraph">For reference, the production source used in the test was configured as follows:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Field</strong></td><td><strong>Production source</strong></td></tr></thead><tbody><tr><td>Source GUID</td><td>c6354442-7fb9-5251-804a-6ffd17e51eec</td></tr><tr><td>SourceCatalogId</td><td>24e79d8e-82e8-43da-8d78-b27db960ec70</td></tr><tr><td>SourceURI</td><td>https://storeedge.microsoft.com/v9.0/enterprisestore</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The archived definitions also describe a deferral range of 0 to 28 days and an installation deadline of 0 to 30 days. The deferral uses a trusted publication or availability time, or the first verified discovery time as a fallback. These are preview definitions, not confirmed final product limits.</p>
+
+
+
+<h3 id="h-sending-the-vlc-automatic-app-update-rule-through-intune" class="wp-block-heading">Sending the VLC Automatic App Update rule through Intune</h3>
+
+
+
+<p class="wp-block-paragraph">To see if Intune could control the update, I created a Custom OMA URI profile under Devices &gt; Manage devices &gt; Configuration &gt; Create &gt; New policy, using Windows 10 and later &gt; Templates &gt; Custom. I assigned it to the test device. The profile delivered the VLC rule and a deadline of zero days.</p>
+
+
+
+<p class="wp-block-paragraph">These were the relevant values on the device:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Setting</strong></td><td><strong>Value and origin</strong></td></tr></thead><tbody><tr><td>AutomaticAppUpdateOptions</td><td>2, already configured on the VM</td></tr><tr><td>VLC app rule</td><td>ContentId, SourceId and AutomaticUpdateEnabled = 1, delivered through Intune</td></tr><tr><td>DeferralInDays</td><td>0, already configured on the VM</td></tr><tr><td>ConfigureDeadlineForAppUpdates</td><td>0, delivered through Intune</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The corresponding integer policy locations were:</p>
+
+
+
+<p class="wp-block-paragraph">./Device/Vendor/MSFT/AppUpdate/AutomaticAppUpdateOptions<br>./Device/Vendor/MSFT/AppUpdate/DeferralInDays<br>./Device/Vendor/MSFT/Policy/Config/Update/ConfigureDeadlineForAppUpdates</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="269" src="https://patchmypc.com/app/uploads/2026/12/image-56.png" alt="Figure 8. The effective app update policies on the Insider VM." class="wp-image-204129" style="aspect-ratio:2.41635687732342;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-56.png 650w, https://patchmypc.com/app/uploads/2026/12/image-56-300x124.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The <strong>AppUpdate CSP </strong>provides the mode, deferral, catalog source, and app rules. The Update area of the Policy CSP provides the deadline and related enforcement settings. The source configuration and companion settings were already present in this lab; my Intune profile did not configure the feature from scratch.</p>
+
+
+
+<p class="wp-block-paragraph">I tested other applications as well, including calibre, WinMerge and CMake. Beyond Compare encountered a problem while passing an update offer to Update Orchestrator. VLC became the main example because I could follow its completed update back to the rule and deadline delivered by Intune.</p>
+
+
+
+<p class="wp-block-paragraph">There were two VLC recordings. In the first, I captured the download but stopped the test before the app updater reported completion. In the second, I let the Intune-controlled update finish. Both selected the same installer hash. I&#8217;ll distinguish the evidence from these recordings below.</p>
+
+
+
+<h2 id="h-automatic-app-updates-under-the-hood" class="wp-block-heading">Automatic App Updates under the hood</h2>
+
+
+
+<p class="wp-block-paragraph">We now have an older version of VLC installed, a policy allowing Windows to update it, and a catalog for Windows to search. What happens next?</p>
+
+
+
+<p class="wp-block-paragraph">The following six steps show how Windows moves from receiving the Automatic App Update policy to recording the completed update.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="433" src="https://patchmypc.com/app/uploads/2026/12/image-64-1024x433.png" alt="" class="wp-image-204143" srcset="https://patchmypc.com/app/uploads/2026/12/image-64-1024x433.png 1024w, https://patchmypc.com/app/uploads/2026/12/image-64-300x127.png 300w, https://patchmypc.com/app/uploads/2026/12/image-64-766x324.png 766w, https://patchmypc.com/app/uploads/2026/12/image-64-1536x649.png 1536w, https://patchmypc.com/app/uploads/2026/12/image-64.png 1677w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<h3 id="h-1-intune-sends-the-app-updates-policy-to-windows" class="wp-block-heading">1. Intune sends the App Updates policy to Windows</h3>
+
+
+
+<p class="wp-block-paragraph">During the next device sync, Intune delivers the assigned settings through the Windows MDM channel. Windows passes the app rule to the AppUpdate CSP and the deadline to the Update area of the Policy CSP.</p>
+
+
+
+<p class="wp-block-paragraph">The MDM diagnostics recorded the VLC rule being applied. Event 813 recorded the deadline, and the MDM session completed successfully. The PolicyManager _WinningProvider field also confirmed that the deadline came from the active Intune enrollment.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="595" height="261" src="https://patchmypc.com/app/uploads/2026/12/image-57.png" alt="" class="wp-image-204131" style="aspect-ratio:2.2796934865900385;width:595px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-57.png 595w, https://patchmypc.com/app/uploads/2026/12/image-57-300x132.png 300w" sizes="(max-width: 595px) 100vw, 595px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Figure 10. Recorded VLC rule and deadline arriving through MDM on December 1, 2026, PST.</p>
+
+
+
+<p class="wp-block-paragraph">Windows stores the app settings under HKLM\SOFTWARE\Microsoft\AppUpdateCSP\Device. The app updater reads these settings when it scans.</p>
+
+
+
+<p class="wp-block-paragraph">VLC is now allowed to update, but receiving the policy is not the same as starting a scan.</p>
+
+
+
+<h3 id="h-2-windows-decides-when-to-scan-for-updates" class="wp-block-heading">2. Windows decides when to scan for updates</h3>
+
+
+
+<p class="wp-block-paragraph">Windows can request a scan through its Scheduled Scan task, the Check for updates button, or a Windows Update API call. On this device, the scheduled task ran usoclient.exe StartScan.</p>
+
+
+
+<p class="wp-block-paragraph">The scan request itself does not guarantee that the app updater will run. Update Orchestrator first evaluates whether the provider may scan. During testing, a normal request returned without an app scan, while a user initiated check was allowed to proceed.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="567" height="427" src="https://patchmypc.com/app/uploads/2026/12/image-18.jpg" alt="Figure 11. The scan decision, including the timing threshold observed on this Insider build." class="wp-image-204132" style="aspect-ratio:1.3278688524590163;width:567px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-18.jpg 567w, https://patchmypc.com/app/uploads/2026/12/image-18-300x226.png 300w" sizes="(max-width: 567px) 100vw, 567px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The traces showed a timing threshold of 1,320 minutes (22 hours) on this build. That is a lab observation, not a published scan interval for Automatic App Updates. For the completed VLC test, I used the UOP API&#8217;s PerformScan(BypassScanDeferrals) mode to skip the normal scan timing delay.</p>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://github.com/microsoft/windows-uop/blob/main/docs/UOPApiUsageGuide.md">UOP API guide</a> describes the WindowsUpdateManager API and its Default, UserInitiated, WhatIf and BypassScanDeferrals scan modes. These do not all necessarily behave identically for every provider or Windows build.</p>
+
+
+
+<p class="wp-block-paragraph">It is worth separating three timing decisions that can easily be confused when configuring the policy:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Decision</strong></td><td><strong>Question Windows is answering</strong></td></tr></thead><tbody><tr><td>Scan timing</td><td>Is the app updater allowed to check for updates now?</td></tr><tr><td>App update deferral</td><td>Is the newer application version eligible to be offered yet?</td></tr><tr><td>Installation deadline</td><td>Is the update now due for installation?</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">Even with a deferral and deadline of zero days, Windows still needs to run a scan and find an applicable update. Setting the deadline to zero does not turn an Intune sync into an immediate application update.</p>
+
+
+
+<h3 id="h-3-winget-matches-vlc-to-the-catalog" class="wp-block-heading">3. WinGet matches VLC to the catalog</h3>
+
+
+
+<p class="wp-block-paragraph">Once Windows allowed the scan, the app updater looked at the policy and the installed copy of VLC 3.0.23.0. It then needed to find a suitable newer version. This is where WinGet comes in.</p>
+
+
+
+<h4 id="h-winget-is-part-of-the-windows-app-updater" class="wp-block-heading">WinGet is part of the Windows app updater</h4>
+
+
+
+<p class="wp-block-paragraph">The updater service, wuappupsvc, contains Windows Package Manager components, including Microsoft.Management.Deployment.InProc.dll, WindowsPackageManager.dll and a WinGet activation manifest.</p>
+
+
+
+<p class="wp-block-paragraph">In my trace, both the app updater and WinGet recorded activity under the same process, PID 15856. The same process also made the catalog requests. Windows was using WinGet&#8217;s code from inside the service, rather than launching winget.exe to perform a public community catalog upgrade.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="332" src="https://patchmypc.com/app/uploads/2026/12/image-58.png" alt="Figure 12. WinGet running inside the Windows app updater and looking up VLC in STOREENT." class="wp-image-204135" style="aspect-ratio:1.9578313253012047;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-58.png 650w, https://patchmypc.com/app/uploads/2026/12/image-58-300x153.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The source configured by the policy was <strong>STOREENT</strong>, the Microsoft Store enterprise catalog. This is not the public WinGet community catalog. The app updater enforces the app rule, WinGet performs the package lookup, and Update Orchestrator coordinates when the update can run.</p>
+
+
+
+<p class="wp-block-paragraph">The catalog returned a manifest for VLC 3.0.24.0, including the installer architecture, installation scope, download address and SHA256 hash.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="406" src="https://patchmypc.com/app/uploads/2026/12/image-65-1024x406.png" alt="" class="wp-image-204144" srcset="https://patchmypc.com/app/uploads/2026/12/image-65-1024x406.png 1024w, https://patchmypc.com/app/uploads/2026/12/image-65-300x119.png 300w, https://patchmypc.com/app/uploads/2026/12/image-65-767x304.png 767w, https://patchmypc.com/app/uploads/2026/12/image-65-1536x609.png 1536w, https://patchmypc.com/app/uploads/2026/12/image-65.png 1802w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The trace contained three catalog operations: GET /information, POST /manifestSearch and GET /packageManifests. The complete search request body was not visible, so I cannot say exactly which inventory data was transmitted.</p>
+
+
+
+<p class="wp-block-paragraph">Both VLC MSI packages identify VideoLAN as the publisher. They have different ProductCode values but the same <a href="https://learn.microsoft.com/en-us/windows/win32/msi/using-an-upgradecode">UpgradeCode</a>, which relates versions of an MSI product. These are possible clues for matching the installed app; the trace did not establish the exact matching logic used by WinGet.</p>
+
+
+
+<p class="wp-block-paragraph">With a newer version found and the app rule enabled, the updater published an update offer to Update Orchestrator. The offer ID began AAU_XPFPSD9001NMLJ_. I could use that ID to follow the same update through the remaining stages.</p>
+
+
+
+<h3 id="h-4-update-orchestrator-decides-when-to-install-vlc" class="wp-block-heading">4. Update Orchestrator decides when to install VLC</h3>
+
+
+
+<p class="wp-block-paragraph">Finding a newer version does not automatically start an installation. Update Orchestrator still has to decide whether it is time to deploy the update.</p>
+
+
+
+<p class="wp-block-paragraph">Remember the installation deadline of zero days that we configured through Intune? The app updater was allowed to use that deadline, and the orchestrator recorded that the compliance deadline had expired. It then issued a Deploy instruction to the app updater. The offer&#8217;s ApprovedActions list was still empty, with the deadline recorded as the reason Windows could proceed.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="465" height="427" src="https://patchmypc.com/app/uploads/2026/12/image-20.jpg" alt="Figure 14. The observed deployment decision and eventual installation result." class="wp-image-204134" style="aspect-ratio:1.088992974238876;width:465px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-20.jpg 465w, https://patchmypc.com/app/uploads/2026/12/image-20-300x275.png 300w" sizes="(max-width: 465px) 100vw, 465px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Windows now had both an eligible update and permission to install it.</p>
+
+
+
+<h3 id="h-5-windows-downloads-and-installs-the-vlc-update" class="wp-block-heading">5. Windows downloads and installs the VLC update</h3>
+
+
+
+<p class="wp-block-paragraph">WinGet had selected the 64 bit MSI for a device installation of VLC 3.0.24.0. The SHA256 hash from the manifest matched the signed VideoLAN installer I already had.</p>
+
+
+
+<p class="wp-block-paragraph">The interesting part was the download address. Rather than downloading the MSI directly from VideoLAN, Windows retrieved it from the Microsoft Store CDN.</p>
+
+
+
+<p class="wp-block-paragraph">Using Windows Performance Recorder, I could see that Windows was using <a href="https://learn.microsoft.com/en-us/windows/deployment/do/delivery-optimization-workflow">Delivery Optimization</a> to download the installer. In the first recording, the download totaled 63,389,696 bytes, all over HTTP from the Microsoft Store CDN. Delivery Optimization can use other sources, but this was a CDN download.</p>
+
+
+
+<p class="wp-block-paragraph">The app updater then passed the MSI to Windows Installer, which applied the update. In the first test, VLC showed the newer version even though I stopped the recording before the app updater completed, and the provider recorded a cancellation.</p>
+
+
+
+<p class="wp-block-paragraph">For the second test, I allowed the operation to finish. It selected the same installer hash, although I did not repeat the Delivery Optimization byte measurement. This time I also checked the installer and provider results.</p>
+
+
+
+<h3 id="h-6-windows-records-the-completed-update" class="wp-block-heading">6. Windows records the completed update</h3>
+
+
+
+<p class="wp-block-paragraph">The app updater reported a successful Deploy result. Windows Installer event 1033 recorded status 0, and the Windows completed update history recorded the same update as App / Install.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="272" src="https://patchmypc.com/app/uploads/2026/12/image-59.png" alt="Figure 15. The three Windows completion records for VLC 3.0.24.0." class="wp-image-204136" style="aspect-ratio:2.389705882352941;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-59.png 650w, https://patchmypc.com/app/uploads/2026/12/image-59-300x126.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Checking the installed executable and the Installed apps page confirmed that VLC was now installed at version 3.0.24.0.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="537" height="170" src="https://patchmypc.com/app/uploads/2026/12/image-60.png" alt="Figure 16. VLC 3.0.24.0 in Windows Installed apps." class="wp-image-204137" style="aspect-ratio:3.1588235294117646;width:537px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-60.png 537w, https://patchmypc.com/app/uploads/2026/12/image-60-300x95.png 300w" sizes="(max-width: 537px) 100vw, 537px" /></figure>
+
+
+
+<p class="wp-block-paragraph">So the answer to the question at the beginning of this blog is yes. Intune controlled the update, Windows found and installed it, and I never had to create a Win32 app deployment for VLC.</p>
+
+
+
+<p class="wp-block-paragraph">While following the VLC download, something caught my attention. Windows was downloading the exact same VideoLAN installer, but not from VideoLAN. It was downloading it from Microsoft&#8217;s own infrastructure. So how did Microsoft get its hands on that installer?</p>
+
+
+
+<h2 id="h-where-does-the-automatic-app-updates-catalog-come-from" class="wp-block-heading">Where does the Automatic App Updates catalog come from?</h2>
+
+
+
+<p class="wp-block-paragraph">There are three pieces to distinguish. Intune displays the list of applications that an administrator can enable. STOREENT supplies Windows with the package manifest and download address. The Microsoft Store CDN serves the installer itself. The device trace does not show how Microsoft connects or populates those catalogs behind the scenes.</p>
+
+
+
+<h3 id="h-following-the-vlc-installer-back-to-azure-blob-storage" class="wp-block-heading">Following the VLC installer back to Azure Blob Storage</h3>
+
+
+
+<p class="wp-block-paragraph">I started with the download address from the VLC manifest. An HTTP HEAD response included <a href="https://learn.microsoft.com/en-us/rest/api/storageservices/get-blob-properties">Azure Blob copy properties</a>, including the previous storage location and the time the copy completed.</p>
+
+
+
+<p class="wp-block-paragraph">The source storage account was named crawlerstoreprodwus2, with a container called prsspackagecontainer.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="235" src="https://patchmypc.com/app/uploads/2026/12/image-21.jpg" alt="Figure 17. The VLC installer response headers and Azure copy source." class="wp-image-204138" style="aspect-ratio:2.765957446808511;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-21.jpg 650w, https://patchmypc.com/app/uploads/2026/12/image-21-300x108.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
+
+
+
+<p class="wp-block-paragraph">This was not unique to VLC. The same storage account and container appeared in the copy records for all 256 distinct installer addresses in my production sample. The headers confirmed that these installers had been copied from Azure Blob Storage before being served through the Store CDN. They did not show how the files originally reached that storage account. However, the word crawler in the account name made me curious about a possible connection to WinGet.</p>
+
+
+
+<h3 id="h-comparing-storeent-with-the-public-winget-catalog" class="wp-block-heading">Comparing STOREENT with the public WinGet catalog</h3>
+
+
+
+<p class="wp-block-paragraph">I compared the production STOREENT records against the signed public WinGet index. The December 1, 2026 sample was taken for the US market and contained 83 content IDs and 323 installer records. An application can have multiple records for different architectures or versions.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Sample</strong></td><td><strong>Result</strong></td></tr></thead><tbody><tr><td>Production: 83 content IDs, 323 installer records</td><td>322 matched current public WinGet installer hashes; one matched a historical WinGet installer.</td></tr><tr><td>Nonproduction: 240 applications, 985 installer records after removing 13 named test or performance entries</td><td>960 current matches, 23 historical matches and two matches to installers inside verified archives.</td></tr><tr><td>Comparable application descriptions</td><td>37 of 38 matched after ignoring spacing and line breaks.</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">Matching installer hashes are useful, but they are not enough to establish a catalog connection. Both catalogs could independently have obtained the same file from a vendor. I wanted to see whether the package information matched as well.</p>
+
+
+
+<p class="wp-block-paragraph">YubiKey Manager provided an interesting example. STOREENT and public WinGet both contained the same Chinese description for version 1.2.6. A <a href="https://github.com/microsoft/winget-pkgs/pull/154695">WinGet change on May 22, 2024</a> had added that text without changing the installer URLs or hashes. FreeCAD also matched on localized descriptions and ordered tags.</p>
+
+
+
+<p class="wp-block-paragraph">The similarities went beyond the installer files. The catalogs appeared to share package information, although that still left open the question of whether STOREENT consumes public WinGet directly or both use a shared upstream process.</p>
+
+
+
+<p class="wp-block-paragraph">The 83 production content IDs are a sample, not the total number of supported apps. Microsoft showed 98 items in its Ignite screenshot, and Microsoft Digital described an internal selection of more than 500 applications. Those figures represent different selections and conditions.</p>
+
+
+
+<h3 id="h-following-a-newly-released-application-aws-cli" class="wp-block-heading">Following a newly released application: AWS CLI</h3>
+
+
+
+<p class="wp-block-paragraph">If STOREENT and public WinGet share package information, what happens when a new version appears in WinGet? To investigate that, I followed AWS CLI 2.43.1 and compared catalog observations with the Azure copy times.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>December 1, 2026 (PST)</strong></td><td><strong>Observation</strong></td></tr></thead><tbody><tr><td>By 12:47:05 p.m.</td><td>AWS CLI 2.43.1 was present in the signed public WinGet index.</td></tr><tr><td>1:16:34 p.m.</td><td>The matching installer hash was still absent from the production STOREENT check.</td></tr><tr><td>1:21:19 p.m.</td><td>The nonproduction Azure storage copy completed with the matching hash.</td></tr><tr><td>1:21:22 p.m.</td><td>The production Azure storage copy completed with the same hash.</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The WinGet entry was already available before the observed Azure copies completed. The measurements do not tell us when the new version eventually appeared in STOREENT or whether the WinGet publication triggered the copying process.</p>
+
+
+
+<h3 id="h-could-microsoft-be-using-a-winget-crawler" class="wp-block-heading">Could Microsoft be using a WinGet crawler?</h3>
+
+
+
+<p class="wp-block-paragraph">We now have three clues: matching installer hashes and package descriptions, files copied from an Azure storage account with crawler in its name, and a newly observed WinGet version that preceded the Azure copy times.</p>
+
+
+
+<p class="wp-block-paragraph">Could Microsoft be using a crawler to check for new versions in WinGet and prepare supported packages for STOREENT? It would fit the observations, but I have not confirmed how Microsoft&#8217;s ingestion process works. A shared upstream publishing process could also explain the results.</p>
+
+
+
+<p class="wp-block-paragraph">What we can establish is that STOREENT and public WinGet share substantial package information, that Microsoft stages installers in Azure, and that Windows downloads the installer from the Store CDN. It does not follow that every public WinGet package is supported or that every WinGet release is immediately available for Automatic App Updates.</p>
+
+
+
+<h2 id="h-how-microsoft-validates-application-updates" class="wp-block-heading">How Microsoft validates application updates</h2>
+
+
+
+<p class="wp-block-paragraph">Finding a new application version is one thing. Making that update available to thousands of managed devices is something else. Before Microsoft makes an update available through its enterprise catalog, the package goes through a series of validation checks.</p>
+
+
+
+<p class="wp-block-paragraph">In its November 17, 2026 <a href="https://www.microsoft.com/insidetrack/blog/keeping-corporate-it-software-current-how-were-modernizing-patch-management-in-microsoft-digital/">Customer Zero article</a>, Microsoft Digital describes the checks performed on applications in its App Updates catalog. These include certificate and hash validation, malware scanning, static analysis, and testing installation, upgrades, and removal in a VM.</p>
+
+
+
+<p class="wp-block-paragraph">Remember the Report Card link in the Intune App Catalog? It shows testing results and observed system changes, including registry entries, services, shortcuts, and scheduled tasks. It gives an administrator more information about what an application update does before enabling it.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft Digital also describes the value of briefly deferring updates so vendors and researchers have time to identify problematic releases. An urgent fix can be expedited instead. The tradeoff is that a longer deferral keeps devices on the older version longer. A Report Card does not guarantee that an installer is safe or that every device will install it successfully.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft has separately announced App in-use detection and described future improvements to handling running applications. I have not tested whether those features work together with the native updater.</p>
+
+
+
+<h2 id="h-reporting-and-troubleshooting-automatic-app-updates" class="wp-block-heading">Reporting and troubleshooting Automatic App Updates</h2>
+
+
+
+<p class="wp-block-paragraph">The device has successfully updated VLC. As an Intune administrator, the next thing you want to know is whether the same update worked on your other devices.</p>
+
+
+
+<p class="wp-block-paragraph">Microsoft Digital describes reporting installation results per device, with failure codes corresponding to WinGet. Failed installs are retried and persistent blockers are flagged. Collecting logs from devices is described as future work. My lab confirmed the local completion records, not the reporting API, reporting latency or any connection to Device Inventory or the Intune Data Platform.</p>
+
+
+
+<p class="wp-block-paragraph">If an application fails to update, you can follow the same six stages we used for VLC to work out where the process stopped.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>What to confirm</strong></td><td><strong>Where to look</strong></td></tr></thead><tbody><tr><td>Policy reached the device</td><td>Intune policy status, MDM events and the app rule stored on Windows.</td></tr><tr><td>Scan was allowed</td><td>Update Orchestrator and Automatic App Updater traces. A successful scan request is not proof the provider actually ran.</td></tr><tr><td>Applicable update was found</td><td>App rule, catalog match, available version and deferral.</td></tr><tr><td>Deployment was authorized</td><td>Orchestrator decision, deadline and Deploy action.</td></tr><tr><td>Installer ran</td><td>App updater and installer results.</td></tr><tr><td>Completion was recorded</td><td>Provider result, installed version and completed update history.</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">My Beyond Compare test illustrates the difference between finding an update and being able to install it. Windows found a matching catalog version but failed while passing the update offer to Update Orchestrator on this Insider build.</p>
+
+
+
+<p class="wp-block-paragraph">These are the two Windows trace locations that helped me follow the process:</p>
+
+
+
+<p class="wp-block-paragraph">Update Orchestrator:%ProgramData%\USOShared\Logs\System\UpdateSessionOrchestration*.etl</p>
+
+
+
+<p class="wp-block-paragraph">Automatic App Updater: %SystemRoot%\Logs\UOPProviders\Microsoft.Windows.Update.AutomaticAppUpdater\AutomaticAppUpdater.*.etl</p>
+
+
+
+<p class="wp-block-paragraph">The update offer ID lets you correlate the events across both components; the installer hash helps identify the selected package. As the first VLC recording showed, seeing the new app version isn&#8217;t always enough to confirm the update operation completed successfully.</p>
+
+
+
+<h2 id="h-automatic-app-updates-in-short" class="wp-block-heading">Automatic App Updates in short</h2>
+
+
+
+<p class="wp-block-paragraph">Can Intune keep an application up to date that it never installed in the first place? As we saw with VLC, it can, provided the application is supported and the policy allows it.</p>
+
+
+
+<p class="wp-block-paragraph">Intune delivers the policy, the Automatic App Updater uses WinGet to find an applicable update, and Update Orchestrator coordinates its installation. Delivery Optimization downloads the installer, and Windows records the result.</p>
+
+
+
+<p class="wp-block-paragraph">What makes this interesting is that the Intune Management Extension is not responsible for installing these updates. Instead of creating a Win32 application deployment for every new version, we can tell Windows which supported applications it should keep up to date and when.</p>
+
+
+
+<p class="wp-block-paragraph">Automatic App Updates is still in private preview. Questions remain around the final Windows and licensing requirements, restart behavior, maintenance windows and interaction with existing update mechanisms.</p>
+<p>The post <a href="https://patchmypc.com/blog/automatic-app-updates-in-intune/">How Automatic App Updates in Microsoft Intune Work</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
+]]></content:encoded>
+					
+		
+		
+		<media:content url="https://patchmypc.com/app/uploads/2026/12/587dced6-bdc1-4cc6-8d47-79376584a315-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/12/587dced6-bdc1-4cc6-8d47-79376584a315-300x169.png" width="300" height="169" /></media:content>
+	</item>
+		<item>
 		<title>Disabling Do Not Disturb After Windows Autopilot</title>
 		<link>https://patchmypc.com/blog/disabling-do-not-disturb-after-windows-autopilot/?utm_term=rss</link>
 		
@@ -89,7 +935,7 @@
 
 
 
-<figure class="wp-block-image size-full is-resized"><img fetchpriority="high" decoding="async" width="452" height="116" src="https://patchmypc.com/app/uploads/2026/12/image-29.png" alt="" class="wp-image-203718" style="aspect-ratio:3.906779661016949;width:461px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-29.png 452w, https://patchmypc.com/app/uploads/2026/12/image-29-300x77.png 300w" sizes="(max-width: 452px) 100vw, 452px" /></figure>
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="452" height="116" src="https://patchmypc.com/app/uploads/2026/12/image-29.png" alt="" class="wp-image-203718" style="aspect-ratio:3.906779661016949;width:461px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/12/image-29.png 452w, https://patchmypc.com/app/uploads/2026/12/image-29-300x77.png 300w" sizes="(max-width: 452px) 100vw, 452px" /></figure>
 
 
 
@@ -2889,739 +3735,6 @@
 		
 		
 		<media:content url="https://patchmypc.com/app/uploads/2026/11/4a4d4796-0917-452e-b64d-a9519262f212-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/11/4a4d4796-0917-452e-b64d-a9519262f212-300x169.png" width="300" height="169" /></media:content>
-	</item>
-		<item>
-		<title>Patch My PC Publisher Preview Version 3.26.11013.0 Released</title>
-		<link>https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Cody Mathis]]></dc:creator>
-		<pubDate>Wed, 11 Nov 2026 17:58:49 +0000</pubDate>
-				<category><![CDATA[Preview Release]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=200508</guid>
-
-					<description><![CDATA[<p>This release contains a variety of features, improvements, and fixes, as noted below. Improvements Fixes</p>
-<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/">Patch My PC Publisher Preview Version 3.26.11013.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">This release contains a variety of features, improvements, and fixes, as noted below.</p>
-
-
-
-<h2 id="h-improvements" class="wp-block-heading">Improvements</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Adds access to wsyncmgr.log in remote console sessions.</li>
-
-
-
-<li>Reuses cached Intune sign-in tokens to reduce repeated authentication requests during tenant syncs.</li>
-
-
-
-<li>Improves accessibility, keyboard navigation, and readability across the Publisher.</li>
-
-
-
-<li>Consolidates product configuration menus.</li>
-</ul>
-
-
-
-<h2 id="h-fixes" class="wp-block-heading">Fixes</h2>
-
-
-
-<ul class="wp-block-list">
-<li>Fixes next-run calculations for Monthly and Custom schedules, including the Last weekday.</li>
-
-
-
-<li>Prevents Publisher from waiting indefinitely for feature checks behind TLS-inspecting proxies.</li>
-
-
-
-<li>Restores support for UNC Additional Content paths when copying pre-install and post-install scripts during sync.</li>
-
-
-
-<li>Refreshes schedule information in remote console sessions without restarting Publisher.</li>
-
-
-
-<li>Refreshes settings-save status in remote console sessions.</li>
-
-
-
-<li>Identifies products managed through Patch My PC Cloud for coexistence indicators and overlapping-deployment warnings.</li>
-
-
-
-<li>Expands folders containing the current console-folder selection after refresh.</li>
-
-
-
-<li>Fixes content-copy errors when users with Publisher Intune permissions apply settings.</li>
-
-
-
-<li>Preserves app selections from both administrators when separate sessions merge settings.</li>
-
-
-
-<li>Updates published Intune application descriptions during metadata sync to reflect changes made in Publisher.</li>
-
-
-
-<li>Preserves the default language when clearing the conflicting-process language filter.</li>
-
-
-
-<li>Clarifies custom application property validation messages, including missing icon files, before saving.</li>
-
-
-
-<li>Fixes settings saves rejecting unchanged Intune or SMTP OAuth secrets because saved sign-in address formats differ.</li>
-
-
-
-<li>Revises published WSUS EXE updates when installer return codes no longer match the expected configuration.</li>
-
-
-
-<li>Saves custom installer return codes in the Configuration Wizard only when they differ from defaults.</li>
-
-
-
-<li>Uses catalog-defined installer return codes by default for WSUS, Configuration Manager, and Intune publishing.</li>
-
-
-
-<li>Fixes Configuration Manager content-folder renaming for paths ending in a backslash.</li>
-
-
-
-<li>Renames existing Configuration Manager content folders before writing replacement content when enabled, avoiding access-denied errors during in-place updates.</li>
-
-
-
-<li>Limits concurrent Intune report requests during background reporting.</li>
-
-
-
-<li>Allows on-demand App Manager requests to proceed during background Intune reporting.</li>
-
-
-
-<li>Defers settings backups delayed by the frequency limit so recent settings changes reach a later backup.</li>
-
-
-
-<li>Preserves existing SMS Provider connection settings when configuration is canceled.</li>
-
-
-
-<li>Hides WSUS and Configuration Manager schedule targets when their publishing options are disabled.</li>
-
-
-
-<li>Requires priority-only schedules to meet every configured priority threshold.</li>
-
-
-
-<li>Preserves the disabled state of the install-behavior option instead of showing it as enabled.</li>
-
-
-
-<li>Retains Configuration Manager applications by supersedence order and creation time to prevent deleting newer applications when publish dates match.</li>
-
-
-
-<li>Hardens Publisher self-update installer staging.</li>
-
-
-
-<li>Removes the misleading open-folder instruction from Manage Scripts.</li>
-
-
-
-<li>Updates the tray &#8220;Configure External Access&#8221; option to match current feature availability in the Advanced tab.</li>
-
-
-
-<li>Saves Configuration Wizard quick options for newly selected publishing targets without reverting selections.</li>
-
-
-
-<li>Saves &#8220;Pause&#8221; settings for newly selected publishing targets without losing selections.</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph"></p>
-<p>The post <a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-11013-0-released/">Patch My PC Publisher Preview Version 3.26.11013.0 Released</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-			</item>
-		<item>
-		<title>How Autopatch Caused a 30 Minute App Delay in Autopilot</title>
-		<link>https://patchmypc.com/blog/how-autopatch-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/?utm_term=rss</link>
-		
-		<dc:creator><![CDATA[Rudy Ooms]]></dc:creator>
-		<pubDate>Tue, 10 Nov 2026 12:59:08 +0000</pubDate>
-				<category><![CDATA[Blog]]></category>
-		<guid isPermaLink="false">https://patchmypc.com/?p=200108</guid>
-
-					<description><![CDATA[<p>Imagine waiting 30 minutes during Autopilot before your Win32 apps even start installing. The Intune Management Extension was running, but nothing happened. By looking at the IME logs, Group Policy events, and a WPR trace, we discovered what was causing the delay and how an Autopatch policy was involved.</p>
-<p>The post <a href="https://patchmypc.com/blog/how-autopatch-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/">How Autopatch Caused a 30 Minute App Delay in Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph">Have you ever run into an issue where Autopilot Self-Deploying Mode had a major application installation delay? Jeroen Burgerhout reached out to me with a case like that. He was using Autopilot self-deploying mode, with a Shared PC configuration assigned through Intune. During the device phase of the Enrollment Status Page, the deployment spent roughly thirty minutes waiting before the required Win32 apps started installing.</p>
-
-
-
-<h2 id="h-introduction" class="wp-block-heading">Introduction</h2>
-
-
-
-<p class="wp-block-paragraph">During the AutoPilot enrollment, I noticed that the Intune Management Extension (IME) was already installed, and its service was running. Yet the apps still hadn&#8217;t started installing. Eventually, after exactly 30 minutes of pure silence, app processing moved forward, all six applicable apps completed, and the deployment finished. But that still left an uncomfortable question: where had that half hour gone?</p>
-
-
-
-<p class="wp-block-paragraph">Seeing IME running made the delay particularly confusing. There is still work to do between starting the service and launching an app installer, including preparing the tracking information Windows uses for ESP.</p>
-
-
-
-<p class="wp-block-paragraph">That was where I wanted to start. Before changing an app or increasing the ESP timeout, I wanted to find out what IME was actually doing during that gap.</p>
-
-
-
-<p class="wp-block-paragraph">The IME logs helped identify where the time was disappearing, but they could only tell us so much. To see what Windows was doing during that wait, we also captured a Windows Performance Recorder trace. That let us follow the calls behind the delay and find out what was holding them up.</p>
-
-
-
-<h2 id="h-finding-the-autopilot-self-deploying-mode-delay-in-the-ime-logs" class="wp-block-heading">Finding the Autopilot Self-Deploying Mode Delay in the IME Logs</h2>
-
-
-
-<p class="wp-block-paragraph">Before we start digging into what went wrong, we need to know WHEN it went wrong first. Without the exact timestamps, pinpointing a thirty-minute Autopilot Self-Deploying Mode app installation delay quickly becomes a guessing game.</p>
-
-
-
-<p class="wp-block-paragraph">So, let’s first build a timeline from the IME logs. We need to know when IME started waiting and when Win32 app processing continued. From there, we can line up the relevant Windows events.</p>
-
-
-
-<p class="wp-block-paragraph">The original deployment was recorded on October 29. All timestamps in this article are UTC, including the normalized log times. Local device time was one hour later.</p>
-
-
-
-<p class="wp-block-paragraph">In IntuneManagementExtension.log, the startup ESP provider query began at 09:15:33.781. The next relevant state message appeared at 09:24:39.121. Later provider updates did not finish logging until 09:34:39.341.</p>
-
-
-
-<p class="wp-block-paragraph">AppWorkload.log showed another provider-state query from 09:34:39.412 until 09:44:39.468. The content inbox appeared immediately afterward. The request for selected app policies then completed in about half a second.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Original deployment milestone</strong></td><td><strong>October 29 UTC</strong></td></tr></thead><tbody><tr><td>Startup ESP provider query begins</td><td>09:15:33.781</td></tr><tr><td>Provider-state message appears</td><td>09:24:39.121</td></tr><tr><td>Provider updates finish logging</td><td>09:34:39.341</td></tr><tr><td>Later AppWorkload provider query returns</td><td>09:44:39.468</td></tr><tr><td>Content inbox is created</td><td>09:44:39.617</td></tr><tr><td>Selected app-policy request and response</td><td>09:44:40.566 to 09:44:41.074</td></tr><tr><td>All six applicable device apps complete</td><td>09:51:03.859</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">The request returned nine policy objects, of which six were applicable required apps tracked by ESP. Nine objects in the response did not mean nine blocking apps were installed. That put the delay before app content processing. With the later service request returning in about half a second, I wanted to see what IME had been waiting for inside Windows.</p>
-
-
-
-<h2 id="h-how-autopilot-self-deploying-mode-prepares-win32-apps" class="wp-block-heading">How Autopilot Self-Deploying Mode Prepares Win32 Apps</h2>
-
-
-
-<p class="wp-block-paragraph">During Autopilot self-deploying mode, Windows connects to the network, gets its Autopilot profile, joins Microsoft Entra ID, and enrolls into management (Intune) without a user signing in. It then receives device configuration, and the IME starts processing its workloads. Those activities can overlap. [9]</p>
-
-
-
-<p class="wp-block-paragraph">Before processing Win32 apps, IME prepares ESP tracking through Windows’ MDM interfaces. It reads provider state, registers the work it will track, and reports progress. This tracking data refers to the IME as Sidecar. [1]</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="379" src="https://patchmypc.com/app/uploads/2026/11/image-16.jpg" alt="The six-stage overview from the presentation, adapted for this article. Device policy work and IME app preparation can overlap; the flow does not imply a fixed duration." class="wp-image-200131" style="width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-16.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-16-300x175.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<h2 id="h-why-the-ime-calls-windows-before-installing-apps" class="wp-block-heading">Why the IME Calls Windows Before Installing Apps</h2>
-
-
-
-<p class="wp-block-paragraph">Those gaps surrounded WMI calls that read or update Sidecar’s ESP tracking state. WMI is the Windows interface IME uses to reach that information. The calls are synchronous: the calling IME thread cannot continue until Windows returns.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="345" src="https://patchmypc.com/app/uploads/2026/11/image-13.jpg" alt="The app path waits for a Windows ESP call before it can reach later app work. " class="wp-image-200127" style="aspect-ratio:1.8840579710144927;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-13.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-13-300x159.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The October 29 log places two provider updates inside one long gap. It does not show which update consumed the time. To follow the individual Windows calls, we needed the later WPR trace.</p>
-
-
-
-<h2 id="h-group-policy-event-1502-reveals-three-ten-minute-delay-in-autopilot-self-deploying-mode" class="wp-block-heading">Group Policy Event 1502 Reveals Three Ten Minute Delay in Autopilot Self-Deploying Mode</h2>
-
-
-
-<p class="wp-block-paragraph">This is where the System event log became interesting. It contained three Group Policy processing records, each lasting nearly ten minutes.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Group Policy event 1502 record</strong></td><td><strong>Processing time</strong></td></tr></thead><tbody><tr><td>562</td><td>600141 milliseconds</td></tr><tr><td>564</td><td>600172 milliseconds</td></tr><tr><td>566</td><td>600265 milliseconds</td></tr><tr><td>568</td><td>297 milliseconds<br></td></tr></tbody></table></figure>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="240" src="https://patchmypc.com/app/uploads/2026/11/image-26-1024x240.png" alt="" class="wp-image-200145" srcset="https://patchmypc.com/app/uploads/2026/11/image-26-1024x240.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-26-300x70.png 300w, https://patchmypc.com/app/uploads/2026/11/image-26-765x179.png 765w, https://patchmypc.com/app/uploads/2026/11/image-26-1536x359.png 1536w, https://patchmypc.com/app/uploads/2026/11/image-26-2048x479.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Three passes at almost exactly ten minutes each, followed by one that finished in less than a second. That gave us a much more specific pattern to investigate. The General message says the settings were processed successfully. The elapsed time is in Details. The Event Viewer capture above is from October 30 and shows the same ten-minute pattern in that separate run.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="224" src="https://patchmypc.com/app/uploads/2026/11/image-15.jpg" alt="Three measured ten-minute Group Policy passes in the October 29 deployment. The older evidence does not identify a specific Shared PC node for each pass." class="wp-image-200129" style="aspect-ratio:2.9017857142857144;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-15.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-15-300x103.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The SharedPCSetup.log supplied the next connection. In the October 30 deployment, its messages surrounded three ten-minute gaps, with <strong>LeaveCriticalPolicySection failures appearing after the waits</strong>. That file is normally at C:\Windows\SharedPCSetup.log. [2]</p>
-
-
-
-<p class="wp-block-paragraph">These are separate deployments. The October 29 records establish the original three slow Group Policy passes. The October 30 text log connects the same kind of delay to Shared PC work. The detailed WPR recording comes from a third run on November 6.</p>
-
-
-
-<h2 id="h-why-intune-shared-pc-settings-use-local-group-policy" class="wp-block-heading">Why Intune Shared PC Settings Use Local Group Policy</h2>
-
-
-
-<p class="wp-block-paragraph">Intune delivers the Shared PC configuration to Windows. The Shared PC Configuration Service Provider, or CSP, carries out the changes. Its implementation lives in <strong>SharedPCCSP.dll.</strong></p>
-
-
-
-<p class="wp-block-paragraph">Microsoft&#8217;s technical reference explicitly lists local Group Policy settings configured by Shared PC mode. The education, power, and sign-in options also configure local GPO settings. An Intune-managed device can therefore be doing local Group Policy work without receiving a domain GPO. [2]</p>
-
-
-
-<p class="wp-block-paragraph">Shared PC edits and saves local GPO storage, then requests a refresh. GPSVC, the Group Policy service, processes that configuration. Saving persists the settings and updates the GPO revision; processing them is a separate operation. [3]</p>
-
-
-
-<p class="wp-block-paragraph">So yes, the policy can already be in the registry. That tells us the value was saved. It does not tell us that the rest of Shared PC processing has finished.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="294" src="https://patchmypc.com/app/uploads/2026/11/image-14.jpg" alt="An Intune-delivered Shared PC setting can be implemented through local Group Policy. Saving that configuration and processing it are separate steps." class="wp-image-200130" style="aspect-ratio:2.2108843537414966;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-14.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-14-300x136.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<h2 id="h-the-leavecriticalpolicysection-error-comes-after-the-wait" class="wp-block-heading">The LeaveCriticalPolicySection Error Comes After the Wait</h2>
-
-
-
-<p class="wp-block-paragraph">LeaveCriticalPolicySection appeared in the Shared PC log after each ten-minute gap. The failure was logged when execution continued, and the code tried to clean up.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="634" height="28" src="https://patchmypc.com/app/uploads/2026/11/image-18.png" alt="" class="wp-image-200132" style="aspect-ratio:22.642857142857142;width:634px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-18.png 634w, https://patchmypc.com/app/uploads/2026/11/image-18-300x13.png 300w" sizes="(max-width: 634px) 100vw, 634px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The older logs also contained a 0x80070020 sharing-violation failure during an education-policy update. That is a real update error. Its message alone doesn&#8217;t identify the resource involved or explain what started the wait.</p>
-
-
-
-<p class="wp-block-paragraph">That was as far as the text logs could take us. To explain the wait, I needed the WPR trace to show who held the policy section and which request arrived next.</p>
-
-
-
-<h2 id="h-tracing-the-shared-pc-delay-with-wpr" class="wp-block-heading">Tracing the Shared PC Delay with WPR</h2>
-
-
-
-<p class="wp-block-paragraph">The November 6 trace captured two long Shared PC operations and a fast one between them. The SharedPCSetup.log excerpt below is from the earlier October 30 run.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>November 6 operation</strong></td><td><strong>Start UTC</strong></td><td><strong>End UTC</strong></td><td><strong>Elapsed</strong></td></tr></thead><tbody><tr><td>Shared PC with OneDrive sync</td><td>13:30:31.160</td><td>13:40:31.221</td><td>600.061 seconds</td></tr><tr><td>Education policy operation</td><td>13:40:31.371</td><td>13:40:31.413</td><td>0.042 seconds</td></tr><tr><td>Power policy operation</td><td>13:40:31.440</td><td>13:50:31.462</td><td>600.021 seconds</td></tr></tbody></table></figure>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="649" height="340" src="https://patchmypc.com/app/uploads/2026/11/image-20.png" alt="" class="wp-image-200136" style="aspect-ratio:1.9088235294117648;width:649px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-20.png 649w, https://patchmypc.com/app/uploads/2026/11/image-20-300x157.png 300w" sizes="(max-width: 649px) 100vw, 649px" /></figure>
-
-
-
-<p class="wp-block-paragraph">GPTrace recorded a reader held for about 600 seconds and named omadmclient.exe, the Windows MDM client, as its owner. The event header can belong to GPSVC; the owner named in the message identifies whose reader was being recovered.</p>
-
-
-
-<p class="wp-block-paragraph">The trace calls these policy sections readers and writers. A reader temporarily prevents Group Policy from starting its exclusive processing. GPSVC needs the writer side to do that processing. A reader here does not make registry access read-only. Shared PC can edit and save local GPO storage while holding it. The lock coordinates Group Policy processing.</p>
-
-
-
-<p class="wp-block-paragraph">Multiple readers can normally run together. However, once a writer is waiting, the inspected GPSVC code makes new readers wait behind it. This allows the writer to get a turn. Before following that queue, I needed to understand why the Windows MDM client was holding a reader in the first place.</p>
-
-
-
-<h2 id="h-how-mdmwinsovergp-changes-windows-policy-processing" class="wp-block-heading">How MDMWinsOverGP Changes Windows Policy Processing</h2>
-
-
-
-<p class="wp-block-paragraph">The MDM diagnostics resolved ControlPolicyConflict/MDMWinsOverGP to 1. Event 813 recorded that value at Information level: a policy being set, not a failed command. The registry exports also contained _ProviderSet and the winning enrollment provider. The flag was already set before the Shared PC work began.</p>
-
-
-
-<p class="wp-block-paragraph">In Event Viewer, these MDM records are under Applications and Services Logs, Microsoft, Windows, DeviceManagement-Enterprise-Diagnostics-Provider, Admin. The Group Policy 1502 records are under Windows Logs, System.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="666" src="https://patchmypc.com/app/uploads/2026/11/image-27-1024x666.png" alt="Original MDM Admin EVTX record 279, Event 813, at 09:14:36.6771320 UTC on October 29. The event level is Information. Its message and EventData record ControlPolicyConflict, MDMWinsOverGP and integer 0x1." class="wp-image-200147" srcset="https://patchmypc.com/app/uploads/2026/11/image-27-1024x666.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-27-300x195.png 300w, https://patchmypc.com/app/uploads/2026/11/image-27-767x499.png 767w, https://patchmypc.com/app/uploads/2026/11/image-27.png 1251w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">MDMWinsOverGP gives supported Policy CSP settings precedence over their equivalent Group Policy settings. Its documented precedence scope is Policy CSP. The connection to the separate Shared PC CSP in this case comes from the Windows configuration manager code around the transaction. [4]</p>
-
-
-
-<p class="wp-block-paragraph">Inside configmanager2.dll, MdmWinsOverGp_BlockGp calls MdmWinsOverGp_IsMdmOverrideSet. That helper reads ControlPolicyConflict/MDMWinsOverGP through PolicyManager_GetPolicy. The returned policy DWORD is separate from the API success or failure result.</p>
-
-
-
-<p class="wp-block-paragraph">After a successful read, a zero flag skips these policy-section acquisitions. With a nonzero flag and valid empty handles, BlockGp enters the user policy section and then the machine policy section. CConfigManager2::ExecuteBatch keeps those sections while executing the transaction, then runs the release path afterward.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="340" src="https://patchmypc.com/app/uploads/2026/11/image-18.jpg" alt=" Readable reconstruction of the flag check and enabled path in configmanager2.dll. The policy DWORD and the API HRESULT are separate values. This is a simplified success path, with error and handle checks omitted, rather than Microsoft source code." class="wp-image-200134" style="aspect-ratio:1.911764705882353;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-18.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-18-300x157.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The WPR acquisition stack matched that exact code path. The outer reader was acquired through MdmWinsOverGp_BlockGp. This tied the setting to the lock actually held in the reproduction. </p>
-
-
-
-<p class="wp-block-paragraph">Event 881 records a mapped GP operation being blocked under MDMWins. In the October 29 records, record 532 shares its ActivityID with System Event 1502 record 562, linking the OneDrive operation to the first slow pass. These events appeared as processing resumed; their count does not measure ten-minute waits.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="160" src="https://patchmypc.com/app/uploads/2026/11/image-28-1024x160.png" alt="" class="wp-image-200148" srcset="https://patchmypc.com/app/uploads/2026/11/image-28-1024x160.png 1024w, https://patchmypc.com/app/uploads/2026/11/image-28-300x47.png 300w, https://patchmypc.com/app/uploads/2026/11/image-28-763x119.png 763w, https://patchmypc.com/app/uploads/2026/11/image-28-1536x240.png 1536w, https://patchmypc.com/app/uploads/2026/11/image-28-2048x319.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">For Windows Update specifically, there is now a better option. The new <a href="https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/">IgnoreWindowsUpdateGroupPolicies</a> setting allows Windows Update to ignore existing Group Policy settings entirely, without relying on MDMWinsOverGP.</p>
-
-
-
-<h2 id="h-why-the-shared-pc-worker-cannot-get-its-policy-reader" class="wp-block-heading">Why the Shared PC Worker Cannot Get Its Policy Reader</h2>
-
-
-
-<p class="wp-block-paragraph">Shared PC did its local GPO work on another thread in the same omadmclient.exe process. The main MDM thread waited for that specific worker to finish while holding its outer reader.</p>
-
-
-
-<p class="wp-block-paragraph">The first two worker batches acquired their own readers, edited and saved the local GPO, requested refresh, and released their readers. The refresh requests returned in milliseconds.</p>
-
-
-
-<p class="wp-block-paragraph">Then the timing changed. GPSVC queued a writer before the next Shared PC reader request arrived.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="390" src="https://patchmypc.com/app/uploads/2026/11/image-19.jpg" alt="The waiting diagram from the presentation, adapted to show the two MDM threads and the queued Group Policy writer. This is the order captured in the first November 6 wait." class="wp-image-200137" style="aspect-ratio:1.6666666666666667;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-19.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-19-300x180.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The WPR trace shows the order of those requests.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>November 6 UTC</strong></td><td><strong>What the trace records</strong></td></tr></thead><tbody><tr><td>13:30:31.156001</td><td>Main MDM thread holds its machine reader</td></tr><tr><td>13:30:31.195828</td><td>GPSVC queues a writer</td></tr><tr><td>13:30:31.195904</td><td>Previous Shared PC worker reader is released</td></tr><tr><td>13:30:31.196256</td><td>Shared PC requests its next machine reader</td></tr><tr><td>13:30:31.196595</td><td>GPSVC records that the new reader must wait</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">The next Shared PC reader was behind the waiting writer. The writer needed the main MDM reader released. The main MDM thread was still waiting for Shared PC to finish.</p>
-
-
-
-<h2 id="h-following-shared-pc-through-the-windows-dlls" class="wp-block-heading">Following Shared PC Through the Windows DLLs</h2>
-
-
-
-<p class="wp-block-paragraph">I checked the compiled Windows instructions and Microsoft public symbols against the captured stack offsets. The flow below separates the main MDM thread from the Shared PC worker, so we can follow the handoff without reading assembly instructions.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="491" src="https://patchmypc.com/app/uploads/2026/11/image-20.jpg" alt="The DLL handoff in the captured first November 6 wait. The main thread retains its outer machine-policy reader while waiting for a separate Shared PC work item. The worker requests another reader before editing the local GPO." class="wp-image-200138" style="aspect-ratio:1.3238289205702647;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-20.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-20-300x227.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<p class="wp-block-paragraph">SharedPCSettings::_ConfigurePolicies queues its worker through SHCore.dll’s SHTaskPoolQueueTask with option 0x20. That option waits for worker completion without a timeout. The completion event is signalled only after the worker returns.</p>
-
-
-
-<p class="wp-block-paragraph">The worker itself calls EnterCriticalPolicySection before opening and editing the local GPO. In the stalled OneDrive-specific batch, it had not yet reached the value write. TRUE selects machine policy; the trace identifies the request as a reader.</p>
-
-
-
-<p class="wp-block-paragraph">The Shared PC code also explains the enabled marker in the registry. In the OneDrive-enabled mode, it can write SharedPCMode=1 before finishing the common policy batch and the OneDrive-specific batch. That marker can already exist while later work is still waiting.</p>
-
-
-
-<p class="wp-block-paragraph">This did not require opposing OneDrive settings. Both collected assignments requested DisableOneDriveFileSync=0, consistent with the Shared PC override. Provider, NodeCache and diagnostic mapped-value records establish those assignments.</p>
-
-
-
-<p class="wp-block-paragraph">The code and trace point to a Windows locking bug involving the MDM configuration manager and Shared PC worker. The parent keeps its reader while waiting for a worker whose next reader can queue behind a writer. A Windows repair would need to break that dependency.</p>
-
-
-
-<h2 id="h-why-shared-pc-processing-resumes-after-ten-minutes" class="wp-block-heading">Why Shared PC Processing Resumes After Ten Minutes</h2>
-
-
-
-<p class="wp-block-paragraph">Microsoft documents a maximum ten-minute holding time for the policy section. The inspected API helper also supplies 600000 milliseconds as its timeout. [5]</p>
-
-
-
-<p class="wp-block-paragraph">Around 13:40:31.205, the trace recorded forced-reader recovery naming omadmclient.exe. At the same boundary, the worker&#8217;s request timed out and logged Timed Out Continuing. It continued with GPLOCK_TIMEOUT_HANDLE, a special timeout marker rather than a normally acquired reader.</p>
-
-
-
-<p class="wp-block-paragraph">The worker could proceed with its remaining work. Its later Leave call encountered that timeout marker. The inspected cleanup branch returns failure without setting a fresh last-error value, so an older thread error can appear in the Shared PC cleanup message. That explains why the Leave error alone cannot identify the initiating failure.</p>
-
-
-
-<p class="wp-block-paragraph">The next education-policy operation finished in 42 milliseconds. Its worker obtained a reader before GPSVC queued the next writer. The power operation got the opposite order and spent another ten minutes waiting.</p>
-
-
-
-<p class="wp-block-paragraph">The education setting was false in both diagnostic collections. Clearing its local policy entries still requires work. The fast reproduction was not caused by leaving that setting out.</p>
-
-
-
-<p class="wp-block-paragraph">The older deployment recorded three slow passes, while this trace recorded two. The reproduction shows exactly how the ordering allows one batch through and delays another. The older records do not contain enough thread detail to identify its precise extra occurrence.</p>
-
-
-
-<h2 id="h-why-win32-apps-got-a-delay-while-remediation-scripts-run" class="wp-block-heading">Why Win32 Apps Got A Delay While Remediation Scripts Run</h2>
-
-
-
-<p class="wp-block-paragraph">With that waiting order established, we could return to IME. Its first Windows call enumerated ESP policy-provider information. The later call updated tracked-resource information.</p>
-
-
-
-<p class="wp-block-paragraph">Both calls reached the MDM WMI provider, then configmanager2. Their user-policy acquisitions were quick; their machine-policy requests waited behind the queued writer.The IME had to wait for those Windows calls before continuing Win32 preparation.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="170" src="https://patchmypc.com/app/uploads/2026/11/image-21.jpg" alt="The IME handoff from the presentation, with the Windows-side request made explicit. The calling Win32 preparation thread waits in machine-policy coordination." class="wp-image-200139" style="aspect-ratio:3.823529411764706;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-21.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-21-300x78.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>IME operation on November 6</strong></td><td><strong>IME caller wait interval UTC</strong></td><td><strong>Elapsed</strong></td></tr></thead><tbody><tr><td>Read ESP provider information</td><td>13:31:03.443 to 13:40:31.305</td><td>567.862 seconds</td></tr><tr><td>Update tracked-resource information</td><td>13:40:31.469 to 13:50:31.578</td><td>600.109 seconds</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">IME joined the first wait after it was already underway. That is why its logged call lasted less than ten minutes.</p>
-
-
-
-<p class="wp-block-paragraph">The October 30 logs showed HealthScripts executing after the first wait had begun. Three packages produced five PowerShell executions, including detection, remediation and a post-remediation check; one detection script made real WinRE changes. The November 6 process records also show HealthScripts running during that run’s first wait. Its separate scheduler and execution path could continue while Win32 preparation waited.</p>
-
-
-
-<p class="wp-block-paragraph">The ordinary platform PowerShell workload received zero assigned policies in these logs. Microsoft documents that Sidecar ESP app tracking covers Win32 apps rather than PowerShell scripts; that does not mean every PowerShell workload bypasses ESP. [6]</p>
-
-
-
-<h2 id="h-when-win32-app-detection-and-installation-resume" class="wp-block-heading">When Win32 App Detection and Installation Resume</h2>
-
-
-
-<p class="wp-block-paragraph">The last long IME call in the November 6 trace returned at 13:50:31.578. Custom Win32 detection started at 13:50:33.477. The first captured IME Win32 installer after that release was VC_redist.x86.exe, launched by IME at 13:51:01.449. The x64 installer followed at 13:51:24.461.</p>
-
-
-
-<p class="wp-block-paragraph">Detection and installation are different milestones. The trace shows the app path moving forward once the blocked Windows calls return. It does not cover all six apps completing in that reproduction; the 09:51:03 completion belongs to the original October 29 run.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="368" src="https://patchmypc.com/app/uploads/2026/11/image-22.jpg" alt=" The November 6 waits and the return to app work. Edu is compressed to a marker. Final app milestones are not drawn to time scale; the HealthScripts bar shows the execution interval." class="wp-image-200140" style="aspect-ratio:1.766304347826087;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-22.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-22-300x170.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The October 30 logs also contained two later WMI queries that each reached a five-minute timeout. Those application-side query timers are separate from Group Policy’s ten-minute holding limit.</p>
-
-
-
-<h2 id="h-how-autopatch-edge-update-enabled-mdmwinsovergp" class="wp-block-heading">How Autopatch Edge Update Enabled MDMWinsOverGP</h2>
-
-
-
-<p class="wp-block-paragraph">That still left the source of MDMWinsOverGP to explain. Checking the assigned profiles confirmed it: the Autopatch Edge Update profile configured the flag to 1.</p>
-
-
-
-<p class="wp-block-paragraph">The screenshot below shows MDM Wins Over GP alongside Microsoft Edge Update. It shows Beta with Target Channel override enabled; the deployment logs recorded Stable.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><a href="https://patchmypc.com/app/uploads/2026/11/image-21.png"><img decoding="async" width="650" height="327" src="https://patchmypc.com/app/uploads/2026/11/image-21.png" alt="Supplied profile settings screenshot. MDM Wins Over GP is enabled alongside Microsoft Edge Update. This image shows the Beta channel." class="wp-image-200141" style="aspect-ratio:1.9877675840978593;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-21.png 650w, https://patchmypc.com/app/uploads/2026/11/image-21-300x151.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></a></figure>
-
-
-
-<p class="wp-block-paragraph">Autopatch generates Edge Update profiles for each group and deployment ring. [8] MDMWinsOverGP gives supported MDM policies precedence over equivalent Group Policy settings. [4] Protecting the managed update configuration from a conflicting GPO is therefore a plausible reason for including it. I could not find a published Microsoft explanation confirming that Autopatch design choice.</p>
-
-
-
-<p class="wp-block-paragraph">Another tenant investigation also found this setting in Autopatch Edge and Microsoft 365 Apps update profiles. [7]</p>
-
-
-
-<p class="wp-block-paragraph">The device logs also showed Edge ADMX processing immediately before MDMWinsOverGP was set, followed by the Stable channel configuration.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="229" src="https://patchmypc.com/app/uploads/2026/11/image-23.jpg" alt="The assigned Autopatch Edge Update profile was confirmed to set MDMWinsOverGP=1. The later locking behavior is established by the trace and code." class="wp-image-200142" style="aspect-ratio:2.8384279475982535;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-23.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-23-300x106.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<p class="wp-block-paragraph">The profile name makes the effect easy to miss. <strong>MDMWinsOverGP is a device-level setting</strong>. Once enabled,<strong> the configuration manager reads it for subsequent batches. In our trace, that protection covered the Shared PC transaction.</strong> With it causing a big delay during the Autopilot enrollment</p>
-
-
-
-<h2 id="h-the-autopilot-shared-pc-timeline-from-enrollment-to-apps" class="wp-block-heading">The Autopilot Shared PC Timeline from Enrollment to Apps</h2>
-
-
-
-<p class="wp-block-paragraph">Now we can put the whole sequence together, from enrollment to the first Win32 apps. The detailed waiting order and recovery steps below come from the November 6 trace.</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="613" src="https://patchmypc.com/app/uploads/2026/11/image-24.jpg" alt="The complete flow part one. Initial provisioning is schematic; the retained reader, queued writer and waiting Shared PC and IME requests follow the November 6 evidence. The assigned Autopatch Edge Update profile was confirmed as a source of MDMWinsOverGP=1." class="wp-image-200143" style="aspect-ratio:1.0603588907014683;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-24.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-24-300x283.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<p class="wp-block-paragraph">And the corrosponding Windows MDM &#8211;&gt; IME HANDOFF zoomed in</p>
-
-
-
-<figure class="wp-block-image size-full is-resized"><img decoding="async" width="650" height="613" src="https://patchmypc.com/app/uploads/2026/11/image-25.jpg" alt="The complete flow part two. Recovery, the fast education-policy operation, the second policy wait and the app process milestones belong to November 6. The October 29 three-pass deployment is a separate run." class="wp-image-200144" style="aspect-ratio:1.0603588907014683;width:650px;height:auto" srcset="https://patchmypc.com/app/uploads/2026/11/image-25.jpg 650w, https://patchmypc.com/app/uploads/2026/11/image-25-300x283.png 300w" sizes="(max-width: 650px) 100vw, 650px" /></figure>
-
-
-
-<h2 id="h-excluding-the-autopatch-profile-resolved-the-delay" class="wp-block-heading">Excluding the Autopatch Profile Resolved the Delay</h2>
-
-
-
-<p class="wp-block-paragraph">After we found out what could cause the delay, we excluded the shared devices from the Autopatch Edge policy. Excluding the affected Shared PC devices from the Autopatch Edge Update profile containing MDMWinsOverGP removed the delay</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="344" height="105" src="https://patchmypc.com/app/uploads/2026/11/image-29.png" alt="" class="wp-image-200311" srcset="https://patchmypc.com/app/uploads/2026/11/image-29.png 344w, https://patchmypc.com/app/uploads/2026/11/image-29-300x92.png 300w" sizes="(max-width: 344px) 100vw, 344px" /></figure>
-
-
-
-<p class="wp-block-paragraph">As shown above&#8230; the device that first took more over then 35 minutes&#8230; was now enrolled withn 7 minutes That confirmed a workaround for this deployment. </p>
-
-
-
-<h2 id="h-troubleshooting-the-same-autopilot-shared-pc-delay" class="wp-block-heading">Troubleshooting the Same Autopilot Shared PC Delay</h2>
-
-
-
-<p class="wp-block-paragraph">If you are seeing the same Autopilot delay, start by lining up the ordinary logs and registry state. Those checks can tell you whether a WPR trace is the next useful step.</p>
-
-
-
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><td><strong>Check</strong></td><td><strong>What to look for</strong></td></tr></thead><tbody><tr><td>IME and AppWorkload</td><td>A long gap around ESP state calls before app content or installation work</td></tr><tr><td>System event 1502</td><td>Repeated ProcessingTimeInMilliseconds values close to 600000</td></tr><tr><td>Device configuration</td><td>Shared PC settings and an effective MDMWinsOverGP value of 1</td></tr></tbody></table></figure>
-
-
-
-<p class="wp-block-paragraph">This read-only query shows the device&#8217;s conflict setting and its provider metadata.</p>
-
-
-
-<p class="wp-block-paragraph">$base = &#8216;HKLM:\SOFTWARE\Microsoft\PolicyManager\current\device&#8217;<br>Get-ItemProperty -LiteralPath &#8220;$base\ControlPolicyConflict&#8221; |<br>&nbsp;&nbsp;&nbsp; Select-Object MDMWinsOverGP, MDMWinsOverGP_ProviderSet,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MDMWinsOverGP_WinningProvider</p>
-
-
-
-<p class="wp-block-paragraph">Matching those checks gives you a reason to record WPR. Confirm the owner of the outer reader, the queued writer, and the worker&#8217;s later reader request. The symptoms and registry value alone do not prove the same failure. Normalize UTC and local timestamps before lining up the evidence.</p>
-
-
-
-<h2 id="h-summary" class="wp-block-heading">Summary</h2>
-
-
-
-<p class="wp-block-paragraph">During Autopilot self-deployment, Windows stalled while applying Shared PC settings. The assigned Autopatch Edge Update profile enabled MDMWinsOverGP, causing MDM to retain a policy reader while waiting for its Shared PC worker.</p>
-
-
-
-<p class="wp-block-paragraph">Group Policy needed that reader released. The worker’s next reader request was waiting behind Group Policy. The tasks were waiting for each other.</p>
-
-
-
-<p class="wp-block-paragraph">Windows recovered after roughly ten minutes, but later batches could repeat the wait. The IME’s synchronous ESP calls joined the same wait, delaying Win32 app preparation. Remediation scripts could continue through a separate path.</p>
-
-
-
-<p class="wp-block-paragraph">The code and trace point to a Windows locking bug. Excluding the Autopatch profile containing MDMWinsOverGP resolved the delay in this deployment.</p>
-
-
-
-<h2 id="h-references-and-evidence" class="wp-block-heading">References and Evidence</h2>
-
-
-
-<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/enrollmentstatustracking-csp">[1] Microsoft EnrollmentStatusTracking CSP</a></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/configuration/shared-pc/shared-pc-technical">[2] Microsoft Shared PC technical reference and troubleshooting</a>&nbsp; |&nbsp; <a href="https://learn.microsoft.com/en-us/windows/configuration/shared-pc/set-up-shared-or-guest-pc#troubleshooting-shared-pc">Shared PC troubleshooting</a></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/win32/api/gpedit/nf-gpedit-igrouppolicyobject-save">[3] Microsoft IGroupPolicyObject Save</a></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-controlpolicyconflict">[4] Microsoft ControlPolicyConflict Policy CSP</a></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/win32/api/userenv/nf-userenv-entercriticalpolicysection">[5] Microsoft EnterCriticalPolicySection</a></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp">[6] Microsoft Understanding and troubleshooting the Enrollment Status Page</a></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://sastu-insights.com/posts/How-Windows-Autopatch-Tattooed-My-Edge-Settings/#where-did-mdmwinsovergp-come-from">[7] Sastu Insights How Windows Autopatch Tattooed My Edge Settings</a></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-edge">[8] Microsoft Windows Autopatch Microsoft Edge updates</a></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://learn.microsoft.com/en-us/autopilot/self-deploying">[9] Microsoft Windows Autopilot self deploying mode</a></p>
-<p>The post <a href="https://patchmypc.com/blog/how-autopatch-mdmwinsovergp-caused-a-30-minute-autopilot-app-delay/">How Autopatch Caused a 30 Minute App Delay in Autopilot</a> appeared first on <a href="https://patchmypc.com">Patch My PC</a>.</p>
-]]></content:encoded>
-					
-		
-		
-		<media:content url="https://patchmypc.com/app/uploads/2026/11/26e289d8-7a30-447a-825c-74cfdcf38672-1024x576.png" medium="image" type="image/png" width="1024" height="576"><media:thumbnail url="https://patchmypc.com/app/uploads/2026/11/26e289d8-7a30-447a-825c-74cfdcf38672-300x169.png" width="300" height="169" /></media:content>
 	</item>
 	</channel>
 </rss>
