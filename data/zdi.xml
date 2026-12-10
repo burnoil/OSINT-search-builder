@@ -10,7 +10,7 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Thu, 10 Dec 2026 10:13:23 -0600</pubDate>
+    <pubDate>Thu, 10 Dec 2026 11:12:25 -0600</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
     
@@ -546,7 +546,7 @@
       <title><![CDATA[ZDI-26-1184: Linux Kernel vmwgfx Dirty Tracking Out-Of-Bounds Write Local Privilege Escalation Vulnerability]]></title>
       <guid isPermaLink="false">ZDI-CAN-34068</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1184/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8.]]></description>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Linux Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.8. The following CVEs are assigned: CVE-2026-143633.]]></description>
       <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
     </item>
     
