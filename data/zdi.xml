@@ -10,9 +10,41 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Thu, 10 Dec 2026 15:12:04 -0600</pubDate>
+    <pubDate>Thu, 10 Dec 2026 16:12:24 -0600</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1255: Philips Hue Bridge Pro NULL Pointer Dereference Denial-of-Service Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-33087</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1255/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to create a denial-of-service condition on affected installations of Philips Hue Bridge Pro. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 6.5. The following CVEs are assigned: CVE-2026-149722.]]></description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1254: (Pwn2Own) Philips Hue Bridge HomeKit Authentication Bypass Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-28472</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1254/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to bypass authentication on affected installations of Philips Hue Bridge. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.1. The following CVEs are assigned: CVE-2026-149721.]]></description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1253: (Pwn2Own) Philips Hue Bridge HomeKit Accessory Protocol Out-of-Bounds Read Information Disclosure Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-28433</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1253/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to disclose sensitive information on affected installations of Philips Hue Bridge. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 4.3. The following CVEs are assigned: CVE-2026-149720.]]></description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1252: (Pwn2Own) Philips Hue Bridge HomeKit Accessory Protocol http_parser_update Integer Overflow Information Disclosure Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-28432</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1252/</link>
+      <description><![CDATA[This vulnerability allows network-adjacent attackers to disclose sensitive information on affected installations of Philips Hue Bridge. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 3.1. The following CVEs are assigned: CVE-2026-149719.]]></description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
     
     <item>
       <title><![CDATA[ZDI-26-1251: e2fsprogs tune2fs EXT4 File System Heap-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
@@ -482,7 +514,7 @@
       <title><![CDATA[ZDI-26-1193: Netdata Agent ndsudo Command Directory Traversal Local Privilege Escalation Vulnerability]]></title>
       <guid isPermaLink="false">ZDI-CAN-28834</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1193/</link>
-      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Netdata Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8.]]></description>
+      <description><![CDATA[This vulnerability allows local attackers to escalate privileges on affected installations of Netdata Agent. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-83603.]]></description>
       <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
     </item>
     
@@ -1579,38 +1611,6 @@
       <guid isPermaLink="false">ZDI-CAN-32653</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1056/</link>
       <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch Foundation PyTorch. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.0. The following CVEs are assigned: CVE-2026-136429.]]></description>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1055: (0Day) PyTorch Foundation PyTorch load_compiled_function Deserialization of Untrusted Data Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-32603</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1055/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch Foundation PyTorch. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-136428.]]></description>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1054: (0Day) PyTorch Foundation PyTorch FileSystemReader Deserialization of Untrusted Data Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-32600</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1054/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-136432.]]></description>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1053: (0Day) PyTorch Foundation PyTorch AOTIModelPackageLoader Command Injection Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-32262</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1053/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-136427.]]></description>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1052: (0Day) PyTorch Foundation PyTorch PT2 File Parsing Code Injection Remote Code Execution Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-32602</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1052/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-136426.]]></description>
       <pubDate>Tue, 24 Nov 2026 00:00:00 -0600</pubDate>
     </item>
     
