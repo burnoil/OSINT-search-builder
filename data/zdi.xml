@@ -10,9 +10,17 @@
                    delivered ahead of public disclosure. All security vulnerabilities that are acquired by the
                    Zero Day Initiative are handled according to the ZDI Disclosure Policy.
         ]]></description>
-    <pubDate>Fri, 11 Dec 2026 14:13:12 -0600</pubDate>
+    <pubDate>Fri, 11 Dec 2026 15:11:55 -0600</pubDate>
     <copyright>Trend Micro, all rights reserved</copyright>
     <language>en</language>
+    
+    <item>
+      <title><![CDATA[ZDI-26-1267: 7-Zip CAB LZX Decoder Uninitialized Memory Remote Code Execution Vulnerability]]></title>
+      <guid isPermaLink="false">ZDI-CAN-35236</guid>
+      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1267/</link>
+      <description><![CDATA[This vulnerability allows remote attackers to execute arbitrary code on affected installations of 7-Zip. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.0. The following CVEs are assigned: CVE-2026-149744.]]></description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 -0600</pubDate>
+    </item>
     
     <item>
       <title><![CDATA[ZDI-26-1266: MariaDB CONNECT Storage Engine Stack-based Buffer Overflow Remote Code Execution Vulnerability]]></title>
@@ -1603,14 +1611,6 @@
       <guid isPermaLink="false">ZDI-CAN-30575</guid>
       <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1068/</link>
       <description><![CDATA[This vulnerability allows remote attackers to bypass authentication on affected installations of Firebird SQL. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 9.1. The following CVEs are assigned: CVE-2026-61580.]]></description>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 -0600</pubDate>
-    </item>
-    
-    <item>
-      <title><![CDATA[ZDI-26-1067: (0Day) Bytebase DBHub MCP Incorrect Authorization Authentication Bypass Vulnerability]]></title>
-      <guid isPermaLink="false">ZDI-CAN-27635</guid>
-      <link>http://www.zerodayinitiative.com/advisories/ZDI-26-1067/</link>
-      <description><![CDATA[This vulnerability allows remote attackers to bypass authentication on affected installations of Bytebase DBHub. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 9.8. The following CVEs are assigned: CVE-2026-136441.]]></description>
       <pubDate>Tue, 24 Nov 2026 00:00:00 -0600</pubDate>
     </item>
     
