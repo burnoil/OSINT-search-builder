@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T23:12:37Z",
-  "commit": "329dc49",
+  "generatedAt": "2026-12-12T00:34:39Z",
+  "commit": "ee7c7eb",
   "feeds": {
-    "kev": { "generatedAt": "2026-12-11T23:12:37Z" },
-    "patchmypc": { "generatedAt": "2026-12-11T23:12:37Z" },
-    "zdi": { "generatedAt": "2026-12-11T23:12:37Z" }
+    "kev": { "generatedAt": "2026-12-12T00:34:39Z" },
+    "patchmypc": { "generatedAt": "2026-12-12T00:34:39Z" },
+    "zdi": { "generatedAt": "2026-12-12T00:34:39Z" }
   }
 }
